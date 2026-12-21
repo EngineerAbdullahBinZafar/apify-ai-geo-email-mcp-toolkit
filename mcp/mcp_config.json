@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-geo-and-email-auditors": {
+      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}

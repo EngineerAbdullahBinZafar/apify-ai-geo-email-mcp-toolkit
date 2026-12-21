@@ -1,0 +1,92 @@
+{
+  "name": "Daily Email Deliverability & DMARC Monitor (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-2",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/engineer_abz~email-deliverability-dns-auditor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\n    \"example.com\"\n  ],\n  \"includeTlsCheck\": true,\n  \"includeRdap\": true,\n  \"compactMode\": true,\n  \"generateFixRecords\": true,\n  \"detectChangesSinceLastRun\": true,\n  \"monitorStoreName\": \"email-deliverability-monitor-state\"\n}"
+      },
+      "id": "http-run-actor-2",
+      "name": "Run Email Deliverability DNS Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{($json.changeDetection && $json.changeDetection.hasChanged) || $json.spoofingRisk === 'CRITICAL' || $json.spoofingRisk === 'HIGH'}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "if-alert-2",
+      "name": "Alert on Change or High/Critical Spoofing Risk",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Email Deliverability DNS Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Email Deliverability DNS Auditor": {
+      "main": [
+        [
+          {
+            "node": "Alert on Change or High/Critical Spoofing Risk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,12 @@
+# AI Readiness (GEO / llms.txt) & Email Deliverability MCP Suite
+
+> Fast, deterministic, zero-proxy MCP tools & Apify Cloud APIs by Engineer Abdullah Bin Zafar (@engineer_abz) for AI Search Readiness (75+ AI crawlers, llms.txt, A2A/MCP manifests, 25 AEO schemas) and Bulk Email Deliverability (142+ MX/ESP & 73+ outbound SPF SaaS fingerprints, recursive SPF 10-lookup flattening, DMARC, 55 DKIM selectors, BIMI, MTA-STS, TLS & RDAP).
+
+## Cloud Tools & MCP Endpoints
+- [AI Readiness, GEO & llms.txt Auditor (75+ AI Bots)](https://apify.com/engineer_abz/ai-readiness-geo-auditor): Audits 75 global AI crawlers/agents in robots.txt (RFC 9309), X-Robots-Tag, meta robots, /llms.txt, /llms-full.txt, /llms-ctx.txt, /agents.txt, /.well-known/agent-card.json (Google A2A), mcp.json, tdmrep.json, 25 AEO JSON-LD schemas, SSR JS-walls, and generates copy-paste /llms.txt + robots.txt + JSON-LD fixes on 256 MB RAM.
+- [Email Deliverability, DMARC, SPF & TLS DNS Audit](https://apify.com/engineer_abz/email-deliverability-dns-auditor): Audits bulk domains on 128 MB RAM across 142+ MX/ESP & SEG providers, 73+ outbound SPF SaaS ESPs, recursive RFC 7208 SPF 10-lookup compliance, DMARC, 55 built-in DKIM selectors, BIMI, MTA-STS, TLS-RPT, 65+ NS providers, DNSSEC, SSL/TLS :443 cert expiry, RDAP domain age, and generates flattened SPF + hardened DMARC DNS records.
+- [Hosted MCP Server Integration](https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor): Connect directly to Claude Desktop, Cursor, Windsurf, VS Code, LangGraph, or CrewAI.
+
+## Author
+- [Engineer Abdullah Bin Zafar (GitHub)](https://github.com/EngineerAbdullahBinZafar)
+- [Apify Store Creator Profile (@engineer_abz)](https://apify.com/engineer_abz)

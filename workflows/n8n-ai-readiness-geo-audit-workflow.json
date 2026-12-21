@@ -1,0 +1,92 @@
+{
+  "name": "Daily AI Search & GEO Change Monitor (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/engineer_abz~ai-readiness-geo-auditor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://example.com\"\n  ],\n  \"checkLlmsTxt\": true,\n  \"checkWellKnownAndSitemap\": true,\n  \"compactMode\": true,\n  \"generateFixArtifacts\": true,\n  \"detectChangesSinceLastRun\": true,\n  \"monitorStoreName\": \"ai-readiness-monitor-state\"\n}"
+      },
+      "id": "http-run-actor-1",
+      "name": "Run AI Readiness GEO Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.changeDetection && $json.changeDetection.hasChanged}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "if-changed-1",
+      "name": "Only Alert on GEO Regression or Change",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run AI Readiness GEO Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run AI Readiness GEO Auditor": {
+      "main": [
+        [
+          {
+            "node": "Only Alert on GEO Regression or Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

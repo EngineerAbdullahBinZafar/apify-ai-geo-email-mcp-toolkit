@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apify-geo-email-audit-toolkit"
+version = "1.2.0"
+description = "Official Python SDK & CLI for AI Readiness / GEO / llms.txt Auditor (75+ AI Bots) and Bulk Email Deliverability / DMARC / SPF / TLS DNS Auditor (MCP-ready on Apify)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Engineer Abdullah Bin Zafar", email = "abz.king.1.9.2003@gmail.com" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "llms-txt",
+  "geo",
+  "aeo",
+  "ai-seo",
+  "robots-txt",
+  "dmarc",
+  "spf",
+  "dkim",
+  "email-deliverability",
+  "dns-security",
+  "apify"
+]
+dependencies = [
+  "httpx>=0.27.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit"
+"AI Readiness & GEO Auditor (Apify Store)" = "https://apify.com/engineer_abz/ai-readiness-geo-auditor"
+"Email Deliverability & DNS Auditor (Apify Store)" = "https://apify.com/engineer_abz/email-deliverability-dns-auditor"
+
+[project.scripts]
+geo-email-audit = "apify_audit_toolkit.cli:main"

@@ -1,0 +1,47 @@
+name: "AI Search Readiness (GEO / llms.txt) & Email Deliverability CI Gate"
+description: "Audit websites across 75+ AI bots, llms.txt & AEO schemas or domains for SPF 10-lookup, DMARC, 55 DKIM & TLS via Apify."
+author: "Engineer Abdullah Bin Zafar"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  apify_token:
+    description: "Apify API token (free $5/month credits included on Apify Free plan)"
+    required: true
+  mode:
+    description: "Audit mode: 'geo' (AI Search Readiness & llms.txt) or 'email' (Email Deliverability & DNS Security)"
+    required: true
+    default: "geo"
+  targets:
+    description: "Space-separated list of URLs (for mode=geo) or domains (for mode=email)"
+    required: true
+  min_score:
+    description: "Minimum 0-100 score required to pass the CI check"
+    required: false
+    default: "70"
+  generate_fixes:
+    description: "Generate copy-paste fix artifacts / flattened SPF & DMARC records ('true' or 'false')"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install toolkit
+      shell: bash
+      run: pip install --no-cache-dir "${{ github.action_path }}"
+    - name: Run Audit Gate
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify_token }}
+      run: |
+        FIX_FLAG=""
+        if [ "${{ inputs.generate_fixes }}" = "true" ]; then
+          FIX_FLAG="--fix"
+        fi
+        geo-email-audit ${{ inputs.mode }} ${{ inputs.targets }} $FIX_FLAG --min-score "${{ inputs.min_score }}"
