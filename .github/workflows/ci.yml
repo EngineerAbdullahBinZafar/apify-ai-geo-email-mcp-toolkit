@@ -1,0 +1,28 @@
+name: Toolkit CI (Python & Node Lint + Import Check)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install & smoke-test Python SDK + CLI
+        run: |
+          pip install --no-cache-dir .
+          python -c "import apify_audit_toolkit; from apify_audit_toolkit import ApifyAuditClient; print('SDK OK')"
+          geo-email-audit --help
+      - name: Validate JSON manifests & Node CLI syntax
+        run: |
+          node --check packages/npm-cli/bin/geo-email-audit.mjs
+          python -c "import json, glob; [json.load(open(f, encoding='utf-8')) for f in glob.glob('mcp/*.json') + glob.glob('workflows/*.json')]; print('JSON OK')"

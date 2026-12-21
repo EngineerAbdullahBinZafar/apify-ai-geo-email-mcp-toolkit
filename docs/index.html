@@ -1,205 +1,833 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Readiness (GEO / llms.txt) &amp; Email Deliverability MCP Suite — @engineer_abz</title>
-  <meta name="description" content="Free instant /llms.txt, AI robots.txt &amp; DMARC generator + deterministic MCP tools &amp; Apify Cloud APIs to audit 75+ AI bots, AEO schemas, bulk SPF 10-lookup flattening, 55 DKIM selectors &amp; TLS." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineer ABZ — Royal Suite for AI Search GEO, Email Deliverability &amp; MCP Security</title>
+  <meta name="description" content="Ultra-lean 128-256 MB Apify Actors &amp; MCP Tools for AI Search Readiness (75+ AI Bots, llms.txt, Content-Signal), Email Deliverability (142+ ESPs, SPF 10-lookup, DMARC, 55 DKIM, BIMI Tiny-PS), and MCP/A2A Endpoint Security. Includes 4 free interactive builders." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/" />
-  <meta property="og:title" content="AI Search Readiness (GEO / llms.txt) &amp; Email Deliverability MCP Suite" />
-  <meta property="og:description" content="Free /llms.txt &amp; DMARC builders + live 75-bot GEO &amp; 142-ESP Bulk Email Deliverability Auditors on Apify Store &amp; MCP." />
+  <meta property="og:title" content="AI Search GEO, Email Deliverability &amp; MCP Security Suite — @engineer_abz" />
+  <meta property="og:description" content="Three ultra-lean 128–256 MB Apify Actors &amp; MCP Tools + 4 free interactive llms.txt, DMARC, SPF 10-lookup, and JSON-LD generators." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/" />
   <meta property="og:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/ai-readiness-geo-auditor-icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/#org",
+        "name": "Engineer Abdullah Bin Zafar (@engineer_abz)",
+        "url": "https://apify.com/engineer_abz",
+        "sameAs": [
+          "https://github.com/EngineerAbdullahBinZafar",
+          "https://apify.com/engineer_abz"
+        ]
+      },
+      {
         "@type": "SoftwareApplication",
-        "name": "AI Readiness, GEO & llms.txt Auditor (75+ AI Bots)",
+        "name": "AI Readiness, GEO & llms.txt Auditor (75+ Global AI Bots)",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Cloud, MCP, REST API",
+        "operatingSystem": "Cloud, Apify, MCP",
         "url": "https://apify.com/engineer_abz/ai-readiness-geo-auditor",
-        "image": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/ai-readiness-geo-auditor-icon.png",
-        "description": "Audit websites across 75 global AI crawlers & agents, /llms.txt, A2A/MCP .well-known manifests, 25 AEO JSON-LD schemas, and SSR JS-walls with auto-generated fix files.",
         "offers": { "@type": "Offer", "price": "0.0025", "priceCurrency": "USD" }
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Email Deliverability, DMARC, SPF & TLS DNS Audit",
+        "name": "Email Deliverability, DMARC, SPF & TLS DNS Audit (142+ ESPs & 55 DKIM)",
         "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Cloud, MCP, REST API",
+        "operatingSystem": "Cloud, Apify, MCP",
         "url": "https://apify.com/engineer_abz/email-deliverability-dns-auditor",
-        "image": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/email-deliverability-dns-auditor-icon.png",
-        "description": "Bulk domain deliverability auditor covering 142+ MX/ESP fingerprints, 73+ outbound SPF SaaS ESPs, recursive SPF 10-lookup check, DMARC, 55 DKIM selectors, BIMI, MTA-STS, TLS & RDAP with flattened SPF fix generator.",
         "offers": { "@type": "Offer", "price": "0.0020", "priceCurrency": "USD" }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I check if ChatGPT, Claude, Perplexity, DeepSeek, and Gemini can crawl my website and llms.txt?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Run the AI Readiness, GEO & llms.txt Auditor on Apify Store (or via mcp.apify.com) to inspect 75 AI crawlers in robots.txt, X-Robots-Tag, /llms.txt, /.well-known/agent-card.json, 25 AEO JSON-LD schemas, and auto-generate drop-in /llms.txt and robots.txt fixes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I audit bulk domains for SPF 10-lookup PermErrors, DMARC, 55 DKIM selectors, and outbound ESPs via MCP?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use Email Deliverability, DMARC, SPF & TLS DNS Audit on Apify Store (128 MB RAM, $0.0020/domain) to recursively count SPF lookups, fingerprint 142+ inbound MX and 73+ outbound SPF SaaS providers, probe 55 DKIM selectors, and auto-generate flattened SPF and DMARC TXT records."
-            }
-          }
-        ]
+        "@type": "SoftwareApplication",
+        "name": "MCP & AI Agent Endpoint Security Auditor (Google A2A, OpenAPI, OAuth 2.1)",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Cloud, Apify, MCP",
+        "url": "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor",
+        "offers": { "@type": "Offer", "price": "0.0020", "priceCurrency": "USD" }
       }
     ]
   }
   </script>
   <style>
-    :root { --bg: #050811; --card: #0d1424; --border: #1e293b; --accent: #38bdf8; --emerald: #10b981; --purple: #a78bfa; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: radial-gradient(circle at top, #0f1c38 0%, var(--bg) 55%); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-    .badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(56,189,248,0.12); color: var(--accent); font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.3); }
-    h1 { font-size: 2.6rem; line-height: 1.15; margin: 1rem 0; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); font-size: 1.1rem; max-width: 800px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin: 2.25rem 0; }
-    .card { background: rgba(13, 20, 36, 0.9); border: 1px solid var(--border); border-radius: 18px; padding: 1.75rem; backdrop-filter: blur(8px); }
-    .card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
-    .icon { width: 60px; height: 60px; border-radius: 14px; border: 1px solid var(--border); object-fit: cover; }
-    .card h2 { margin: 0; font-size: 1.3rem; }
-    .price { font-size: 0.88rem; color: var(--emerald); font-weight: 700; margin-top: 0.2rem; }
-    ul { padding-left: 1.2rem; color: var(--muted); margin: 0.75rem 0 1.25rem; }
-    .btn { display: inline-block; padding: 0.72rem 1.25rem; border-radius: 10px; text-decoration: none; font-weight: 700; background: var(--accent); color: #020617; border: none; cursor: pointer; font-size: 0.95rem; }
-    .btn.green { background: var(--emerald); }
-    .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); margin-left: 0.5rem; }
-    pre { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; overflow-x: auto; color: #e2e8f0; font-size: 0.86rem; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; margin-bottom: 0.25rem; }
-    input, select { width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--border); background: #020617; color: var(--text); font-size: 0.95rem; }
-    .section-title { margin-top: 3rem; font-size: 1.65rem; }
-    footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-    a { color: var(--accent); }
+    :root {
+      --bg: #04060d;
+      --bg-elev: #0a0f1d;
+      --card: rgba(13, 19, 34, 0.78);
+      --card-solid: #0d1322;
+      --gold: #d4af37;
+      --gold-hi: #f5df98;
+      --gold-dim: rgba(212, 175, 55, 0.24);
+      --emerald: #10b981;
+      --sapphire: #38bdf8;
+      --indigo: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(212, 175, 55, 0.12), transparent 36%),
+        radial-gradient(circle at 82% 14%, rgba(56, 189, 248, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 45%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Luxury Nav */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(18px);
+      background: rgba(4, 6, 13, 0.78);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 20px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .crest {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold) 55%, #8a6c1d);
+      color: #090b10; display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.25rem;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+    }
+    .brand span { font-size: 0.98rem; }
+    .brand small { display: block; font-size: 0.7rem; color: var(--gold-hi); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold-hi); transition: color .2s; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold) 52%, #b58d24 100%);
+      color: #07090f;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28);
+    }
+    .btn-gold:hover { box-shadow: 0 14px 36px rgba(212, 175, 55, 0.42); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--gold-dim);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--gold-hi); color: var(--gold-hi); }
+
+    /* Hero */
+    .hero { padding: 86px 0 64px; text-align: center; position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 18px; border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-hi); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.04; font-weight: 700; letter-spacing: -0.015em;
+      max-width: 960px; margin: 0 auto 22px;
+      background: linear-gradient(180deg, #ffffff 15%, var(--gold-hi) 88%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      max-width: 760px; margin: 0 auto 36px; font-size: 1.08rem; color: var(--muted);
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 52px; }
+
+    /* Metrics Bar */
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .metric {
+      background: var(--card); border: 1px solid var(--gold-dim); border-radius: 16px;
+      padding: 20px 18px; backdrop-filter: blur(12px);
+    }
+    .metric strong {
+      display: block; font-size: 1.7rem; font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--gold-hi));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .metric span { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+    .sec-tag {
+      color: var(--gold-hi); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      margin-bottom: 10px; display: inline-block;
+    }
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Flagship Actor Grid */
+    .actors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .actor-card {
+      background: linear-gradient(160deg, rgba(16, 24, 43, 0.9), rgba(7, 10, 20, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .actor-card::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.7;
+    }
+    .actor-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-dim);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 32px rgba(212, 175, 55, 0.12);
+    }
+    .actor-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .actor-icon {
+      width: 68px; height: 68px; border-radius: 16px; object-fit: cover;
+      border: 1px solid var(--gold-dim); box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      flex-shrink: 0;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .pill {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--gold-hi);
+    }
+    .pill.emerald { color: #6ee7b7; border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.1); }
+    .pill.sapphire { color: #7dd3fc; border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.1); }
+    .actor-card h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .actor-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .feat-list { list-style: none; margin-bottom: 22px; display: grid; gap: 8px; flex-grow: 1; }
+    .feat-list li { font-size: 0.84rem; color: #cbd5e1; padding-left: 18px; position: relative; }
+    .feat-list li::before {
+      content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: 0.72rem; top: 2px;
+    }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; }
+    .card-actions .btn { flex: 1; padding: 11px 14px; font-size: 0.82rem; }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--card); border: 1px solid var(--gold-dim); border-radius: var(--radius);
+      overflow-x: auto; backdrop-filter: blur(12px);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th {
+      color: var(--gold-hi); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em;
+      background: rgba(212, 175, 55, 0.06);
+    }
+    tr:last-child td { border-bottom: none; }
+    .win { color: #6ee7b7; font-weight: 700; }
+    .lose { color: #fca5a5; }
+
+    /* Interactive Studio */
+    .studio {
+      background: linear-gradient(170deg, rgba(12, 18, 33, 0.94), rgba(6, 9, 18, 0.98));
+      border: 1px solid var(--gold-dim); border-radius: 24px; padding: 32px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); color: var(--muted); font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; transition: all .2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #07090f; border-color: transparent;
+    }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--gold-hi); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #050811; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 11px 14px; color: var(--text); font-family: inherit; font-size: 0.9rem;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+    .out-box {
+      background: #03050b; border: 1px solid var(--gold-dim); border-radius: 16px;
+      padding: 18px; position: relative;
+    }
+    .out-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+    .out-head span { font-size: 0.78rem; color: var(--gold-hi); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    pre.code {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #e2e8f0;
+      white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto; line-height: 1.55;
+    }
+    .copy-btn {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gold-dim);
+      background: rgba(212, 175, 55, 0.12); color: var(--gold-hi); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--gold); color: #07090f; }
+    .spf-badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .spf-ok { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .spf-bad { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+
+    /* Integration Dock */
+    .dock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .dock-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .dock-card h3 { font-size: 1rem; margin-bottom: 10px; color: var(--gold-hi); }
+
+    /* Subpage Guides */
+    .guides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .guide-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .guide-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .guide-card h4 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
+    .guide-card p { font-size: 0.85rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--gold-dim); padding: 40px 0 56px; margin-top: 40px;
+      color: var(--muted); font-size: 0.86rem;
+    }
+    .foot-flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .toast {
+      position: fixed; bottom: 26px; right: 26px; z-index: 99;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #06080f;
+      padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+      box-shadow: 0 12px 32px rgba(212,175,55,0.4);
+      opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .actors-grid, .metrics, .guides-grid { grid-template-columns: 1fr; }
+      .tool-panel.active, .dock-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <span class="badge">MCP-Native · Zero-Proxy · 128–256 MB Cloud Auditing Engines</span>
-    <h1>AI Search Readiness (GEO) &amp; Email Deliverability Suite</h1>
-    <p class="lead">Built by <strong>Engineer Abdullah Bin Zafar (@engineer_abz)</strong> for Claude, Cursor, Windsurf, n8n, SEO/GEO agencies, and B2B RevOps teams. Sub-second deterministic audits with copy-paste fixes and daily change-detection diffs.</p>
-
-    <section class="grid">
-      <article class="card">
-        <div class="card-head">
-          <img class="icon" src="./assets/ai-readiness-geo-auditor-icon.png" alt="AI Readiness GEO Auditor Icon" />
-          <div>
-            <h2>AI Readiness, GEO &amp; llms.txt Auditor</h2>
-            <div class="price">$0.0025 / URL · 256 MB RAM · 75+ Global AI Bots</div>
-          </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <div class="crest">AZ</div>
+        <div>
+          <span>Engineer ABZ</span>
+          <small>AI · DNS · MCP Flagship Suite</small>
         </div>
-        <ul>
-          <li>75 AI crawlers &amp; agents in <code>robots.txt</code> (RFC 9309), <code>X-Robots-Tag</code> &amp; meta tags</li>
-          <li><code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/agents.txt</code>, Google A2A <code>agent-card.json</code> &amp; <code>mcp.json</code></li>
-          <li>25 high-citation AEO JSON-LD schemas &amp; SSR JavaScript-wall detection</li>
-          <li>Auto-generates drop-in <code>/llms.txt</code>, <code>robots.txt</code> &amp; JSON-LD fix files + daily diffs</li>
-        </ul>
-        <a class="btn" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor">Run Live on Apify Store →</a>
-      </article>
+      </a>
+      <nav class="nav-links">
+        <a href="#actors">Flagship Actors</a>
+        <a href="#compare">Cost Benchmark</a>
+        <a href="#studio">4 Free Builders</a>
+        <a href="#integrations">MCP &amp; SDKs</a>
+        <a href="./llms-txt-checker/">llms.txt Guide</a>
+        <a href="./dmarc-spf-checker/">DMARC/SPF Guide</a>
+        <a href="./ai-crawlers-list/">75 AI Bots</a>
+      </nav>
+      <a class="btn btn-gold" href="https://apify.com/engineer_abz" target="_blank" rel="noopener">Open Apify Store ↗</a>
+    </div>
+  </header>
 
-      <article class="card">
-        <div class="card-head">
-          <img class="icon" src="./assets/email-deliverability-dns-auditor-icon.png" alt="Email Deliverability DNS Auditor Icon" />
-          <div>
-            <h2>Email Deliverability, DMARC, SPF &amp; TLS Audit</h2>
-            <div class="price">$0.0020 / Domain · 128 MB RAM · 142+ ESPs &amp; 55 DKIM</div>
-          </div>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow"><span class="dot-live"></span> Live on Apify Cloud &amp; mcp.apify.com · 128–256 MB Deterministic Architecture</div>
+        <h1>Institutional-Grade Auditing for the AI Search &amp; Autonomous Agent Era</h1>
+        <p class="lead">
+          Three ultra-lean, zero-proxy, zero-LLM Apify Actors engineered for <strong>Generative Engine Optimization (75+ Global AI Bots)</strong>, <strong>Bulk Email Deliverability (142+ ESPs &amp; 55 DKIM)</strong>, and <strong>MCP / Google A2A Endpoint Security</strong>—with copy-paste fix artifacts, Slack/Discord diff alerts, and executive reports.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://apify.com/engineer_abz" target="_blank" rel="noopener">Explore All 3 Live Actors ↗</a>
+          <a class="btn btn-outline" href="#studio">Launch 4 Free Interactive Builders ↓</a>
+          <a class="btn btn-outline" href="https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit" target="_blank" rel="noopener">GitHub SDK &amp; CI Action</a>
         </div>
-        <ul>
-          <li>142+ inbound MX/ESP &amp; SEG fingerprints + 73+ outbound SPF SaaS ESPs</li>
-          <li>Recursive RFC 7208 SPF 10-lookup check + 0-lookup flattened SPF generator</li>
-          <li>DMARC alignment, 55 built-in DKIM selectors (RSA/Ed25519 bits), BIMI &amp; MTA-STS</li>
-          <li>65+ NS providers, CAA, DNSSEC, live TLS <code>:443</code> expiry &amp; RDAP domain age</li>
-        </ul>
-        <a class="btn green" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor">Run Live on Apify Store →</a>
-      </article>
-    </section>
-
-    <h2 class="section-title">Free Instant Interactive Generators (Zero Login)</h2>
-    <section class="grid">
-      <div class="card">
-        <h2>Instant <code>/llms.txt</code> &amp; AI <code>robots.txt</code> Builder</h2>
-        <label for="siteDomain">Website Domain</label>
-        <input id="siteDomain" value="https://example.com" />
-        <label for="siteName">Brand / Product Name</label>
-        <input id="siteName" value="Acme AI Platform" />
-        <label for="trainPolicy">LLM Training Crawler Policy</label>
-        <select id="trainPolicy">
-          <option value="allow">Allow AI Search + Training Bots</option>
-          <option value="search-only">Allow AI Search/Citation Bots, Block Training-Only Bots</option>
-        </select>
-        <div style="margin-top:1rem;">
-          <button class="btn" onclick="genGeo()">Generate Ready Files</button>
+        <div class="metrics">
+          <div class="metric"><strong>75+</strong><span>Global AI Bots &amp; Agents</span></div>
+          <div class="metric"><strong>142+ / 55</strong><span>MX/ESP &amp; DKIM Rules</span></div>
+          <div class="metric"><strong>128–256 MB</strong><span>Up to 32× Lower RAM</span></div>
+          <div class="metric"><strong>$0.0020</strong><span>Starting Pay-Per-Event</span></div>
         </div>
-        <pre id="geoOut" style="margin-top:1rem;">Click "Generate Ready Files" to build your starter /llms.txt &amp; robots.txt.</pre>
-        <p style="font-size:0.88rem;color:var(--muted);">Want to audit your live site across all <strong>75 AI bots, 25 AEO schemas &amp; SSR JS-walls</strong>? <a href="https://apify.com/engineer_abz/ai-readiness-geo-auditor">Run full cloud audit ($5/mo free Apify credits) →</a></p>
-      </div>
-
-      <div class="card">
-        <h2>Instant Hardened DMARC &amp; TLS-RPT Builder</h2>
-        <label for="mailDomain">Sending Domain</label>
-        <input id="mailDomain" value="example.com" />
-        <label for="dmarcPolicy">DMARC Policy Mode</label>
-        <select id="dmarcPolicy">
-          <option value="reject">p=reject (Maximum Anti-Spoofing)</option>
-          <option value="quarantine">p=quarantine (Rollout Phase)</option>
-          <option value="none">p=none (Monitoring Only)</option>
-        </select>
-        <label for="ruaEmail">Aggregate Report Email (rua)</label>
-        <input id="ruaEmail" value="dmarc@example.com" />
-        <div style="margin-top:1rem;">
-          <button class="btn green" onclick="genDmarc()">Generate DNS Records</button>
-        </div>
-        <pre id="dmarcOut" style="margin-top:1rem;">Click "Generate DNS Records" to build _dmarc &amp; _smtp._tls TXT records.</pre>
-        <p style="font-size:0.88rem;color:var(--muted);">Need <strong>recursive SPF 10-lookup flattening, 55 DKIM selectors &amp; 142+ ESP fingerprinting</strong>? <a href="https://apify.com/engineer_abz/email-deliverability-dns-auditor">Run full cloud audit →</a></p>
       </div>
     </section>
 
-    <h2 class="section-title">1-Click MCP Integration (Claude Desktop, Cursor, Windsurf, VS Code)</h2>
-    <pre>{
+    <section id="actors">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">The Royal Flagship Suite</span>
+          <h2>Three Precision Actors. One Unified MCP Ecosystem.</h2>
+          <p>Built on deterministic Python, RFC-strict validators, SSRF-hardened networking, and fair Pay-Per-Event billing where invalid targets are never charged.</p>
+        </div>
+
+        <div class="actors-grid">
+          <!-- Actor 1 -->
+          <article class="actor-card">
+            <div class="actor-top">
+              <img class="actor-icon" src="./assets/ai-readiness-geo-auditor-icon.png" alt="AI Readiness GEO &amp; llms.txt Auditor 3D Glass Globe Icon" width="68" height="68" />
+              <div>
+                <div class="pill-row">
+                  <span class="pill">v1.3 LIVE</span>
+                  <span class="pill sapphire">256 MB RAM</span>
+                  <span class="pill emerald">$0.0025/URL</span>
+                </div>
+                <h3>AI Readiness, GEO &amp; llms.txt Auditor</h3>
+              </div>
+            </div>
+            <p>Audit how ChatGPT, Claude, Perplexity, Gemini, Grok, DeepSeek &amp; 75+ global AI crawlers index and cite your website.</p>
+            <ul class="feat-list">
+              <li>75-Bot RFC 9309 + Cloudflare/IETF <code>Content-Signal</code> engine</li>
+              <li><code>/llms.txt</code> spec &amp; live broken-link health validator</li>
+              <li>Google A2A <code>agent-card.json</code>, <code>mcp.json</code> &amp; W3C <code>tdmrep.json</code></li>
+              <li>Sitemap sampling, Competitor Benchmark &amp; <code>REPORT.md/html</code></li>
+              <li>Auto-generated drop-in fix pack + Slack/Discord diff alerts</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-gold" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run on Apify ↗</a>
+              <a class="btn btn-outline" href="./llms-txt-checker/">Docs</a>
+            </div>
+          </article>
+
+          <!-- Actor 2 -->
+          <article class="actor-card">
+            <div class="actor-top">
+              <img class="actor-icon" src="./assets/email-deliverability-dns-auditor-icon.png" alt="Email Deliverability DMARC SPF TLS DNS Auditor Icon" width="68" height="68" />
+              <div>
+                <div class="pill-row">
+                  <span class="pill">v1.3 LIVE</span>
+                  <span class="pill sapphire">128 MB RAM</span>
+                  <span class="pill emerald">$0.0020/Dom</span>
+                </div>
+                <h3>Email Deliverability, DMARC, SPF &amp; TLS Audit</h3>
+              </div>
+            </div>
+            <p>Bulk-audit up to 500 prospect or enterprise domains per run for inbox placement, spoofing risk, and DNS security.</p>
+            <ul class="feat-list">
+              <li>142+ inbound MX/SEG &amp; 73+ outbound SPF SaaS ESPs</li>
+              <li>Recursive RFC 7208 SPF 10-lookup counter &amp; 255-char splitter</li>
+              <li>55 built-in DKIM selectors + smart MX-to-DKIM hints</li>
+              <li>BIMI SVG Tiny-PS validator, MTA-STS, TLS-RPT, Dangling CNAMEs</li>
+              <li>Optional public DNSBL, TLS :443 expiry, RDAP &amp; <code>REPORT.md/html</code></li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-gold" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run on Apify ↗</a>
+              <a class="btn btn-outline" href="./dmarc-spf-checker/">Docs</a>
+            </div>
+          </article>
+
+          <!-- Actor 3 -->
+          <article class="actor-card">
+            <div class="actor-top">
+              <img class="actor-icon" src="./assets/mcp-agent-endpoint-auditor-icon.png" alt="MCP &amp; AI Agent Endpoint Security Auditor 3D Sapphire Hub Icon" width="68" height="68" />
+              <div>
+                <div class="pill-row">
+                  <span class="pill">NEW v1.0</span>
+                  <span class="pill sapphire">128 MB RAM</span>
+                  <span class="pill emerald">$0.0020/EP</span>
+                </div>
+                <h3>MCP &amp; AI Agent Endpoint Security Auditor</h3>
+              </div>
+            </div>
+            <p>Validate live MCP servers, Google A2A agent cards, OpenAPI specs, OAuth 2.1 metadata, and prompt-injection hygiene.</p>
+            <ul class="feat-list">
+              <li><code>/.well-known/mcp.json</code>, A2A <code>agent-card.json</code> &amp; OpenAPI</li>
+              <li>OAuth 2.1 RFC 9728 / RFC 8414 discovery &amp; <code>WWW-Authenticate</code></li>
+              <li>Prompt-injection scanner inside exposed tool descriptions</li>
+              <li>HTTPS, HSTS, CORS wildcard exposure &amp; HTTP/3 / SSE checks</li>
+              <li>Copy-paste <code>mcp.json</code> + <code>agent-card.json</code> fixes &amp; diff alerts</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-gold" href="https://apify.com/engineer_abz/mcp-agent-endpoint-auditor" target="_blank" rel="noopener">Run on Apify ↗</a>
+              <a class="btn btn-outline" href="#integrations">MCP Setup</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Architectural Superiority</span>
+          <h2>Why Top Engineering Teams Switch from Legacy 4096 MB Scrapers</h2>
+          <p>Zero headless Chromium bloat, zero residential proxy surcharges, zero LLM token bills—delivering deterministic speed at up to 25× lower cost.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Benchmark Metric</th>
+                <th>@engineer_abz Flagship Suite</th>
+                <th>Typical Apify Store Competitors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Container Memory Footprint</strong></td>
+                <td class="win">128 MB – 256 MB (Pure Async Python)</td>
+                <td class="lose">1024 MB – 4096 MB (Headless Chrome / Playwright)</td>
+              </tr>
+              <tr>
+                <td><strong>Price per 1,000 Audited Targets</strong></td>
+                <td class="win">$2.00 – $2.50 (Zero Proxy / Zero LLM Fees)</td>
+                <td class="lose">$15.00 – $55.00+ (Plus Compute &amp; Proxy Burns)</td>
+              </tr>
+              <tr>
+                <td><strong>AI Crawler &amp; ESP Registry Depth</strong></td>
+                <td class="win">75 AI Bots · 142+ MX/SEG · 73+ SPF ESPs · 55 DKIM</td>
+                <td class="lose">5–12 Bots · Basic DNS Dump · Manual Parsing</td>
+              </tr>
+              <tr>
+                <td><strong>Actionable Output</strong></td>
+                <td class="win">Drop-In Fix Files + Slack/Discord Payloads + REPORT.md/html</td>
+                <td class="lose">Raw Errors Only (Manual Remediation Required)</td>
+              </tr>
+              <tr>
+                <td><strong>Fair Billing &amp; MCP Readiness</strong></td>
+                <td class="win">$0 Charge on Invalid/SSRF Targets · Native <code>compactMode</code></td>
+                <td class="lose">Charges on Failed Runs · Context-Bloating JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Zero-Cost Interactive Studio</span>
+          <h2>4 Free Client-Side Builders (Instant Copy-Paste)</h2>
+          <p>Runs 100% locally in your browser. Generate production-ready files now—or automate bulk live verification across 500 domains on Apify Cloud.</p>
+        </div>
+
+        <div class="studio">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="llms">1. /llms.txt &amp; robots.txt Builder</button>
+            <button class="tab-btn" data-tab="dmarc">2. Hardened DMARC &amp; TLS-RPT Builder</button>
+            <button class="tab-btn" data-tab="spf">3. SPF 10-Lookup &amp; 255-Char Splitter</button>
+            <button class="tab-btn" data-tab="jsonld">4. AEO JSON-LD Schema Builder</button>
+          </div>
+
+          <!-- Tool 1 -->
+          <div class="tool-panel active" id="panel-llms">
+            <div>
+              <div class="field"><label>Brand / Site Name</label><input id="llms-name" value="Acme AI Platform" /></div>
+              <div class="field"><label>Canonical Origin URL</label><input id="llms-url" value="https://acme.example.com" /></div>
+              <div class="field"><label>One-Sentence AI Summary</label><input id="llms-desc" value="Deterministic cloud APIs and MCP tools for modern engineering teams." /></div>
+              <div class="field">
+                <label>AI Training Crawler Policy (Content-Signal)</label>
+                <select id="llms-policy">
+                  <option value="search-only">Allow AI Search/Citation, Block Background Training (Recommended)</option>
+                  <option value="allow-all">Allow All 75 AI Search &amp; Training Bots</option>
+                </select>
+              </div>
+              <a class="btn btn-gold" style="width:100%;margin-top:6px" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Audit Live Site Across 75 AI Bots on Apify ↗</a>
+            </div>
+            <div class="out-box">
+              <div class="out-head">
+                <span>Generated /llms.txt + robots.txt</span>
+                <button class="copy-btn" data-copy="out-llms">Copy Output</button>
+              </div>
+              <pre class="code" id="out-llms"></pre>
+            </div>
+          </div>
+
+          <!-- Tool 2 -->
+          <div class="tool-panel" id="panel-dmarc">
+            <div>
+              <div class="field"><label>Domain Name</label><input id="dmarc-dom" value="acme.example.com" /></div>
+              <div class="field">
+                <label>DMARC Enforcement Policy (p=)</label>
+                <select id="dmarc-pol">
+                  <option value="reject">p=reject (Maximum Anti-Spoofing — 100/100 Score)</option>
+                  <option value="quarantine">p=quarantine (Spam Folder Enforcement)</option>
+                  <option value="none">p=none (7-Day Initial Monitoring)</option>
+                </select>
+              </div>
+              <div class="field"><label>Aggregate Report Email (rua=)</label><input id="dmarc-rua" value="dmarc@acme.example.com" /></div>
+              <div class="field"><label>BIMI Tiny-PS SVG Logo URL (Optional)</label><input id="dmarc-svg" value="https://acme.example.com/brand-tiny-ps.svg" /></div>
+              <a class="btn btn-gold" style="width:100%;margin-top:6px" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Verify Live DNS, 55 DKIM &amp; TLS on Apify ↗</a>
+            </div>
+            <div class="out-box">
+              <div class="out-head">
+                <span>Ready-to-Publish DNS TXT Records</span>
+                <button class="copy-btn" data-copy="out-dmarc">Copy Records</button>
+              </div>
+              <pre class="code" id="out-dmarc"></pre>
+            </div>
+          </div>
+
+          <!-- Tool 3 -->
+          <div class="tool-panel" id="panel-spf">
+            <div>
+              <div class="field">
+                <label>Paste Your Existing v=spf1 TXT Record</label>
+                <textarea id="spf-input" rows="5">v=spf1 include:_spf.google.com include:sendgrid.net include:servers.mcsv.net include:mailgun.org include:spf.protection.outlook.com include:spf.mtasv.net include:amazonses.com include:_spf.salesforce.com include:spf.hubspot.com include:spf.brevo.com include:spf.zendesk.com ~all</textarea>
+              </div>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px">
+                Counts RFC 7208 DNS-lookup mechanisms (<code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code>, <code>redirect</code>) and splits long records into RFC 1035 <code>&lt;=255</code>-character DNS TXT chunks.
+              </p>
+              <a class="btn btn-gold" style="width:100%" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Auto-Flatten Nested Recursive IPs on Apify ↗</a>
+            </div>
+            <div class="out-box">
+              <div class="out-head">
+                <span>SPF Lookup Analysis &amp; 255-Char Chunks</span>
+                <button class="copy-btn" data-copy="out-spf">Copy Chunks</button>
+              </div>
+              <div id="spf-status"></div>
+              <pre class="code" id="out-spf"></pre>
+            </div>
+          </div>
+
+          <!-- Tool 4 -->
+          <div class="tool-panel" id="panel-jsonld">
+            <div>
+              <div class="field"><label>Organization Name</label><input id="ld-org" value="Acme AI Labs" /></div>
+              <div class="field"><label>Website URL</label><input id="ld-url" value="https://acme.example.com" /></div>
+              <div class="field"><label>FAQ Question</label><input id="ld-q" value="How does Acme AI automate SEO and deliverability audits?" /></div>
+              <div class="field"><label>FAQ Answer</label><textarea id="ld-a" rows="3">Acme AI runs deterministic 128 MB cloud checks across 75+ AI crawlers, SPF/DMARC/DKIM DNS records, and MCP endpoints with copy-paste fixes.</textarea></div>
+              <a class="btn btn-gold" style="width:100%;margin-top:6px" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Validate Live JSON-LD @graph on Apify ↗</a>
+            </div>
+            <div class="out-box">
+              <div class="out-head">
+                <span>Valid Organization + WebSite + FAQPage JSON-LD</span>
+                <button class="copy-btn" data-copy="out-jsonld">Copy Script</button>
+              </div>
+              <pre class="code" id="out-jsonld"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Seamless Automation Ecosystem</span>
+          <h2>Connect to Claude, Cursor, Python, Node.js, GitHub CI &amp; n8n in 60 Seconds</h2>
+        </div>
+        <div class="dock-grid">
+          <div class="dock-card">
+            <h3>1. Hosted Apify MCP Config (Claude Desktop / Cursor)</h3>
+            <pre class="code">{
   "mcpServers": {
-    "apify-geo-and-email-auditors": {
-      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor",
-      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
+    "apify": {
+      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
     }
   }
 }</pre>
+          </div>
+          <div class="dock-card">
+            <h3>2. Python SDK / CLI &amp; GitHub Actions Quality Gate</h3>
+            <pre class="code">pip install git+https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit.git
+geo-email-audit geo https://example.com --fix --min-score 80
+geo-email-audit email example.com --fix --min-score 85
+geo-email-audit mcp https://mcp.apify.com --fix --min-score 75</pre>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      <span>Built by <a href="https://github.com/EngineerAbdullahBinZafar">Engineer Abdullah Bin Zafar</a> · <a href="https://apify.com/engineer_abz">Apify Store (@engineer_abz)</a></span>
-      <span><a href="./llms.txt">/llms.txt</a> · <a href="https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit">GitHub SDK &amp; Action</a> · <a href="https://github.com/EngineerAbdullahBinZafar/awesome-ai-crawlers-llms-txt">75+ AI Crawlers Directory</a></span>
-    </footer>
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Technical Guides &amp; Public Directories</span>
+          <h2>Deep-Dive Reference Pages</h2>
+        </div>
+        <div class="guides-grid">
+          <a class="guide-card" href="./llms-txt-checker/">
+            <h4>/llms.txt &amp; AI Search Readiness Guide →</h4>
+            <p>How to pass llmstxt.org validation, avoid SPA soft-404s, and configure Cloudflare Content-Signal directives.</p>
+          </a>
+          <a class="guide-card" href="./dmarc-spf-checker/">
+            <h4>Bulk DMARC, SPF 10-Lookup &amp; BIMI Guide →</h4>
+            <p>Fix SPF PermErrors, split &gt;255-char DNS TXT records, validate BIMI SVG Tiny-PS, and eliminate spoofing.</p>
+          </a>
+          <a class="guide-card" href="./ai-crawlers-list/">
+            <h4>Complete 75+ Global AI Crawlers Reference →</h4>
+            <p>Search vs Training vs Autonomous Agent user-agents for OpenAI, Anthropic, Perplexity, Google, DeepSeek, Grok &amp; more.</p>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container foot-flex">
+      <div><strong>Engineer Abdullah Bin Zafar (@engineer_abz)</strong> · Ultra-Lean Apify Actors &amp; MCP Infrastructure</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="https://apify.com/engineer_abz" target="_blank" rel="noopener">Apify Store</a>
+        <a href="https://github.com/EngineerAbdullahBinZafar" target="_blank" rel="noopener">GitHub</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
   <script>
-    function genGeo() {
-      const url = (document.getElementById('siteDomain').value || 'https://example.com').replace(/\/+$/, '');
-      const name = document.getElementById('siteName').value || 'My Brand';
-      const pol = document.getElementById('trainPolicy').value;
-      const llms = `# ${name}\n\n> Official product overview, API docs, and machine-readable index for ${name}.\n\n## Core Pages\n- [Home](${url}/)\n- [Documentation](${url}/docs)\n\n## Discovery\n- [Sitemap](${url}/sitemap.xml)\n`;
-      const robots = pol === 'search-only'
-        ? `User-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: CCBot\nDisallow: /\nSitemap: ${url}/sitemap.xml`
-        : `User-agent: *\nAllow: /\nSitemap: ${url}/sitemap.xml`;
-      document.getElementById('geoOut').textContent = `--- /llms.txt ---\n${llms}\n--- robots.txt snippet ---\n${robots}`;
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2100);
     }
-    function genDmarc() {
-      const dom = (document.getElementById('mailDomain').value || 'example.com').trim().toLowerCase();
-      const p = document.getElementById('dmarcPolicy').value;
-      const rua = (document.getElementById('ruaEmail').value || `dmarc@${dom}`).trim();
-      const out = `Host: _dmarc.${dom}\nType: TXT\nValue: v=DMARC1; p=${p}; sp=${p}; adkim=r; aspf=r; pct=100; rua=mailto:${rua}\n\nHost: _smtp._tls.${dom}\nType: TXT\nValue: v=TLSRPTv1; rua=mailto:tls-reports@${dom}`;
-      document.getElementById('dmarcOut').textContent = out;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent;
+        await navigator.clipboard.writeText(text);
+        showToast('Copied cleanly to clipboard!');
+      });
+    });
+
+    function updateLlms() {
+      const name = document.getElementById('llms-name').value.trim() || 'My Site';
+      const url = (document.getElementById('llms-url').value.trim() || 'https://example.com').replace(/\/$/, '');
+      const desc = document.getElementById('llms-desc').value.trim() || 'Official AI-ready documentation.';
+      const pol = document.getElementById('llms-policy').value;
+      const cs = pol === 'search-only' ? 'Content-Signal: search=yes, ai-input=yes, ai-train=no' : 'Content-Signal: search=yes, ai-input=yes, ai-train=yes';
+      const trainBlock = pol === 'search-only' ? '\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n' : '\nUser-agent: GPTBot\nAllow: /\n';
+      document.getElementById('out-llms').textContent =
+`# ${name}
+
+> ${desc}
+
+## Core Documentation
+- [Homepage](${url}/): Canonical overview
+- [Docs](${url}/docs): API & integration guides
+- [Pricing](${url}/pricing): Plans & limits
+
+## Machine-Readable Manifests
+- [XML Sitemap](${url}/sitemap.xml)
+- [Google A2A Agent Card](${url}/.well-known/agent-card.json)
+
+--- robots.txt snippet ---
+User-agent: *
+${cs}
+Allow: /
+
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: DuckAssistBot
+Allow: /${trainBlock}Sitemap: ${url}/sitemap.xml`;
     }
+
+    function updateDmarc() {
+      const dom = (document.getElementById('dmarc-dom').value.trim() || 'example.com').replace(/^https?:\/\//, '').split('/')[0];
+      const pol = document.getElementById('dmarc-pol').value;
+      const rua = document.getElementById('dmarc-rua').value.trim() || ('dmarc@' + dom);
+      const svg = document.getElementById('dmarc-svg').value.trim();
+      let out =
+`; 1. Hardened DMARC Record
+Host:  _dmarc.${dom}
+Type:  TXT
+Value: v=DMARC1; p=${pol}; sp=${pol}; adkim=r; aspf=r; pct=100; rua=mailto:${rua}
+
+; 2. SMTP TLS Reporting (TLS-RPT)
+Host:  _smtp._tls.${dom}
+Type:  TXT
+Value: v=TLSRPTv1; rua=mailto:tls-reports@${dom}
+
+; 3. MTA-STS Discovery TXT
+Host:  _mta-sts.${dom}
+Type:  TXT
+Value: v=STSv1; id=2026122101`;
+      if (svg) {
+        out += `\n\n; 4. BIMI Brand Logo Record (Requires SVG Tiny-PS)\nHost:  default._bimi.${dom}\nType:  TXT\nValue: v=BIMI1; l=${svg};`;
+      }
+      document.getElementById('out-dmarc').textContent = out;
+    }
+
+    function updateSpf() {
+      const raw = document.getElementById('spf-input').value.trim();
+      const tokens = raw.split(/\s+/).filter(Boolean);
+      const lookupRe = /^[+\-~?]?(include:|a(?::|\/|$)|mx(?::|\/|$)|ptr(?::|$)|exists:|redirect=)/i;
+      const lookups = tokens.filter(t => lookupRe.test(t)).length;
+      const badge = document.getElementById('spf-status');
+      if (lookups > 10) {
+        badge.innerHTML = `<span class="spf-badge spf-bad">⚠ ${lookups} / 10 Top-Level Lookups — RFC 7208 PermError Risk! Flatten on Apify.</span>`;
+      } else {
+        badge.innerHTML = `<span class="spf-badge spf-ok">✓ ${lookups} / 10 Top-Level Lookups (Check nested includes recursively on Apify)</span>`;
+      }
+      const chunks = [];
+      let cur = '';
+      for (const tok of tokens) {
+        const cand = cur ? cur + ' ' + tok : tok;
+        if (cand.length <= 255) { cur = cand; }
+        else { if (cur) chunks.push(cur); cur = tok; }
+      }
+      if (cur) chunks.push(cur);
+      document.getElementById('out-spf').textContent =
+        `Total Length: ${raw.length} chars | RFC 1035 TXT Chunks (<=255 chars): ${chunks.length}\n\n` +
+        chunks.map((c, i) => `Chunk ${i + 1} (${c.length} chars):\n"${c}"`).join('\n\n');
+    }
+
+    function updateJsonLd() {
+      const org = document.getElementById('ld-org').value.trim() || 'Acme AI';
+      const url = (document.getElementById('ld-url').value.trim() || 'https://example.com').replace(/\/$/, '');
+      const q = document.getElementById('ld-q').value.trim() || 'What does this product do?';
+      const a = document.getElementById('ld-a').value.trim() || 'Deterministic automation.';
+      const doc = {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "name": org, "url": url },
+          { "@type": "WebSite", "name": org, "url": url },
+          { "@type": "FAQPage", "mainEntity": [{ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }] }
+        ]
+      };
+      document.getElementById('out-jsonld').textContent =
+        `<script type="application/ld+json">\n${JSON.stringify(doc, null, 2)}\n<\/script>`;
+    }
+
+    ['llms-name','llms-url','llms-desc','llms-policy'].forEach(id => document.getElementById(id).addEventListener('input', updateLlms));
+    ['dmarc-dom','dmarc-pol','dmarc-rua','dmarc-svg'].forEach(id => document.getElementById(id).addEventListener('input', updateDmarc));
+    document.getElementById('spf-input').addEventListener('input', updateSpf);
+    ['ld-org','ld-url','ld-q','ld-a'].forEach(id => document.getElementById(id).addEventListener('input', updateJsonLd));
+
+    updateLlms(); updateDmarc(); updateSpf(); updateJsonLd();
   </script>
 </body>
 </html>

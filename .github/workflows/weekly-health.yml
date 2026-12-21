@@ -1,0 +1,23 @@
+name: Weekly Live Endpoint & Pages Health Check
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Apify Store Actors & GitHub Pages return HTTP 200
+        run: |
+          for url in \
+            "https://apify.com/engineer_abz/ai-readiness-geo-auditor" \
+            "https://apify.com/engineer_abz/email-deliverability-dns-auditor" \
+            "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor" \
+            "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/" \
+            "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/llms.txt"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+            echo "$code  $url"
+            test "$code" -eq 200
+          done

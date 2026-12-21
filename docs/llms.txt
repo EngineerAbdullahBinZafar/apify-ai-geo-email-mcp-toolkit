@@ -1,12 +1,15 @@
-# AI Readiness (GEO / llms.txt) & Email Deliverability MCP Suite
+# AI Search GEO, Email Deliverability & MCP Security Toolkit (@engineer_abz)
 
-> Fast, deterministic, zero-proxy MCP tools & Apify Cloud APIs by Engineer Abdullah Bin Zafar (@engineer_abz) for AI Search Readiness (75+ AI crawlers, llms.txt, A2A/MCP manifests, 25 AEO schemas) and Bulk Email Deliverability (142+ MX/ESP & 73+ outbound SPF SaaS fingerprints, recursive SPF 10-lookup flattening, DMARC, 55 DKIM selectors, BIMI, MTA-STS, TLS & RDAP).
+> Official thin SDK, CLI, GitHub Action, Google Sheets Formulas, n8n/Make blueprints, and free interactive builders for 3 ultra-lean (128-256 MB) deterministic Apify Cloud Actors.
 
-## Cloud Tools & MCP Endpoints
-- [AI Readiness, GEO & llms.txt Auditor (75+ AI Bots)](https://apify.com/engineer_abz/ai-readiness-geo-auditor): Audits 75 global AI crawlers/agents in robots.txt (RFC 9309), X-Robots-Tag, meta robots, /llms.txt, /llms-full.txt, /llms-ctx.txt, /agents.txt, /.well-known/agent-card.json (Google A2A), mcp.json, tdmrep.json, 25 AEO JSON-LD schemas, SSR JS-walls, and generates copy-paste /llms.txt + robots.txt + JSON-LD fixes on 256 MB RAM.
-- [Email Deliverability, DMARC, SPF & TLS DNS Audit](https://apify.com/engineer_abz/email-deliverability-dns-auditor): Audits bulk domains on 128 MB RAM across 142+ MX/ESP & SEG providers, 73+ outbound SPF SaaS ESPs, recursive RFC 7208 SPF 10-lookup compliance, DMARC, 55 built-in DKIM selectors, BIMI, MTA-STS, TLS-RPT, 65+ NS providers, DNSSEC, SSL/TLS :443 cert expiry, RDAP domain age, and generates flattened SPF + hardened DMARC DNS records.
-- [Hosted MCP Server Integration](https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor): Connect directly to Claude Desktop, Cursor, Windsurf, VS Code, LangGraph, or CrewAI.
+## Live Apify Store Actors (MCP-Compatible via mcp.apify.com)
+- [AI Readiness, GEO & llms.txt Auditor (75+ Global AI Bots)](https://apify.com/engineer_abz/ai-readiness-geo-auditor): 256 MB RAM, RFC 9309 + Content-Signal, /llms.txt link health, Google A2A, 25 AEO JSON-LD schemas, sitemap sampling, competitor benchmark, REPORT.md/html, drop-in fixes & Slack/Discord diff alerts ($0.0025/URL).
+- [Email Deliverability, DMARC, SPF & TLS DNS Audit (142+ ESPs & 55 DKIM)](https://apify.com/engineer_abz/email-deliverability-dns-auditor): 128 MB RAM, 142+ MX/SEG & 73+ SPF ESPs, recursive SPF 10-lookup & 255-char splitter, DMARC, 55 DKIM + hints, BIMI Tiny-PS, MTA-STS, dangling CNAMEs, optional DNSBL, TLS :443, RDAP & REPORT.md/html ($0.0020/domain).
+- [MCP & AI Agent Endpoint Security Auditor (Google A2A, OpenAPI, OAuth 2.1)](https://apify.com/engineer_abz/mcp-agent-endpoint-auditor): 128 MB RAM, /.well-known/mcp.json, agent-card.json, OpenAPI, OAuth 2.1 RFC 9728/8414, CORS/HSTS security headers, prompt-injection scanner & copy-paste fix manifests ($0.0020/endpoint).
 
-## Author
-- [Engineer Abdullah Bin Zafar (GitHub)](https://github.com/EngineerAbdullahBinZafar)
-- [Apify Store Creator Profile (@engineer_abz)](https://apify.com/engineer_abz)
+## Documentation & Interactive Tools
+- [Royal Flagship Hub & 4 Free Builders](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
+- [/llms.txt Checker Guide](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/llms-txt-checker/)
+- [Bulk DMARC & SPF 10-Lookup Guide](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dmarc-spf-checker/)
+- [75+ Global AI Crawlers Reference](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/ai-crawlers-list/)
+- [GitHub Repository](https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit)

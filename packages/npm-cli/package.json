@@ -1,0 +1,28 @@
+{
+  "name": "@engineer-abz/geo-email-audit",
+  "version": "1.3.0",
+  "description": "Zero-dependency Node.js CLI for @engineer_abz Apify Cloud Auditors (AI Search GEO / 75 AI Bots, Email Deliverability / DMARC / SPF / 55 DKIM, and MCP / Google A2A Security).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "geo-email-audit": "./bin/geo-email-audit.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "llms-txt",
+    "geo",
+    "ai-seo",
+    "dmarc",
+    "spf",
+    "dkim",
+    "apify"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit.git"
+  },
+  "homepage": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"
+}

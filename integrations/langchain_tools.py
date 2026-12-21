@@ -1,54 +1,35 @@
-"""Drop-in LangChain & CrewAI tool wrappers for @engineer_abz Apify Store Actors."""
+"""LangChain / LangGraph tool wrappers for all 3 @engineer_abz Apify Cloud Actors."""
 
 from __future__ import annotations
 
 import json
 from typing import Any
 
-from apify_audit_toolkit import ApifyAuditClient
+from apify_audit_toolkit.client import ApifyAuditClient
 
 
-def audit_website_geo_tool(url: str, generate_fixes: bool = True) -> str:
-    """Audit a website across 75+ global AI bots, /llms.txt, A2A/MCP manifests, 25 AEO schemas & SSR JS-walls.
+def build_langchain_tools(api_token: str | None = None) -> list[Any]:
+    """Return LangChain StructuredTool instances for GEO, Email Deliverability, and MCP Security."""
+    from langchain_core.tools import tool
 
-    Returns compact JSON with 0-100 GEO score, blocked AI bots, and optional drop-in fix files.
-    Requires APIFY_TOKEN env var ($5/month free credits at https://apify.com).
-    """
-    client = ApifyAuditClient()
-    results = client.audit_websites_geo([url], generate_fix_artifacts=generate_fixes, compact_mode=True)
-    return json.dumps(results[0] if results else {"error": "No result returned"}, indent=2)
+    client = ApifyAuditClient(api_token=api_token)
 
+    @tool("audit_website_ai_readiness_geo")
+    def audit_website_ai_readiness_geo(url: str, generate_fixes: bool = True) -> str:
+        """Audit a website URL across 75+ global AI crawlers, /llms.txt, Content-Signal, A2A/MCP manifests, and 25 AEO JSON-LD schemas."""
+        res = client.audit_websites_geo([url], generate_fix_artifacts=generate_fixes, compact_mode=True)
+        return json.dumps(res, indent=2)
 
-def audit_domain_deliverability_tool(domain: str, generate_fixes: bool = True) -> str:
-    """Audit a domain for email deliverability, 142+ MX/ESP & 73+ outbound SPF SaaS providers, SPF 10-lookup limit, DMARC, 55 DKIM selectors, BIMI, MTA-STS, TLS & RDAP.
+    @tool("audit_domain_email_deliverability")
+    def audit_domain_email_deliverability(domain: str, generate_fixes: bool = True) -> str:
+        """Audit a domain for email deliverability, 142+ MX/ESPs, recursive SPF 10-lookup compliance, DMARC, 55 DKIM selectors, BIMI Tiny-PS, and TLS."""
+        res = client.audit_domains_deliverability([domain], generate_fix_records=generate_fixes, compact_mode=True)
+        return json.dumps(res, indent=2)
 
-    Returns compact JSON with 0-100 score, spoofingRisk, and optional flattened SPF/DMARC fix records.
-    Requires APIFY_TOKEN env var ($5/month free credits at https://apify.com).
-    """
-    client = ApifyAuditClient()
-    results = client.audit_domains_deliverability([domain], generate_fix_records=generate_fixes, compact_mode=True)
-    return json.dumps(results[0] if results else {"error": "No result returned"}, indent=2)
+    @tool("audit_mcp_agent_endpoint_security")
+    def audit_mcp_agent_endpoint_security(endpoint_url: str, generate_fixes: bool = True) -> str:
+        """Audit an MCP or Google A2A agent endpoint for mcp.json, agent-card.json, OAuth 2.1 RFC 9728/8414, CORS/HSTS, and prompt-injection hygiene."""
+        res = client.audit_mcp_endpoints([endpoint_url], generate_fix_manifests=generate_fixes, compact_mode=True)
+        return json.dumps(res, indent=2)
 
-
-def get_langchain_tools() -> list[Any]:
-    """Return LangChain StructuredTool instances if langchain_core is installed."""
-    from langchain_core.tools import StructuredTool  # type: ignore
-
-    return [
-        StructuredTool.from_function(
-            func=audit_website_geo_tool,
-            name="audit_website_ai_geo_readiness",
-            description=(
-                "Audit any website URL for AI Search Readiness (ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok). "
-                "Checks 75 AI crawlers in robots.txt, /llms.txt, A2A/MCP manifests, 25 AEO JSON-LD schemas, and generates drop-in fixes."
-            ),
-        ),
-        StructuredTool.from_function(
-            func=audit_domain_deliverability_tool,
-            name="audit_domain_email_deliverability",
-            description=(
-                "Audit any domain for email deliverability & spoofing risk across 142+ MX/ESP providers, 73+ outbound SPF ESPs, "
-                "recursive SPF 10-lookup compliance, DMARC, 55 DKIM selectors, BIMI, MTA-STS, TLS :443, and flattened SPF/DMARC fixes."
-            ),
-        ),
-    ]
+    return [audit_website_ai_readiness_geo, audit_domain_email_deliverability, audit_mcp_agent_endpoint_security]

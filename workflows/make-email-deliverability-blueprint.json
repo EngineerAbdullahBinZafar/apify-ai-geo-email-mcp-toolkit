@@ -1,0 +1,30 @@
+{
+  "name": "Make.com — Bulk Cold-Email Domain Health & SPF/DMARC Filter (Apify -> Sheets/Slack)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/engineer_abz~email-deliverability-dns-auditor/run-sync-get-dataset-items",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{YOUR_APIFY_TOKEN}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"domains\":[\"example.com\"],\"includeTlsCheck\":true,\"includeRdap\":false,\"generateFixRecords\":true,\"detectChangesSinceLastRun\":true,\"compactMode\":true}"
+      }
+    },
+    {
+      "id": 2,
+      "module": "slack:CreateMessage",
+      "version": 1,
+      "mapper": {
+        "text": "Deliverability Audit: {{1.data[1].normalizedDomain}} — Score: {{1.data[1].overallScore}}/100 | Spoofing Risk: {{1.data[1].spoofingRisk}} | DMARC: {{1.data[1].dmarc.policy}}"
+      }
+    }
+  ]
+}

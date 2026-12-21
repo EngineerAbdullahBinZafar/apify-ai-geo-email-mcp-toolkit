@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>/llms.txt Checker &amp; AI Search GEO Readiness Guide — @engineer_abz</title>
+  <meta name="description" content="Complete technical guide to validating /llms.txt, /llms-full.txt, Cloudflare Content-Signal directives, Google A2A agent-card.json, and 75+ global AI crawlers." />
+  <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/llms-txt-checker/" />
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#04060d;color:#f8fafc;line-height:1.7;margin:0;padding:0}
+    .wrap{max-width:900px;margin:0 auto;padding:48px 24px}
+    a{color:#f5df98;text-decoration:none}
+    .card{background:#0d1322;border:1px solid rgba(212,175,55,0.28);border-radius:18px;padding:28px;margin:24px 0}
+    h1{font-size:2.4rem;color:#f5df98;margin-bottom:12px}
+    h2{color:#fff;margin-top:28px}
+    code,pre{font-family:ui-monospace,monospace;background:#03050b;border-radius:10px}
+    pre{padding:16px;overflow-x:auto;border:1px solid rgba(255,255,255,0.1)}
+    .cta{display:inline-block;background:linear-gradient(135deg,#f5df98,#d4af37);color:#06080f;font-weight:800;padding:13px 24px;border-radius:999px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../">← Back to Royal Flagship Hub</a></p>
+    <h1>/llms.txt Checker &amp; AI Search GEO Audit Guide</h1>
+    <p>Make sure ChatGPT, Claude, Perplexity, Gemini, DeepSeek, and Grok can read, verify, and cite your pages—without accidentally returning SPA HTML soft-404s or blocking live AI search crawlers.</p>
+    <div class="card">
+      <h2>5 Mandatory Checks for a 95+/100 GEO Score</h2>
+      <ol>
+        <li><strong>Valid Non-HTML <code>/llms.txt</code>:</strong> Must serve <code>text/plain</code> or <code>text/markdown</code> with a single <code># H1</code> title, a <code>&gt; Summary</code> blockquote, <code>##</code> sections, and working links (0 broken 404s).</li>
+        <li><strong>Search vs Training Split in <code>robots.txt</code>:</strong> Allow live citation bots (<code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>) and declare Cloudflare/IETF <code>Content-Signal: search=yes, ai-train=no</code>.</li>
+        <li><strong>Agentic <code>/.well-known/</code> Manifests:</strong> Publish <code>agent-card.json</code> (Google A2A), <code>mcp.json</code>, and W3C <code>tdmrep.json</code>.</li>
+        <li><strong>AEO JSON-LD <code>@graph</code>:</strong> Include valid <code>Organization</code>, <code>WebSite</code>, <code>FAQPage</code>, or <code>SoftwareApplication</code> schemas with zero JSON syntax errors.</li>
+        <li><strong>Server-Side Rendered Content:</strong> Ensure core copy renders in initial HTML (avoid empty React/Next JS walls).</li>
+      </ol>
+      <a class="cta" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run Live 75-Bot &amp; /llms.txt Audit on Apify ($0.0025/URL) ↗</a>
+    </div>
+  </div>
+</body>
+</html>

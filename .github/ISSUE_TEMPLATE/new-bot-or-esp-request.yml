@@ -1,0 +1,29 @@
+name: Request New AI Crawler, ESP Fingerprint, or DKIM Selector
+description: Suggest a new AI crawler User-Agent, MX/SPF ESP provider, or DKIM selector for @engineer_abz Apify Auditors.
+title: "[Registry Request] "
+labels: ["enhancement", "registry"]
+body:
+  - type: dropdown
+    id: actor
+    attributes:
+      label: Target Actor
+      options:
+        - AI Readiness, GEO & llms.txt Auditor (75+ AI Bots)
+        - Email Deliverability, DMARC, SPF & TLS DNS Audit (142+ ESPs & 55 DKIM)
+        - MCP & AI Agent Endpoint Security Auditor
+    validations:
+      required: true
+  - type: input
+    id: identifier
+    attributes:
+      label: User-Agent / MX Pattern / SPF Include / DKIM Selector
+      placeholder: "e.g., NewAIBot or include:spf.newesp.com or selector3"
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Official Documentation Link
+      placeholder: "Link to official bot/ESP documentation verifying this signature"
+    validations:
+      required: true

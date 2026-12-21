@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulk DMARC, SPF 10-Lookup &amp; BIMI Tiny-PS Checker Guide — @engineer_abz</title>
+  <meta name="description" content="How to diagnose SPF >10 lookup PermErrors, split 255-char DNS TXT records, enforce DMARC p=reject, audit 55 DKIM selectors, and validate BIMI SVG Tiny-PS logos." />
+  <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dmarc-spf-checker/" />
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#04060d;color:#f8fafc;line-height:1.7;margin:0;padding:0}
+    .wrap{max-width:900px;margin:0 auto;padding:48px 24px}
+    a{color:#6ee7b7;text-decoration:none}
+    .card{background:#0d1322;border:1px solid rgba(16,185,129,0.3);border-radius:18px;padding:28px;margin:24px 0}
+    h1{font-size:2.4rem;color:#f5df98;margin-bottom:12px}
+    .cta{display:inline-block;background:linear-gradient(135deg,#f5df98,#d4af37);color:#06080f;font-weight:800;padding:13px 24px;border-radius:999px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../">← Back to Royal Flagship Hub</a></p>
+    <h1>Bulk DMARC, SPF 10-Lookup &amp; BIMI Security Guide</h1>
+    <p>Keep outbound campaigns out of spam folders and lock down brand spoofing across 500 domains per run on ultra-lean 128 MB compute.</p>
+    <div class="card">
+      <h2>Top 5 Deliverability Killers We Detect Automatically</h2>
+      <ol>
+        <li><strong>SPF &gt;10 Recursive DNS Lookups (RFC 7208 PermError):</strong> Nested <code>include:</code> chains silently fail SPF. Our Actor flattens CIDRs and splits TXT strings into RFC 1035 <code>&lt;=255</code>-char chunks.</li>
+        <li><strong>Multiple <code>v=spf1</code> TXT Records:</strong> Automatically flagged as PermError with merged remediation output.</li>
+        <li><strong>Weak or Missing DMARC (<code>p=none</code>):</strong> Generates a staged upgrade plan to <code>p=reject; sp=reject; rua=...</code>.</li>
+        <li><strong>Invalid BIMI SVG Logos:</strong> Checks <code>baseProfile="tiny-ps"</code> compliance and rejects logos containing unsafe <code>&lt;script&gt;</code> tags.</li>
+        <li><strong>Dangling CNAME Subdomain Takeovers &amp; DNSBL Listings:</strong> Detects stale <code>www</code>/<code>mail</code>/<code>cdn</code> CNAMEs pointing to NXDOMAIN cloud hosts plus optional Spamhaus/URIBL/SURBL checks.</li>
+      </ol>
+      <a class="cta" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Audit Up to 500 Domains on Apify ($0.0020/Domain) ↗</a>
+    </div>
+  </div>
+</body>
+</html>

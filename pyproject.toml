@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apify-geo-email-audit-toolkit"
-version = "1.2.0"
-description = "Official Python SDK & CLI for AI Readiness / GEO / llms.txt Auditor (75+ AI Bots) and Bulk Email Deliverability / DMARC / SPF / TLS DNS Auditor (MCP-ready on Apify)."
+version = "1.3.0"
+description = "Official Python SDK & CLI for AI Readiness / GEO / llms.txt Auditor (75+ AI Bots), Email Deliverability / DMARC / SPF / TLS DNS Auditor (142+ ESPs, 55 DKIM), and MCP / Google A2A Endpoint Security Auditor on Apify."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -15,6 +15,7 @@ authors = [
 keywords = [
   "mcp",
   "model-context-protocol",
+  "google-a2a",
   "llms-txt",
   "geo",
   "aeo",
@@ -23,6 +24,7 @@ keywords = [
   "dmarc",
   "spf",
   "dkim",
+  "bimi",
   "email-deliverability",
   "dns-security",
   "apify"
@@ -32,9 +34,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit"
-"AI Readiness & GEO Auditor (Apify Store)" = "https://apify.com/engineer_abz/ai-readiness-geo-auditor"
-"Email Deliverability & DNS Auditor (Apify Store)" = "https://apify.com/engineer_abz/email-deliverability-dns-auditor"
+Homepage = "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"
+Repository = "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit"
+"AI Readiness & GEO Auditor (Apify)" = "https://apify.com/engineer_abz/ai-readiness-geo-auditor"
+"Email Deliverability & DNS Auditor (Apify)" = "https://apify.com/engineer_abz/email-deliverability-dns-auditor"
+"MCP & AI Agent Endpoint Auditor (Apify)" = "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor"
 
 [project.scripts]
 geo-email-audit = "apify_audit_toolkit.cli:main"

@@ -1,0 +1,30 @@
+{
+  "name": "Make.com — Daily AI Search GEO & llms.txt Change Monitor (Apify -> Slack)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/engineer_abz~ai-readiness-geo-auditor/run-sync-get-dataset-items",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{YOUR_APIFY_TOKEN}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"urls\":[\"https://example.com\"],\"verifyLlmsLinks\":true,\"generateFixArtifacts\":true,\"detectChangesSinceLastRun\":true,\"compactMode\":true}"
+      }
+    },
+    {
+      "id": 2,
+      "module": "slack:CreateMessage",
+      "version": 1,
+      "mapper": {
+        "text": "GEO Audit Score: {{1.data[1].overallScore}}/100 ({{1.data[1].grade}}) — Changed: {{1.data[1].changeDetection.hasChanged}}"
+      }
+    }
+  ]
+}

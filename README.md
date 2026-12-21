@@ -1,96 +1,94 @@
-# AI Search Readiness (GEO / `llms.txt` / 75+ AI Bots) & Email Deliverability (SPF / DMARC / 55 DKIM) — Official MCP, SDK, CLI & CI/CD Suite
+<div align="center">
 
-[![Apify Store — AI Readiness & GEO Auditor](https://img.shields.io/badge/Apify_Store-AI_Readiness_%26_GEO_Auditor-00C853?style=for-the-badge)](https://apify.com/engineer_abz/ai-readiness-geo-auditor)
-[![Apify Store — Email Deliverability & DNS Auditor](https://img.shields.io/badge/Apify_Store-Email_Deliverability_%26_DNS_Auditor-2962FF?style=for-the-badge)](https://apify.com/engineer_abz/email-deliverability-dns-auditor)
-[![MCP Ready](https://img.shields.io/badge/MCP-Claude_%7C_Cursor_%7C_VS_Code_%7C_Windsurf-7C4DFF?style=for-the-badge)](https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor)
+# AI Search GEO, Email Deliverability & MCP Security Toolkit
 
-Official Python SDK, CLI, GitHub Action CI/CD Gate, Model Context Protocol (**MCP**) configurations, and **n8n** automation templates for two ultra-fast, deterministic cloud auditing engines on the Apify Store by **Engineer Abdullah Bin Zafar (`@engineer_abz`)**:
+[![GitHub Pages](https://img.shields.io/badge/Royal_Web_Hub-4_Free_Interactive_Builders-d4af37?style=for-the-badge&logo=githubpages)](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
+[![Apify Store](https://img.shields.io/badge/Apify_Store-3_Live_Actors_(128--256MB)-00a67e?style=for-the-badge&logo=apify)](https://apify.com/engineer_abz)
+[![MCP Ready](https://img.shields.io/badge/MCP_Server-mcp.apify.com-38bdf8?style=for-the-badge)](./mcp/server.json)
+[![Release](https://img.shields.io/github/v/release/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit?style=for-the-badge&color=6366f1)](https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/ci.yml?style=for-the-badge&label=CI)](./.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
-1. **[AI Readiness, GEO & `llms.txt` Auditor (`75+` Global AI Bots)](https://apify.com/engineer_abz/ai-readiness-geo-auditor)** — Audit how ChatGPT (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`), Claude (`ClaudeBot`, `Claude-SearchBot`, `Claude-User`), Perplexity, Gemini, DeepSeek, Grok, Mistral, Apple Intelligence, Firecrawl, Jina, Exa, and 60+ more AI crawlers & agents access, parse, and cite your website (`256 MB` RAM, `$0.0025/URL`). Auto-generates drop-in **`/llms.txt`**, **`robots.txt`**, and **`JSON-LD`** fix files + **scheduled change-monitoring diffs**.
-2. **[Email Deliverability, DMARC, SPF & TLS DNS Audit (`140+` ESPs & `55` DKIM)](https://apify.com/engineer_abz/email-deliverability-dns-auditor)** — Bulk-audit up to 500 domains per run on `128 MB` RAM (`$0.0020/domain`) across **142+ inbound MX/ESP & SEG fingerprints**, **73+ outbound SPF SaaS ESPs**, **recursive RFC 7208 SPF 10-lookup counting**, **DMARC**, **55 built-in DKIM selectors** (RSA/Ed25519 bit-length checks), **BIMI**, **MTA-STS**, **TLS-RPT**, **65+ NS providers**, **DNSSEC**, **SSL/TLS `:443` expiry**, and **RDAP age** — plus auto-generated **flattened `v=spf1` & hardened `_dmarc` DNS records** and **change monitoring**.
+**Official Python SDK, CLI, Node.js `npx` CLI, GitHub Action CI Gate, Google Sheets Formulas, LangChain/OpenAI Agent Tools, n8n/Make Blueprints, and 4 Free Client-Side Builders for `@engineer_abz`'s 3 Ultra-Lean Apify Cloud Actors.**
+
+[Launch Royal Web Hub & 4 Free Builders](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/) · [Apify Store Profile](https://apify.com/engineer_abz) · [MCP Registry Manifest](./mcp/server.json) · [Distribution Playbook](./SUBMISSION_PLAYBOOK.md)
+
+</div>
 
 ---
 
-## 1. Connect to Claude Desktop, Cursor, Windsurf & VS Code (MCP)
+## 3 Live Flagship Apify Cloud Actors (`$0` Proxy · `$0` LLM · `128–256 MB` RAM)
 
-Drop [`mcp/mcp_config.json`](./mcp/mcp_config.json) into your `claude_desktop_config.json` or `.cursor/mcp.json`:
+| Flagship Actor | RAM | PPE Price | Core Capabilities | Live Apify Store |
+| :--- | :---: | :---: | :--- | :--- |
+| **AI Readiness, GEO & `llms.txt` Auditor** (`v1.3`) | `256 MB` | `$0.0025` / URL | 75+ AI bots RFC 9309 + `Content-Signal`, `/llms.txt` link health, Google A2A `agent-card.json`, 25 AEO JSON-LD schemas, sitemap sampling, competitor benchmark, `REPORT.md/html`, drop-in fixes & Slack/Discord diffs | [Open Actor →](https://apify.com/engineer_abz/ai-readiness-geo-auditor) |
+| **Email Deliverability, DMARC, SPF & TLS Audit** (`v1.3`) | `128 MB` | `$0.0020` / dom | 142+ inbound MX/SEG & 73+ outbound SPF ESPs, recursive SPF 10-lookup & 255-char splitter, DMARC, 55 DKIM + smart hints, BIMI Tiny-PS SVG, MTA-STS, dangling CNAMEs, optional DNSBL, TLS :443, RDAP & `REPORT.md/html` | [Open Actor →](https://apify.com/engineer_abz/email-deliverability-dns-auditor) |
+| **MCP & AI Agent Endpoint Security Auditor** (`v1.0`) | `128 MB` | `$0.0020` / ep | `/.well-known/mcp.json`, Google A2A `agent-card.json`, OpenAPI, OAuth 2.1 RFC 9728/8414, HSTS/CORS wildcard checks, prompt-injection scanner inside tool schemas, copy-paste fix manifests & diff alerts | [Open Actor →](https://apify.com/engineer_abz/mcp-agent-endpoint-auditor) |
 
+---
+
+## Architecture & Ecosystem Funnel
+
+```mermaid
+flowchart LR
+  U[Developers / Agencies / AI Agents] --> MCP[Claude / Cursor via mcp.apify.com]
+  U --> SDK[Python SDK / CLI / Node npx / GitHub Action]
+  U --> AUTO[n8n / Make.com / Zapier / Google Sheets]
+  MCP & SDK & AUTO --> A1[AI Readiness GEO Auditor - 256MB]
+  MCP & SDK & AUTO --> A2[Email Deliverability DNS Auditor - 128MB]
+  MCP & SDK & AUTO --> A3[MCP & A2A Security Auditor - 128MB]
+  A1 & A2 & A3 --> OUT[0-100 Score + Drop-In Fixes + Slack/Discord + REPORT.md/html]
+```
+
+---
+
+## Quickstart (60 Seconds)
+
+### 1. Claude Desktop / Cursor / Windsurf (`mcp.apify.com`)
+Copy [`mcp/mcp_config.json`](./mcp/mcp_config.json):
 ```json
 {
   "mcpServers": {
-    "apify-geo-and-email-auditors": {
-      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor",
-      "headers": {
-        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
-      }
+    "apify-engineer-abz-auditors": {
+      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
     }
   }
 }
 ```
 
-> **Free Credits Included:** Every free Apify account receives **$5/month in free usage credits**, enough to audit **2,000+ URLs or 2,500+ domains every month for $0**.
-
-### Copy-Paste Prompts for Your AI Agent
-- **GEO + `llms.txt` Fix Pack:** *"Audit `https://yourdomain.com` with `engineer_abz/ai-readiness-geo-auditor` (`generateFixArtifacts: true`) and give me the blocked AI bots plus ready-to-upload `/llms.txt` and `robots.txt`."*
-- **SPF Flattening & DMARC Hardening:** *"Audit `yourdomain.com` with `engineer_abz/email-deliverability-dns-auditor` (`generateFixRecords: true`) and output the flattened `v=spf1` and `_dmarc` TXT records."*
-
----
-
-## 2. Python SDK & CLI Quickstart
-
+### 2. Python SDK & CLI
 ```bash
-pip install .
-export APIFY_TOKEN="apify_api_..."
+pip install git+https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit.git
+export APIFY_TOKEN="your_apify_token"
 
-# Audit AI Search Readiness + generate drop-in /llms.txt, robots.txt & JSON-LD
-geo-email-audit geo https://apify.com --fix --min-score 80
-
-# Audit Email Deliverability + generate flattened SPF & DMARC TXT records
-geo-email-audit email apify.com --fix --min-score 80
+geo-email-audit geo https://apify.com --fix --report --min-score 80
+geo-email-audit email apify.com --fix --dnsbl --min-score 85
+geo-email-audit mcp https://mcp.apify.com --fix --min-score 70
 ```
 
-```python
-from apify_audit_toolkit import ApifyAuditClient
-
-client = ApifyAuditClient()
-geo_report = client.audit_websites_geo(["https://example.com"], generate_fix_artifacts=True)
-dns_report = client.audit_domains_deliverability(["example.com"], generate_fix_records=True)
-```
-
----
-
-## 3. GitHub Action CI/CD Quality Gate
-
-Prevent deployments from accidentally blocking AI search bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) or breaking SPF (`>10` DNS lookups):
-
+### 3. GitHub Action CI Quality Gate
 ```yaml
-name: AI Search & Email Security Gate
-on:
-  schedule:
-    - cron: "0 8 * * *"
-  workflow_dispatch:
-
-jobs:
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit@main
-        with:
-          apify_token: ${{ secrets.APIFY_TOKEN }}
-          mode: geo
-          targets: "https://yourdomain.com"
-          min_score: "80"
+- uses: EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit@v1
+  with:
+    apify_token: ${{ secrets.APIFY_TOKEN }}
+    mode: "geo"          # "geo" | "email" | "mcp"
+    targets: "https://yourdomain.com"
+    min_score: "80"
+    generate_fixes: "true"
 ```
 
+### 4. Included Integrations & Templates
+- **Google Sheets Custom Formulas:** [`integrations/google_sheets.gs`](./integrations/google_sheets.gs) (`=AUDIT_GEO()`, `=AUDIT_EMAIL_DNS()`, `=AUDIT_MCP_ENDPOINT()`)
+- **LangChain & OpenAI Agents:** [`integrations/langchain_tools.py`](./integrations/langchain_tools.py) · [`integrations/openai_agents_tools.py`](./integrations/openai_agents_tools.py)
+- **Cursor & Claude Code Rules:** [`integrations/cursorrules-snippet.md`](./integrations/cursorrules-snippet.md) · [`integrations/claude-md-snippet.md`](./integrations/claude-md-snippet.md)
+- **n8n, Make.com & Zapier:** [`workflows/`](./workflows/)
+- **Node.js `npx` CLI Package:** [`packages/npm-cli/`](./packages/npm-cli/)
+- **5-Language Quickstarts & Case Studies:** [`examples/`](./examples/) ([GEO 45→98](./examples/case-study-geo-45-to-98.md) · [Email 38→100](./examples/case-study-email-38-to-100.md))
+
 ---
 
-## 4. Ready-to-Import n8n Automation Workflows
-
-- `workflows/n8n-ai-readiness-geo-audit-workflow.json` — Daily scheduled GEO & `llms.txt` regression alert workflow.
-- `workflows/n8n-email-deliverability-bulk-audit-workflow.json` — Daily cold-email & domain DMARC/SPF monitoring workflow.
-
----
-
-## Author & Enterprise Custom Integrations
-
-Built by **Engineer Abdullah Bin Zafar** ([GitHub](https://github.com/EngineerAbdullahBinZafar) · [Apify Store `@engineer_abz`](https://apify.com/engineer_abz)).
+## Companion Open-Source Repositories
+- [`awesome-ai-crawlers-llms-txt`](https://github.com/EngineerAbdullahBinZafar/awesome-ai-crawlers-llms-txt) — Curated 75+ Global AI Crawlers & `/llms.txt` Spec Guide
+- [`awesome-email-deliverability-esp-fingerprints`](https://github.com/EngineerAbdullahBinZafar/awesome-email-deliverability-esp-fingerprints) — 142+ MX/SEG Fingerprints, 73+ Outbound SPF Includes & 55 DKIM Selectors Cheat Sheet
+- [`top-saas-ai-readiness-benchmark`](https://github.com/EngineerAbdullahBinZafar/top-saas-ai-readiness-benchmark) — Live Public AI Search (`llms.txt` & Bot Access) & DMARC Benchmark of Top Global SaaS & AI Companies

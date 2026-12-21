@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.engineerabdullahbinzafar/apify-geo-email-mcp-auditors",
+  "title": "AI Search GEO, Email Deliverability & MCP Security Auditors",
+  "description": "Three ultra-lean (128-256 MB) deterministic Apify MCP tools auditing 75+ global AI crawlers & /llms.txt, bulk SPF/DMARC/55-DKIM/BIMI email deliverability, and MCP/Google A2A endpoint security.",
+  "version": "1.3.0",
+  "websiteUrl": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/",
+  "repository": {
+    "url": "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor"
+    }
+  ]
+}
