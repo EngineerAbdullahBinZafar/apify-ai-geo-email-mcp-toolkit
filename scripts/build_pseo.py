@@ -32,6 +32,163 @@ SPECULATION_RULES = """<script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
 </script>"""
 
+# Load centralized Apify referral & repo config (swap ?fpr=CODE in data/site-config.json)
+_SITE_CFG_PATH = DATA_DIR / "site-config.json"
+if _SITE_CFG_PATH.exists():
+    _SITE_CFG = json.loads(_SITE_CFG_PATH.read_text(encoding="utf-8"))
+    APIFY_REFERRAL_URL = _SITE_CFG.get("apifyReferralUrl") or APIFY_GEO_URL
+else:
+    APIFY_REFERRAL_URL = "https://apify.com/engineer_abz"
+
+BOT_OWNER_DOMAINS: dict[str, str] = {
+    "Alibaba (Quark / Qwen)": "qwen.ai",
+    "Allen Institute (OLMo)": "allenai.org",
+    "Amazon (Alexa / Nova)": "amazon.com",
+    "Andi AI": "andisearch.com",
+    "Anthropic (Claude)": "anthropic.com",
+    "Apple Intelligence": "apple.com",
+    "Baidu (ERNIE Bot)": "baidu.com",
+    "Brave (Leo AI)": "brave.com",
+    "Browserbase": "browserbase.com",
+    "ByteDance (Doubao)": "bytedance.com",
+    "ByteDance (TikTok AI)": "tiktok.com",
+    "Cohere": "cohere.com",
+    "Common Crawl": "commoncrawl.org",
+    "DeepSeek": "deepseek.com",
+    "Diffbot Knowledge Graph": "diffbot.com",
+    "DuckDuckGo (DuckAssist)": "duckduckgo.com",
+    "Exa Neural Search": "exa.ai",
+    "Firecrawl": "firecrawl.dev",
+    "Google (Gemini / Vertex AI)": "google.com",
+    "Huawei (Petal / Pangu)": "huawei.com",
+    "HuggingFace": "huggingface.co",
+    "Jina AI Reader": "jina.ai",
+    "Kagi (FastGPT)": "kagi.com",
+    "LAION / Multimodal": "laion.ai",
+    "Meta (Meta AI / Llama)": "meta.com",
+    "Microsoft (Copilot)": "microsoft.com",
+    "MiniMax AI": "minimaxi.com",
+    "Mistral AI": "mistral.ai",
+    "Mojeek": "mojeek.com",
+    "Moonshot AI (Kimi)": "moonshot.ai",
+    "NICT LLM Corpus": "nict.go.jp",
+    "Naver (HyperCLOVA X)": "naver.com",
+    "OpenAI (ChatGPT)": "openai.com",
+    "Perplexity AI": "perplexity.ai",
+    "Phind": "phind.com",
+    "SenseTime (SenseNova)": "sensetime.com",
+    "Spider.cloud": "spider.cloud",
+    "Tavily AI": "tavily.com",
+    "Tencent (Hunyuan)": "tencent.com",
+    "Timpi AI": "timpi.io",
+    "Webz.io": "webz.io",
+    "Webz.io / Omgili": "webz.io",
+    "Yandex (YaGPT)": "yandex.com",
+    "You.com": "you.com",
+    "Zhipu AI (GLM)": "zhipuai.cn",
+    "iAsk.ai": "iask.ai",
+    "xAI (Grok)": "x.ai",
+}
+
+PROVIDER_DOMAINS: dict[str, str] = {
+    "ActiveCampaign": "activecampaign.com",
+    "Adobe Marketo": "marketo.com",
+    "Alibaba Mail": "alibabacloud.com",
+    "Amazon SES": "aws.amazon.com",
+    "Apple iCloud": "icloud.com",
+    "Atlassian": "atlassian.com",
+    "Braze": "braze.com",
+    "Brevo (Sendinblue)": "brevo.com",
+    "Campaign Monitor": "campaignmonitor.com",
+    "Cisco Secure Email": "cisco.com",
+    "Constant Contact": "constantcontact.com",
+    "Customer.io": "customer.io",
+    "DocuSign": "docusign.com",
+    "Elastic Email": "elasticemail.com",
+    "Enterprise / Multi-ESP Standard": "dmarc.org",
+    "Fastmail": "fastmail.com",
+    "Feishu / Lark": "larksuite.com",
+    "ForwardEmail": "forwardemail.net",
+    "Freshdesk": "freshdesk.com",
+    "Freshworks": "freshworks.com",
+    "Front": "front.com",
+    "GoDaddy": "godaddy.com",
+    "Google Workspace": "workspace.google.com",
+    "Help Scout": "helpscout.com",
+    "Hornetsecurity": "hornetsecurity.com",
+    "Hostinger": "hostinger.com",
+    "HubSpot": "hubspot.com",
+    "IONOS": "ionos.com",
+    "ImprovMX": "improvmx.com",
+    "Infomaniak": "infomaniak.com",
+    "Intercom": "intercom.com",
+    "Kit (ConvertKit)": "kit.com",
+    "Klaviyo": "klaviyo.com",
+    "Loops": "loops.so",
+    "MailChannels": "mailchannels.com",
+    "Mailchimp": "mailchimp.com",
+    "Mailchimp Transactional (Mandrill)": "mandrill.com",
+    "MailerSend": "mailersend.com",
+    "Mailgun": "mailgun.com",
+    "Mailjet": "mailjet.com",
+    "Microsoft 365": "microsoft.com",
+    "Migadu": "migadu.com",
+    "Mimecast": "mimecast.com",
+    "Namecheap Private Email": "namecheap.com",
+    "OVHcloud": "ovhcloud.com",
+    "Oracle NetSuite": "netsuite.com",
+    "Postmark": "postmarkapp.com",
+    "Proofpoint": "proofpoint.com",
+    "Proton Mail": "proton.me",
+    "Rackspace": "rackspace.com",
+    "Resend": "resend.com",
+    "SMTP2GO": "smtp2go.com",
+    "Salesforce": "salesforce.com",
+    "Salesforce Marketing Cloud": "salesforce.com",
+    "Salesforce Pardot": "salesforce.com",
+    "SendGrid": "sendgrid.com",
+    "ServiceNow": "servicenow.com",
+    "Shopify": "shopify.com",
+    "SocketLabs": "socketlabs.com",
+    "SparkPost (Bird)": "bird.com",
+    "Squarespace": "squarespace.com",
+    "Stripe": "stripe.com",
+    "Substack": "substack.com",
+    "Tencent Exmail": "exmail.qq.com",
+    "Titan Email": "titan.email",
+    "VK WorkMail": "vk.company",
+    "Wix": "wix.com",
+    "Workday": "workday.com",
+    "Yandex 360": "yandex.com",
+    "Zendesk": "zendesk.com",
+    "Zoho Campaigns": "zoho.com",
+    "Zoho Mail": "zoho.com",
+    "Zoho ZeptoMail": "zoho.com",
+    "beehiiv": "beehiiv.com",
+}
+
+
+def brand_logo_img(domain: str, alt: str, large: bool = False) -> str:
+    cls = "entity-logo-lg" if large else "entity-logo"
+    sz = 38 if large else 22
+    esc_dom = html.escape(domain)
+    esc_alt = html.escape(alt)
+    return (
+        f'<img class="{cls}" src="https://www.google.com/s2/favicons?domain={esc_dom}&sz=64" '
+        f'alt="{esc_alt}" width="{sz}" height="{sz}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />'
+    )
+
+
+def brand_link_cell(label: str, domain: str | None) -> str:
+    if not domain:
+        return html.escape(label)
+    esc_dom = html.escape(domain)
+    esc_lbl = html.escape(label)
+    return (
+        f'<span class="entity-cell">{brand_logo_img(domain, label)}'
+        f'<a href="https://{esc_dom}" target="_blank" rel="noopener noreferrer">{esc_lbl}</a></span>'
+    )
+
 
 def render_shell(
     *,
@@ -178,8 +335,14 @@ def generate_all() -> None:
         canonical = f"{BASE_URL}/bots/{slug}/"
         q = f"How do I configure robots.txt for {bot['name']} ({bot['owner']})?"
         ans = f"{bot['name']} is operated by {bot['owner']} for {bot['purpose']}. {bot['rfc_note']}"
+        owner_dom = BOT_OWNER_DOMAINS.get(bot["owner"])
+        owner_badge = brand_link_cell(bot["owner"], owner_dom) if owner_dom else html.escape(bot["owner"])
         main_html = f"""
         <div class="prose-card">
+          <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <span class="badge badge-warm">Ecosystem: {owner_badge}</span>
+            <a class="btn btn-ghost btn-sm" href="../">← All 75 AI Bots</a>
+          </div>
           <h2>{html.escape(q)}</h2>
           <p style="margin-bottom:16px">{html.escape(ans)}</p>
           <div class="code-card">
@@ -218,7 +381,7 @@ def generate_all() -> None:
         cmd_index.append({"t": f"Bot: {bot['name']} ({bot['owner']})", "s": f"robots.txt & Content-Signal rules · {bot['category']}", "b": "Bot", "u": f"bots/{slug}/"})
         bot_cards.append(
             f'<tr><td><a href="./{slug}/" style="font-weight:700;color:var(--accent)"><code>{html.escape(bot["name"])}</code></a></td>'
-            f'<td>{html.escape(bot["owner"])}</td><td><span class="badge">{html.escape(bot["category"])}</span></td>'
+            f'<td>{brand_link_cell(bot["owner"], owner_dom)}</td><td><span class="badge">{html.escape(bot["category"])}</span></td>'
             f'<td><a class="btn btn-ghost btn-sm" href="./{slug}/">View Rules →</a></td></tr>'
         )
 
@@ -248,8 +411,14 @@ def generate_all() -> None:
         canonical = f"{BASE_URL}/spf/{slug}/"
         q = f"How many SPF DNS lookups does {esp['name']} use and how do I fix PermError?"
         ans = f"{esp['name']} uses {esp['include_mechanism']} (~{esp['lookup_cost']} DNS lookup(s)). {esp['common_error']}"
+        esp_dom = PROVIDER_DOMAINS.get(esp["name"])
+        esp_badge = brand_link_cell(esp["name"], esp_dom)
         main_html = f"""
         <div class="prose-card">
+          <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <span class="badge badge-warm">Provider: {esp_badge}</span>
+            <a class="btn btn-ghost btn-sm" href="../">← All 73 SPF ESPs</a>
+          </div>
           <h2>{html.escape(q)}</h2>
           <p style="margin-bottom:16px">{html.escape(ans)}</p>
           <div class="code-card">
@@ -284,8 +453,9 @@ def generate_all() -> None:
         urls.append(write_page(f"spf/{slug}/index.html", page))
         llms_chunks.append(f"## {esp['name']} SPF\nURL: {canonical}\n{ans}\n")
         cmd_index.append({"t": f"SPF: {esp['name']}", "s": f"{esp['include_mechanism']} · {esp['lookup_cost']} lookup(s)", "b": "SPF", "u": f"spf/{slug}/"})
+        esp_logo = brand_logo_img(esp_dom, esp["name"]) if esp_dom else ""
         esp_rows.append(
-            f'<tr><td><a href="./{slug}/" style="font-weight:700;color:var(--accent)">{html.escape(esp["name"])}</a></td>'
+            f'<tr><td><span class="entity-cell">{esp_logo}<a href="./{slug}/" style="font-weight:700;color:var(--accent)">{html.escape(esp["name"])}</a></span></td>'
             f'<td><code>{html.escape(esp["include_mechanism"])}</code></td><td class="tnum">{esp["lookup_cost"]}</td>'
             f'<td><a class="btn btn-ghost btn-sm" href="./{slug}/">Fix Guide →</a></td></tr>'
         )
@@ -316,8 +486,14 @@ def generate_all() -> None:
         canonical = f"{BASE_URL}/dkim/{slug}/"
         q = f"How do I verify the '{dk['selector']}' DKIM selector ({dk['provider']})?"
         ans = f"Query TXT record '{dk['dns_query']}' for selector '{dk['selector']}' ({dk['provider']}). {dk['common_error']}"
+        dk_dom = PROVIDER_DOMAINS.get(dk["provider"])
+        dk_badge = brand_link_cell(dk["provider"], dk_dom)
         main_html = f"""
         <div class="prose-card">
+          <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <span class="badge badge-warm">Provider: {dk_badge}</span>
+            <a class="btn btn-ghost btn-sm" href="../">← All 55 DKIM Selectors</a>
+          </div>
           <h2>{html.escape(q)}</h2>
           <p style="margin-bottom:16px">{html.escape(ans)}</p>
           <div class="code-card">
@@ -353,7 +529,7 @@ def generate_all() -> None:
         cmd_index.append({"t": f"DKIM: {dk['selector']} ({dk['provider']})", "s": dk["dns_query"], "b": "DKIM", "u": f"dkim/{slug}/"})
         dkim_rows.append(
             f'<tr><td><a href="./{slug}/" style="font-weight:700;color:var(--accent)"><code>{html.escape(dk["selector"])}</code></a></td>'
-            f'<td>{html.escape(dk["provider"])}</td><td><code>{html.escape(dk["dns_query"])}</code></td>'
+            f'<td>{brand_link_cell(dk["provider"], dk_dom)}</td><td><code>{html.escape(dk["dns_query"])}</code></td>'
             f'<td><a class="btn btn-ghost btn-sm" href="./{slug}/">Guide →</a></td></tr>'
         )
 
@@ -385,15 +561,16 @@ def generate_all() -> None:
             llms_tag = '<span class="txt-good">Valid</span>' if r.get("llms_txt") else '<span class="txt-bad">Missing</span>'
             dmarc_p = html.escape(str(r.get("dmarc_policy", "missing")))
             dmarc_cls = "txt-good" if dmarc_p == "reject" else ("txt-bad" if dmarc_p in {"none", "missing"} else "")
+            dom = str(r["domain"])
             rows_html.append(
                 f'<tr><td class="tnum">#{idx}</td>'
-                f'<td><strong>{html.escape(r["domain"])}</strong></td>'
+                f'<td>{brand_link_cell(dom, dom)}</td>'
                 f'<td class="tnum"><strong>{r["geo_score"]}</strong>/100</td>'
                 f'<td class="tnum"><strong>{r["email_score"]}</strong>/100</td>'
                 f'<td>{llms_tag}</td>'
                 f'<td class="{dmarc_cls}"><code>{dmarc_p}</code></td>'
                 f'<td><span class="badge badge-live">{html.escape(r["grade"])}</span></td>'
-                f'<td><a class="btn btn-ghost btn-sm" href="../#domain={html.escape(r["domain"])}">Live Check →</a></td></tr>'
+                f'<td><a class="btn btn-ghost btn-sm" href="../#domain={html.escape(dom)}">Live Check →</a></td></tr>'
             )
         lb_main = f"""
         <div class="proof-grid" style="margin-bottom:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px">
@@ -406,10 +583,21 @@ def generate_all() -> None:
         <input class="search-bar" id="bot-search" type="search" placeholder="Search Top-100 companies (e.g., openai, anthropic, stripe, apify, vercel, cloudflare)..." />
         <div class="table-card">
           <table id="bots-table">
-            <thead><tr><th>Rank</th><th>Domain</th><th>GEO Score</th><th>Email DNS</th><th>/llms.txt</th><th>DMARC</th><th>Grade</th><th>Action</th></tr></thead>
+            <thead><tr><th>Rank</th><th>Company</th><th>GEO Score</th><th>Email DNS</th><th>/llms.txt</th><th>DMARC</th><th>Grade</th><th>Action</th></tr></thead>
             <tbody>{"".join(rows_html)}</tbody>
           </table>
-        </div>"""
+        </div>
+        <div class="ref-banner">
+          <div>
+            <h3>Want Your Domain Ranked or Audited Against This Top-100?</h3>
+            <p>Start free on Apify with $5/month recurring credits (no credit card required) and run deep 75-bot GEO + 55-DKIM DNS audits in seconds.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-accent" href="{html.escape(APIFY_REFERRAL_URL)}" data-apify-ref target="_blank" rel="noopener">Run Free Audit on Apify ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/EngineerAbdullahBinZafar/top-saas-ai-readiness-benchmark" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.08);color:#FFFBEB;border-color:rgba(255,255,255,0.22)">Dataset on GitHub ★</a>
+          </div>
+        </div>
+        <p style="margin-top:14px;font-size:0.78rem;color:var(--ink-muted);text-align:center">Company logos and trademarks belong to their respective owners. Outbound links are provided for verification and ecosystem reference.</p>"""
         lb_page = render_shell(
             title="2026 Top-100 AI & SaaS AI-Readiness (llms.txt) & DMARC Leaderboard",
             description=f"Live automated benchmark of 100 top AI & SaaS companies: {summ.get('llms_txt_adoption_pct', 0)}% publish /llms.txt and {summ.get('dmarc_reject_pct', 0)}% enforce DMARC p=reject.",
@@ -434,8 +622,10 @@ def generate_all() -> None:
         )
         urls.append(write_page("leaderboard/index.html", lb_page))
 
-    # 5. Write docs/data/cmd-index.json, docs/sitemap.xml, docs/llms-full.txt & data/indexnow_urls.json
+    # 5. Write docs/data/cmd-index.json, docs/data/site-config.json, docs/sitemap.xml, docs/llms-full.txt & data/indexnow_urls.json
     (OUT_DIR / "data").mkdir(parents=True, exist_ok=True)
+    if _SITE_CFG_PATH.exists():
+        (OUT_DIR / "data" / "site-config.json").write_text(_SITE_CFG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     (OUT_DIR / "data" / "cmd-index.json").write_text(json.dumps(cmd_index, separators=(",", ":")), encoding="utf-8")
 
     dedup_urls = list(dict.fromkeys(urls))

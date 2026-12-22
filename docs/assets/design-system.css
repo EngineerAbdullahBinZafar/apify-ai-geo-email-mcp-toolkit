@@ -539,6 +539,106 @@ tr:last-child td { border-bottom: none; }
 .foot-col a:hover { color: var(--accent); }
 .foot-bottom { padding-top: 22px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: var(--ink-muted); }
 
+/* Brand Logo Strip, Entity Logos, Ecosystem Showcase & Referral Banner */
+.brand-strip {
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.brand-strip-label {
+  text-align: center; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+.brand-strip-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+}
+.brand-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 13px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary);
+  transition: transform 150ms var(--ease-snappy), border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.brand-chip:hover {
+  transform: translateY(-1px); border-color: var(--accent-border);
+  color: var(--ink); box-shadow: var(--shadow-sm);
+}
+
+.entity-cell {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-weight: 600; color: var(--ink);
+}
+.entity-cell a {
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid transparent; transition: color 140ms ease, border-color 140ms ease;
+}
+.entity-cell a:hover { color: var(--accent); border-color: var(--accent-border); }
+.entity-logo {
+  width: 22px; height: 22px; border-radius: 6px; object-fit: contain;
+  background: #FFFFFF; border: 1px solid var(--border); padding: 2px; flex-shrink: 0;
+}
+.entity-logo-lg {
+  width: 38px; height: 38px; border-radius: 10px; object-fit: contain;
+  background: #FFFFFF; border: 1px solid var(--border-strong); padding: 5px; flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.monogram-badge {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  color: var(--accent); font-family: var(--font-sans); font-size: 0.68rem; font-weight: 800;
+}
+.monogram-badge-lg { width: 38px; height: 38px; border-radius: 10px; font-size: 0.9rem; }
+
+/* Stylish Ecosystem Showcase (Spotlight Apify + GitHub + Top AI/Dev Tools) */
+.eco-spotlight {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px;
+}
+.eco-hero-card {
+  position: relative; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 180ms var(--ease-snappy), border-color 180ms ease, box-shadow 180ms ease;
+}
+.eco-hero-card:hover { transform: translateY(-3px); border-color: var(--accent-border); box-shadow: var(--shadow-lg); }
+.eco-hero-card.apify-spot {
+  background: linear-gradient(145deg, var(--surface) 0%, var(--emerald-soft) 100%);
+  border-color: var(--emerald-border);
+}
+.eco-hero-card.github-spot {
+  background: linear-gradient(145deg, var(--surface) 0%, var(--accent-soft) 100%);
+  border-color: var(--accent-border);
+}
+.eco-head { display: flex; align-items: center; gap: 14px; }
+.eco-head h3 { font-size: 1.2rem; margin: 0; }
+.eco-head small { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.eco-hero-card p { font-size: 0.92rem; color: var(--ink-secondary); margin: 0; flex-grow: 1; }
+.eco-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+}
+.eco-tile {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms var(--ease-snappy), border-color 160ms ease, box-shadow 160ms ease;
+}
+.eco-tile:hover { transform: translateY(-2px); border-color: var(--accent-border); box-shadow: var(--shadow-md); }
+.eco-tile-meta { min-width: 0; }
+.eco-tile-meta strong { display: block; font-size: 0.88rem; color: var(--ink); line-height: 1.25; }
+.eco-tile-meta span { display: block; font-size: 0.75rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Subtle Editorial Referral Strip */
+.ref-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+  background: linear-gradient(135deg, #1C1917 0%, #292524 100%);
+  color: #FFFBEB; border-radius: var(--radius-lg); padding: 26px 30px;
+  margin-top: 28px; box-shadow: var(--shadow-md); border: 1px solid rgba(252, 211, 77, 0.25);
+}
+.ref-banner h3 { color: #FFFBEB; font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 4px; }
+.ref-banner p { color: #D6D3D1; font-size: 0.9rem; max-width: 600px; }
+
 /* Toast & Scroll Reveal */
 .toast {
   position: fixed; bottom: 24px; right: 24px; z-index: 250;
@@ -566,7 +666,8 @@ tr:last-child td { border-bottom: none; }
   .cmd-trigger-text { display: none; }
 }
 @media (max-width: 960px) {
-  .hero-grid, .roi-box, .panel.active, .cards-3, .foot-grid { grid-template-columns: 1fr; }
+  .hero-grid, .roi-box, .panel.active, .cards-3, .foot-grid, .eco-spotlight { grid-template-columns: 1fr; }
+  .eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-span-7, .bento-span-5, .bento-span-12 { grid-column: span 12; }
   .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -575,7 +676,7 @@ tr:last-child td { border-bottom: none; }
   .brand-name { font-size: 0.84rem; }
   .nav-actions .btn-primary { display: none; }
   .hero { padding: 40px 0 44px; }
-  .roi-cards { grid-template-columns: 1fr; }
+  .roi-cards, .eco-grid { grid-template-columns: 1fr; }
   .roi-stat.highlight { grid-column: span 1; }
 }
 @media (prefers-reduced-motion: reduce) {

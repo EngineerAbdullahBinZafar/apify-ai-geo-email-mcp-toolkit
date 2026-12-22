@@ -50,6 +50,10 @@
     <div class="container-narrow">
       
         <div class="prose-card">
+          <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <span class="badge badge-warm">Provider: <span class="entity-cell"><img class="entity-logo" src="https://www.google.com/s2/favicons?domain=workspace.google.com&sz=64" alt="Google Workspace" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><a href="https://workspace.google.com" target="_blank" rel="noopener noreferrer">Google Workspace</a></span></span>
+            <a class="btn btn-ghost btn-sm" href="../">← All 55 DKIM Selectors</a>
+          </div>
           <h2>How do I verify the &#x27;google&#x27; DKIM selector (Google Workspace)?</h2>
           <p style="margin-bottom:16px">Query TXT record &#x27;google._domainkey.yourdomain.com&#x27; for selector &#x27;google&#x27; (Google Workspace). RSA-2048 DKIM keys for selector &#x27;google&#x27; exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings—or if rotated to weak &lt;2048-bit keys.</p>
           <div class="code-card">

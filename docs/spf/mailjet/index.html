@@ -50,6 +50,10 @@
     <div class="container-narrow">
       
         <div class="prose-card">
+          <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <span class="badge badge-warm">Provider: <span class="entity-cell"><img class="entity-logo" src="https://www.google.com/s2/favicons?domain=mailjet.com&sz=64" alt="Mailjet" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><a href="https://mailjet.com" target="_blank" rel="noopener noreferrer">Mailjet</a></span></span>
+            <a class="btn btn-ghost btn-sm" href="../">← All 73 SPF ESPs</a>
+          </div>
           <h2>How many SPF DNS lookups does Mailjet use and how do I fix PermError?</h2>
           <p style="margin-bottom:16px">Mailjet uses include:mailjet.com (~1 DNS lookup(s)). Combining Mailjet (include:mailjet.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.</p>
           <div class="code-card">

@@ -29,6 +29,7 @@
       calcH2: 'Calculate How Much You Save vs. 4096 MB Browser Scrapers',
       studioH2: '4 Instant Copy-Paste &amp; Download Builders',
       intH2: 'Connect to Claude, Cursor, Python, Node.js, GitHub CI &amp; Google Sheets',
+      ecoH2: 'Essential AI, Cloud &amp; Developer Platforms',
       faqH2: 'Built for Clarity, Zero Surprise Bills'
     },
     es: {
@@ -41,6 +42,7 @@
       calcH2: 'Calcula Cuánto Ahorras frente a Scrapers de 4096 MB',
       studioH2: '4 Generadores Instantáneos Gratis en tu Navegador',
       intH2: 'Conecta con Claude, Cursor, Python, Node.js, GitHub CI y Google Sheets',
+      ecoH2: 'Plataformas Esenciales de IA, Nube y Desarrollo',
       faqH2: 'Claridad Total, Cero Costos Sorpresa'
     },
     fr: {
@@ -53,6 +55,7 @@
       calcH2: 'Calculez vos Économies face aux Scrapers 4096 Mo',
       studioH2: '4 Générateurs Instantanés 100% Gratuits',
       intH2: 'Intégrez Claude, Cursor, Python, Node.js, GitHub CI et Google Sheets',
+      ecoH2: 'Plateformes Essentielles IA, Cloud &amp; Développement',
       faqH2: 'Conçu pour la Clarté, Sans Frais Cachés'
     },
     de: {
@@ -65,6 +68,7 @@
       calcH2: 'Berechnen Sie Ihre Ersparnis gegenüber 4096-MB-Scrapern',
       studioH2: '4 Kostenlose Sofort-Generatoren im Browser',
       intH2: 'Verbinden mit Claude, Cursor, Python, Node.js, GitHub CI &amp; Sheets',
+      ecoH2: 'Wichtige KI-, Cloud- &amp; Entwicklerplattformen',
       faqH2: 'Maximale Klarheit, Keine Versteckten Kosten'
     },
     ar: {
@@ -77,6 +81,7 @@
       calcH2: 'احسب مقدار التوفير مقارنة بأدوات 4096 ميجابايت التقليدية',
       studioH2: '4 أدوات توليد فورية مجانية داخل المتصفح',
       intH2: 'اتصل مع Claude وCursor وPython وNode.js وGitHub CI وGoogle Sheets',
+      ecoH2: 'أهم منصات الذكاء الاصطناعي والسحابة والمطورين',
       faqH2: 'شفافية كاملة بدون أي تكاليف مفاجئة'
     },
     ur: {
@@ -89,6 +94,7 @@
       calcH2: '4096 MB بھاری اسکریپرز کے مقابلے میں اپنی بچت کا حساب لگائیں',
       studioH2: '4 مفت فوری کاپی-پیسٹ اور ڈاؤن لوڈ بلڈرز',
       intH2: 'Claude، Cursor، Python، Node.js، GitHub CI اور Google Sheets سے جوڑیں',
+      ecoH2: 'اہم AI، کلاؤڈ اور ڈیولپر پلیٹ فارمز',
       faqH2: 'شفاف قیمتیں، کوئی پوشیدہ چارجز نہیں'
     },
     zh: {
@@ -101,6 +107,7 @@
       calcH2: '计算相比 4096 MB 传统爬虫为您节省的费用',
       studioH2: '4 款纯浏览器免费即时生成器',
       intH2: '一键接入 Claude、Cursor、Python、Node.js、GitHub CI 与 Google Sheets',
+      ecoH2: '核心 AI、云端与开发者生态平台',
       faqH2: '透明计费，零意外账单'
     },
     ja: {
@@ -113,6 +120,7 @@
       calcH2: '4096 MB ブラウザスクレイパーとのコスト削減額を計算',
       studioH2: 'ブラウザ完結の無料ジェネレーター4選',
       intH2: 'Claude・Cursor・Python・Node.js・GitHub CI・Sheetsと連携',
+      ecoH2: '主要 AI・クラウド・開発者プラットフォーム',
       faqH2: '明快な従量課金、想定外の請求ゼロ'
     }
   };
@@ -758,6 +766,31 @@
       if (pagesEl && st.totalPages) pagesEl.textContent = st.totalPages + '+';
     })
     .catch(() => {});
+
+  // Hydrate centralized Apify referral URL from data/site-config.json
+  fetch(basePrefix + 'data/site-config.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cfg) => {
+      if (cfg && cfg.apifyReferralUrl) {
+        document.querySelectorAll('[data-apify-ref]').forEach((el) => {
+          el.setAttribute('href', cfg.apifyReferralUrl);
+        });
+      }
+    })
+    .catch(() => {});
+
+  // Graceful monogram fallback if any external brand favicon is blocked offline
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img && img.tagName === 'IMG' && (img.classList.contains('entity-logo') || img.classList.contains('entity-logo-lg'))) {
+      const span = document.createElement('span');
+      const isLg = img.classList.contains('entity-logo-lg');
+      span.className = 'monogram-badge' + (isLg ? ' monogram-badge-lg' : '');
+      const lbl = (img.getAttribute('alt') || 'A').trim();
+      span.textContent = lbl.slice(0, 2).toUpperCase();
+      img.replaceWith(span);
+    }
+  }, true);
 
   // =========================================================================
   // 7. RAYCAST GLOBAL COMMAND PALETTE (Cmd+K / Ctrl+K + 203+ Dynamic pSEO Entities!)

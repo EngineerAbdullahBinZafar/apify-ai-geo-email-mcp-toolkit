@@ -50,6 +50,10 @@
     <div class="container-narrow">
       
         <div class="prose-card">
+          <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <span class="badge badge-warm">Provider: <span class="entity-cell"><img class="entity-logo" src="https://www.google.com/s2/favicons?domain=dmarc.org&sz=64" alt="Enterprise / Multi-ESP Standard" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><a href="https://dmarc.org" target="_blank" rel="noopener noreferrer">Enterprise / Multi-ESP Standard</a></span></span>
+            <a class="btn btn-ghost btn-sm" href="../">← All 55 DKIM Selectors</a>
+          </div>
           <h2>How do I verify the &#x27;mail&#x27; DKIM selector (Enterprise / Multi-ESP Standard)?</h2>
           <p style="margin-bottom:16px">Query TXT record &#x27;mail._domainkey.yourdomain.com&#x27; for selector &#x27;mail&#x27; (Enterprise / Multi-ESP Standard). RSA-2048 DKIM keys for selector &#x27;mail&#x27; exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings—or if rotated to weak &lt;2048-bit keys.</p>
           <div class="code-card">
