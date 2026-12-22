@@ -1,36 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bulk DMARC, SPF 10-Lookup &amp; BIMI Tiny-PS Checker Guide — @engineer_abz</title>
-  <meta name="description" content="How to diagnose SPF >10 lookup PermErrors, split 255-char DNS TXT records, enforce DMARC p=reject, audit 55 DKIM selectors, and validate BIMI SVG Tiny-PS logos." />
+  <title>Bulk DMARC, SPF 10-Lookup &amp; BIMI Tiny-PS Guide — Engineer ABZ</title>
+  <meta name="description" content="Diagnose SPF >10 lookup PermErrors, split 255-char DNS TXT records, enforce DMARC p=reject, probe 55 DKIM selectors, and validate BIMI SVG Tiny-PS logos." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dmarc-spf-checker/" />
-  <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#04060d;color:#f8fafc;line-height:1.7;margin:0;padding:0}
-    .wrap{max-width:900px;margin:0 auto;padding:48px 24px}
-    a{color:#6ee7b7;text-decoration:none}
-    .card{background:#0d1322;border:1px solid rgba(16,185,129,0.3);border-radius:18px;padding:28px;margin:24px 0}
-    h1{font-size:2.4rem;color:#f5df98;margin-bottom:12px}
-    .cta{display:inline-block;background:linear-gradient(135deg,#f5df98,#d4af37);color:#06080f;font-weight:800;padding:13px 24px;border-radius:999px;margin-top:12px}
-  </style>
+  <meta property="og:title" content="Bulk DMARC, SPF 10-Lookup &amp; BIMI Security Guide" />
+  <meta property="og:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/design-system.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"},{"@type":"ListItem","position":2,"name":"DMARC & SPF Guide","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dmarc-spf-checker/"}]}
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <p><a href="../">← Back to Royal Flagship Hub</a></p>
-    <h1>Bulk DMARC, SPF 10-Lookup &amp; BIMI Security Guide</h1>
-    <p>Keep outbound campaigns out of spam folders and lock down brand spoofing across 500 domains per run on ultra-lean 128 MB compute.</p>
-    <div class="card">
-      <h2>Top 5 Deliverability Killers We Detect Automatically</h2>
-      <ol>
-        <li><strong>SPF &gt;10 Recursive DNS Lookups (RFC 7208 PermError):</strong> Nested <code>include:</code> chains silently fail SPF. Our Actor flattens CIDRs and splits TXT strings into RFC 1035 <code>&lt;=255</code>-char chunks.</li>
-        <li><strong>Multiple <code>v=spf1</code> TXT Records:</strong> Automatically flagged as PermError with merged remediation output.</li>
-        <li><strong>Weak or Missing DMARC (<code>p=none</code>):</strong> Generates a staged upgrade plan to <code>p=reject; sp=reject; rua=...</code>.</li>
-        <li><strong>Invalid BIMI SVG Logos:</strong> Checks <code>baseProfile="tiny-ps"</code> compliance and rejects logos containing unsafe <code>&lt;script&gt;</code> tags.</li>
-        <li><strong>Dangling CNAME Subdomain Takeovers &amp; DNSBL Listings:</strong> Detects stale <code>www</code>/<code>mail</code>/<code>cdn</code> CNAMEs pointing to NXDOMAIN cloud hosts plus optional Spamhaus/URIBL/SURBL checks.</li>
-      </ol>
-      <a class="cta" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Audit Up to 500 Domains on Apify ($0.0020/Domain) ↗</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-mark">AZ</span><span>Engineer ABZ</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="../#actors">Actors</a>
+        <a href="../#studio">Free Builders</a>
+        <a href="../llms-txt-checker/">llms.txt</a>
+        <a class="active" href="./">DMARC &amp; SPF</a>
+        <a href="../mcp-security-checker/">MCP Security</a>
+        <a href="../ai-crawlers-list/">75 AI Bots</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Email Auditor ↗</a>
+        <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Menu">☰</button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container-narrow">
+      <div class="breadcrumb"><a href="../">Home</a> / <span>DMARC, SPF &amp; BIMI Guide</span></div>
+      <h1>Bulk DMARC, SPF 10-Lookup &amp; BIMI Tiny-PS Guide</h1>
+      <p>Eliminate cold-email spam placement, fix RFC 7208 SPF PermErrors, detect dangling CNAME takeovers, and achieve a 100/100 deliverability score across 500 domains per run.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container-narrow">
+      <div class="prose-card">
+        <h2>5 Deliverability Killers We Catch Automatically</h2>
+        <ol>
+          <li><strong>SPF &gt;10 Recursive Lookups (PermError):</strong> Nested <code>include:</code> chains silently fail SPF. Our Actor flattens CIDRs and outputs RFC 1035 <code>&lt;=255</code>-char <code>spfTxtChunks</code>.</li>
+          <li><strong>Multiple <code>v=spf1</code> TXT Records:</strong> Violates RFC 7208 and causes instant deliverability drops.</li>
+          <li><strong>Weak DMARC (<code>p=none</code>) &amp; Missing DKIM:</strong> Probes 55 built-in ESP selectors and generates smart MX-to-DKIM setup hints.</li>
+          <li><strong>Broken BIMI SVG Logos:</strong> Validates strict <code>baseProfile="tiny-ps"</code> compliance and flags unsafe <code>&lt;script&gt;</code> tags.</li>
+          <li><strong>Dangling CNAME Takeovers &amp; DNSBL Listings:</strong> Checks stale <code>www</code>/<code>mail</code>/<code>cdn</code> CNAMEs pointing to NXDOMAIN cloud hosts plus optional Spamhaus/URIBL/SURBL checks.</li>
+        </ol>
+      </div>
+
+      <div class="prose-card">
+        <h2>100/100 Production DNS Zone Blueprint</h2>
+        <div class="code-card" style="margin-top:12px">
+          <div class="code-bar"><span>dns-zone-hardened.txt</span><button class="code-btn" data-copy="tpl-dns">Copy</button></div>
+          <pre class="code-pre" id="tpl-dns">@              IN TXT "v=spf1 include:_spf.google.com -all"
+_dmarc         IN TXT "v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; pct=100; rua=mailto:dmarc@yourdomain.com"
+_smtp._tls     IN TXT "v=TLSRPTv1; rua=mailto:tls-reports@yourdomain.com"
+_mta-sts       IN TXT "v=STSv1; id=2026122101"
+default._bimi  IN TXT "v=BIMI1; l=https://yourdomain.com/brand-tiny-ps.svg;"</pre>
+        </div>
+      </div>
+
+      <div class="prose-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+        <div>
+          <h2 style="margin-bottom:4px">Bulk-Audit Up to 500 Domains on 128 MB RAM</h2>
+          <p>142+ MX/SEG &amp; 73+ SPF ESPs, 55 DKIM selectors, flattened SPF fixes &amp; executive <code>REPORT.html</code> (`$0.0020/domain`).</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-accent" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Bulk Audit on Apify ↗</a>
+          <a class="btn btn-ghost" href="../#studio">Open SPF Splitter</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 Engineer Abdullah Bin Zafar (@engineer_abz)</span>
+      <span><a href="../">Home</a> · <a href="../llms-txt-checker/">llms.txt Guide</a> · <a href="../mcp-security-checker/">MCP Guide</a> · <a href="../ai-crawlers-list/">75 AI Bots</a></span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
 </body>
 </html>

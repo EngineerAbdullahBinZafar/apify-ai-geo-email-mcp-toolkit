@@ -1,0 +1,23 @@
+# Engineer ABZ — Full AI Search GEO, Email Deliverability & MCP Security Reference
+
+> Complete single-file LLM context for all 3 ultra-lean (128–256 MB) Apify Cloud Actors, Python/Node SDKs, GitHub Action, Google Sheets Formulas, and 4 free interactive builders.
+
+## 1. AI Readiness, GEO & llms.txt Auditor (`engineer_abz/ai-readiness-geo-auditor`)
+- Memory: 256 MB | Price: $0.0025/URL (FREE tier) | Zero proxy, zero LLM.
+- Audits 75 global AI bots (RFC 9309 + Cloudflare `Content-Signal`), `/llms.txt` & `/llms-full.txt` + live broken-link health, Google A2A `agent-card.json`, `mcp.json`, W3C `tdmrep.json`, 25 AEO JSON-LD schemas, SSR JS-wall readability, sitemap sampling, competitor gap analysis, drop-in fix files, Slack/Discord diff alerts, and print-to-PDF `REPORT.html`.
+- Store URL: https://apify.com/engineer_abz/ai-readiness-geo-auditor
+
+## 2. Email Deliverability, DMARC, SPF & TLS DNS Audit (`engineer_abz/email-deliverability-dns-auditor`)
+- Memory: 128 MB | Price: $0.0020/domain (FREE tier) | Zero proxy, zero LLM.
+- Audits up to 500 domains/run across 142+ inbound MX/SEG & 73+ outbound SPF SaaS ESPs, recursive RFC 7208 SPF 10-lookup counter + RFC 1035 <=255-char TXT auto-splitter, DMARC, 55 built-in DKIM selectors + smart MX-to-DKIM hints, BIMI SVG Tiny-PS validator, MTA-STS, TLS-RPT, 65+ NS providers, dangling CNAME takeover risks, optional public DNSBL, TLS :443, RDAP age, Slack/Discord diff alerts, and print-to-PDF `REPORT.html`.
+- Store URL: https://apify.com/engineer_abz/email-deliverability-dns-auditor
+
+## 3. MCP & AI Agent Endpoint Security Auditor (`engineer_abz/mcp-agent-endpoint-auditor`)
+- Memory: 128 MB | Price: $0.0020/endpoint (FREE tier) | Zero proxy, zero LLM.
+- Audits `/.well-known/mcp.json`, Google A2A `/.well-known/agent-card.json`, `ai-plugin.json`, OpenAPI, OAuth 2.1 RFC 9728/8414 discovery, HTTPS/HSTS/CORS wildcard exposure, tool-schema indirect prompt-injection scanner, copy-paste fix manifests, Slack/Discord diffs, and print-to-PDF `REPORT.html`.
+- Store URL: https://apify.com/engineer_abz/mcp-agent-endpoint-auditor
+
+## Interactive Web Hub & Open-Source SDK
+- Web Hub (4 Free Builders + ROI Calculator): https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/
+- GitHub Repository: https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit
+- Hosted MCP Config URL: `https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor`

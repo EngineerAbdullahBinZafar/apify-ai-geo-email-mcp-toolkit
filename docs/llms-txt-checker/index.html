@@ -1,39 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>/llms.txt Checker &amp; AI Search GEO Readiness Guide — @engineer_abz</title>
-  <meta name="description" content="Complete technical guide to validating /llms.txt, /llms-full.txt, Cloudflare Content-Signal directives, Google A2A agent-card.json, and 75+ global AI crawlers." />
+  <title>/llms.txt Checker &amp; AI Search GEO Guide — Engineer ABZ</title>
+  <meta name="description" content="Complete engineering guide to validating /llms.txt, /llms-full.txt, Cloudflare Content-Signal directives, Google A2A agent-card.json, and 75+ global AI crawlers." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/llms-txt-checker/" />
-  <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#04060d;color:#f8fafc;line-height:1.7;margin:0;padding:0}
-    .wrap{max-width:900px;margin:0 auto;padding:48px 24px}
-    a{color:#f5df98;text-decoration:none}
-    .card{background:#0d1322;border:1px solid rgba(212,175,55,0.28);border-radius:18px;padding:28px;margin:24px 0}
-    h1{font-size:2.4rem;color:#f5df98;margin-bottom:12px}
-    h2{color:#fff;margin-top:28px}
-    code,pre{font-family:ui-monospace,monospace;background:#03050b;border-radius:10px}
-    pre{padding:16px;overflow-x:auto;border:1px solid rgba(255,255,255,0.1)}
-    .cta{display:inline-block;background:linear-gradient(135deg,#f5df98,#d4af37);color:#06080f;font-weight:800;padding:13px 24px;border-radius:999px;margin-top:12px}
-  </style>
+  <meta property="og:title" content="/llms.txt Checker &amp; AI Search GEO Guide" />
+  <meta property="og:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/design-system.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"},{"@type":"ListItem","position":2,"name":"/llms.txt Checker Guide","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/llms-txt-checker/"}]}
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <p><a href="../">← Back to Royal Flagship Hub</a></p>
-    <h1>/llms.txt Checker &amp; AI Search GEO Audit Guide</h1>
-    <p>Make sure ChatGPT, Claude, Perplexity, Gemini, DeepSeek, and Grok can read, verify, and cite your pages—without accidentally returning SPA HTML soft-404s or blocking live AI search crawlers.</p>
-    <div class="card">
-      <h2>5 Mandatory Checks for a 95+/100 GEO Score</h2>
-      <ol>
-        <li><strong>Valid Non-HTML <code>/llms.txt</code>:</strong> Must serve <code>text/plain</code> or <code>text/markdown</code> with a single <code># H1</code> title, a <code>&gt; Summary</code> blockquote, <code>##</code> sections, and working links (0 broken 404s).</li>
-        <li><strong>Search vs Training Split in <code>robots.txt</code>:</strong> Allow live citation bots (<code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>) and declare Cloudflare/IETF <code>Content-Signal: search=yes, ai-train=no</code>.</li>
-        <li><strong>Agentic <code>/.well-known/</code> Manifests:</strong> Publish <code>agent-card.json</code> (Google A2A), <code>mcp.json</code>, and W3C <code>tdmrep.json</code>.</li>
-        <li><strong>AEO JSON-LD <code>@graph</code>:</strong> Include valid <code>Organization</code>, <code>WebSite</code>, <code>FAQPage</code>, or <code>SoftwareApplication</code> schemas with zero JSON syntax errors.</li>
-        <li><strong>Server-Side Rendered Content:</strong> Ensure core copy renders in initial HTML (avoid empty React/Next JS walls).</li>
-      </ol>
-      <a class="cta" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run Live 75-Bot &amp; /llms.txt Audit on Apify ($0.0025/URL) ↗</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-mark">AZ</span><span>Engineer ABZ</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="../#actors">Actors</a>
+        <a href="../#studio">Free Builders</a>
+        <a class="active" href="./">llms.txt</a>
+        <a href="../dmarc-spf-checker/">DMARC &amp; SPF</a>
+        <a href="../mcp-security-checker/">MCP Security</a>
+        <a href="../ai-crawlers-list/">75 AI Bots</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run GEO Auditor ↗</a>
+        <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Menu">☰</button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container-narrow">
+      <div class="breadcrumb"><a href="../">Home</a> / <span>/llms.txt &amp; GEO Guide</span></div>
+      <h1>/llms.txt Checker &amp; AI Search GEO Readiness Guide</h1>
+      <p>Ensure ChatGPT, Claude, Perplexity, Gemini, DeepSeek, and Grok can crawl, understand, and cite your site accurately—without SPA soft-404s or broken links.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container-narrow">
+      <div class="prose-card">
+        <h2>5 Mandatory Checks for a 95+/100 GEO Score</h2>
+        <ol>
+          <li><strong>Valid Non-HTML <code>/llms.txt</code>:</strong> Serve <code>text/plain</code> or <code>text/markdown</code> with one <code># H1</code> title, a <code>&gt; Summary</code> blockquote, <code>##</code> sections, and verified HTTP 200 links (zero 404s).</li>
+          <li><strong>AI Search vs Training Split:</strong> Explicitly allow citation crawlers (<code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>) and publish Cloudflare/IETF <code>Content-Signal: search=yes, ai-input=yes, ai-train=no</code>.</li>
+          <li><strong>Agentic <code>/.well-known/</code> Manifests:</strong> Publish <code>agent-card.json</code> (Google A2A), <code>mcp.json</code>, and W3C <code>tdmrep.json</code>.</li>
+          <li><strong>AEO JSON-LD <code>@graph</code>:</strong> Provide valid <code>Organization</code>, <code>WebSite</code>, <code>FAQPage</code>, or <code>SoftwareApplication</code> schemas with zero syntax errors.</li>
+          <li><strong>Server-Side Rendered HTML:</strong> Keep core prose visible in initial HTML (no empty React/Vue JavaScript walls).</li>
+        </ol>
+      </div>
+
+      <div class="prose-card">
+        <h2>Spec-Compliant <code>/llms.txt</code> Blueprint</h2>
+        <div class="code-card" style="margin-top:12px">
+          <div class="code-bar"><span>/llms.txt</span><button class="code-btn" data-copy="tpl-llms">Copy</button></div>
+          <pre class="code-pre" id="tpl-llms"># Your Brand Name
+
+> One-sentence factual summary of what your platform or API solves.
+
+## Core Documentation
+- [Quickstart Guide](https://yourdomain.com/docs/quickstart): 5-minute setup
+- [API Reference](https://yourdomain.com/docs/api): Endpoints, auth &amp; schemas
+- [Pricing](https://yourdomain.com/pricing): Transparent usage tiers</pre>
+        </div>
+      </div>
+
+      <div class="prose-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+        <div>
+          <h2 style="margin-bottom:4px">Audit Live Across 75+ Global AI Bots</h2>
+          <p>Auto-generates drop-in <code>llms.txt</code>, <code>robots.txt</code>, <code>agent-card.json</code> &amp; executive <code>REPORT.html</code> on 256 MB RAM (`$0.0025/URL`).</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-accent" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run Live Audit on Apify ↗</a>
+          <a class="btn btn-ghost" href="../#studio">Open Free Builder</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 Engineer Abdullah Bin Zafar (@engineer_abz)</span>
+      <span><a href="../">Home</a> · <a href="../dmarc-spf-checker/">DMARC Guide</a> · <a href="../mcp-security-checker/">MCP Guide</a> · <a href="../ai-crawlers-list/">75 AI Bots</a></span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
 </body>
 </html>

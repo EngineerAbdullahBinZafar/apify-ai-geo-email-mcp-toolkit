@@ -1,0 +1,14 @@
+{
+  "name": "Engineer ABZ — AI Search GEO, Email DNS & MCP Security Agent",
+  "description": "Google A2A-compatible discovery manifest pointing to three deterministic Apify Cloud MCP Actors (128-256 MB RAM).",
+  "url": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/",
+  "version": "1.3.0",
+  "capabilities": { "streaming": true, "pushNotifications": false },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json", "text/markdown", "text/html"],
+  "skills": [
+    { "id": "geo-audit", "name": "AI Search Readiness & GEO Audit (75+ AI Bots)", "description": "Audit robots.txt, Content-Signal, /llms.txt, A2A/MCP manifests & 25 AEO schemas." },
+    { "id": "email-dns-audit", "name": "Bulk Email Deliverability & DNS Security Audit", "description": "Audit 142+ MX/ESPs, SPF 10-lookup, DMARC, 55 DKIM, BIMI Tiny-PS, TLS & RDAP." },
+    { "id": "mcp-security-audit", "name": "MCP & Google A2A Endpoint Security Audit", "description": "Audit mcp.json, agent-card.json, OAuth 2.1 RFC 9728/8414, CORS/HSTS & prompt-injection hygiene." }
+  ]
+}

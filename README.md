@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./docs/assets/og-banner.png" alt="Engineer ABZ — AI Search GEO, Email Deliverability & MCP Security Infrastructure" width="100%" style="border-radius: 16px;" />
+
 # AI Search GEO, Email Deliverability & MCP Security Toolkit
 
 [![GitHub Pages](https://img.shields.io/badge/Royal_Web_Hub-4_Free_Interactive_Builders-d4af37?style=for-the-badge&logo=githubpages)](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
