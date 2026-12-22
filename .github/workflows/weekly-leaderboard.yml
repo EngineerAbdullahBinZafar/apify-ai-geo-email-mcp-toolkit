@@ -1,0 +1,30 @@
+name: Weekly Top-100 AI & SaaS Leaderboard ($0 Native Audit)
+
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-leaderboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Zero-Cost Top-100 Live DoH & GEO Benchmark
+        run: |
+          python scripts/run_leaderboard.py
+          python scripts/build_pseo.py
+          python scripts/update_stats.py
+      - name: Commit Updated Leaderboard & Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/leaderboard.json data/indexnow_urls.json docs/
+          git diff --staged --quiet || git commit -m "data(leaderboard): weekly automated Top-100 AI & DMARC benchmark [skip ci]"
+          git push

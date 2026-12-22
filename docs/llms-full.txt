@@ -1,23 +1,1109 @@
-# Engineer ABZ — Full AI Search GEO, Email Deliverability & MCP Security Reference
+# Engineer ABZ — Complete 200+ Entity Technical Reference (Updated 2026-12-22)
 
-> Complete single-file LLM context for all 3 ultra-lean (128–256 MB) Apify Cloud Actors, Python/Node SDKs, GitHub Action, Google Sheets Formulas, and 4 free interactive builders.
+> Live Apify MCP Actors: GEO (https://apify.com/engineer_abz/ai-readiness-geo-auditor), Email DNS (https://apify.com/engineer_abz/email-deliverability-dns-auditor), MCP Security (https://apify.com/engineer_abz/mcp-agent-endpoint-auditor).
 
-## 1. AI Readiness, GEO & llms.txt Auditor (`engineer_abz/ai-readiness-geo-auditor`)
-- Memory: 256 MB | Price: $0.0025/URL (FREE tier) | Zero proxy, zero LLM.
-- Audits 75 global AI bots (RFC 9309 + Cloudflare `Content-Signal`), `/llms.txt` & `/llms-full.txt` + live broken-link health, Google A2A `agent-card.json`, `mcp.json`, W3C `tdmrep.json`, 25 AEO JSON-LD schemas, SSR JS-wall readability, sitemap sampling, competitor gap analysis, drop-in fix files, Slack/Discord diff alerts, and print-to-PDF `REPORT.html`.
-- Store URL: https://apify.com/engineer_abz/ai-readiness-geo-auditor
+## GPTBot (OpenAI (ChatGPT) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/gptbot/
+GPTBot is operated by OpenAI (ChatGPT) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: GPTBot
+Disallow: /
 
-## 2. Email Deliverability, DMARC, SPF & TLS DNS Audit (`engineer_abz/email-deliverability-dns-auditor`)
-- Memory: 128 MB | Price: $0.0020/domain (FREE tier) | Zero proxy, zero LLM.
-- Audits up to 500 domains/run across 142+ inbound MX/SEG & 73+ outbound SPF SaaS ESPs, recursive RFC 7208 SPF 10-lookup counter + RFC 1035 <=255-char TXT auto-splitter, DMARC, 55 built-in DKIM selectors + smart MX-to-DKIM hints, BIMI SVG Tiny-PS validator, MTA-STS, TLS-RPT, 65+ NS providers, dangling CNAME takeover risks, optional public DNSBL, TLS :443, RDAP age, Slack/Discord diff alerts, and print-to-PDF `REPORT.html`.
-- Store URL: https://apify.com/engineer_abz/email-deliverability-dns-auditor
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
 
-## 3. MCP & AI Agent Endpoint Security Auditor (`engineer_abz/mcp-agent-endpoint-auditor`)
-- Memory: 128 MB | Price: $0.0020/endpoint (FREE tier) | Zero proxy, zero LLM.
-- Audits `/.well-known/mcp.json`, Google A2A `/.well-known/agent-card.json`, `ai-plugin.json`, OpenAPI, OAuth 2.1 RFC 9728/8414 discovery, HTTPS/HSTS/CORS wildcard exposure, tool-schema indirect prompt-injection scanner, copy-paste fix manifests, Slack/Discord diffs, and print-to-PDF `REPORT.html`.
-- Store URL: https://apify.com/engineer_abz/mcp-agent-endpoint-auditor
+## OAI-SearchBot (OpenAI (ChatGPT) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/oai-searchbot/
+OAI-SearchBot is operated by OpenAI (ChatGPT) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: OAI-SearchBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
 
-## Interactive Web Hub & Open-Source SDK
-- Web Hub (4 Free Builders + ROI Calculator): https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/
-- GitHub Repository: https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit
-- Hosted MCP Config URL: `https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor`
+## ChatGPT-User (OpenAI (ChatGPT) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/chatgpt-user/
+ChatGPT-User is operated by OpenAI (ChatGPT) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: ChatGPT-User
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## ChatGPT-Agent (OpenAI (ChatGPT) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/chatgpt-agent/
+ChatGPT-Agent is operated by OpenAI (ChatGPT) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: ChatGPT-Agent
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## ClaudeBot (Anthropic (Claude) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/claudebot/
+ClaudeBot is operated by Anthropic (Claude) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Claude-SearchBot (Anthropic (Claude) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/claude-searchbot/
+Claude-SearchBot is operated by Anthropic (Claude) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Claude-SearchBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Claude-User (Anthropic (Claude) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/claude-user/
+Claude-User is operated by Anthropic (Claude) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: Claude-User
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Claude-Web (Anthropic (Claude) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/claude-web/
+Claude-Web is operated by Anthropic (Claude) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## anthropic-ai (Anthropic (Claude) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/anthropic-ai/
+anthropic-ai is operated by Anthropic (Claude) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## PerplexityBot (Perplexity AI — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/perplexitybot/
+PerplexityBot is operated by Perplexity AI for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: PerplexityBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Perplexity-User (Perplexity AI — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/perplexity-user/
+Perplexity-User is operated by Perplexity AI for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: Perplexity-User
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Google-Extended (Google (Gemini / Vertex AI) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/google-extended/
+Google-Extended is operated by Google (Gemini / Vertex AI) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Google-CloudVertexBot (Google (Gemini / Vertex AI) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/google-cloudvertexbot/
+Google-CloudVertexBot is operated by Google (Gemini / Vertex AI) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: Google-CloudVertexBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Googlebot (Google (Gemini / Vertex AI) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/googlebot/
+Googlebot is operated by Google (Gemini / Vertex AI) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Googlebot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## GoogleOther (Google (Gemini / Vertex AI) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/googleother/
+GoogleOther is operated by Google (Gemini / Vertex AI) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## GoogleOther-Image (Google (Gemini / Vertex AI) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/googleother-image/
+GoogleOther-Image is operated by Google (Gemini / Vertex AI) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: GoogleOther-Image
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## GoogleOther-Video (Google (Gemini / Vertex AI) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/googleother-video/
+GoogleOther-Video is operated by Google (Gemini / Vertex AI) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: GoogleOther-Video
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Applebot-Extended (Apple Intelligence — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/applebot-extended/
+Applebot-Extended is operated by Apple Intelligence for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Applebot (Apple Intelligence — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/applebot/
+Applebot is operated by Apple Intelligence for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Applebot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## bingbot (Microsoft (Copilot) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/bingbot/
+bingbot is operated by Microsoft (Copilot) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: bingbot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## MSNBot-Media (Microsoft (Copilot) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/msnbot-media/
+MSNBot-Media is operated by Microsoft (Copilot) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: MSNBot-Media
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## GrokBot (xAI (Grok) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/grokbot/
+GrokBot is operated by xAI (Grok) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: GrokBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## xAI-Bot (xAI (Grok) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/xai-bot/
+xAI-Bot is operated by xAI (Grok) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: xAI-Bot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## DeepSeekBot (DeepSeek — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/deepseekbot/
+DeepSeekBot is operated by DeepSeek for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: DeepSeekBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## MistralAI-User (Mistral AI — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/mistralai-user/
+MistralAI-User is operated by Mistral AI for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: MistralAI-User
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## MistralAI-Index (Mistral AI — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/mistralai-index/
+MistralAI-Index is operated by Mistral AI for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: MistralAI-Index
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## MistralAI-Training (Mistral AI — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/mistralai-training/
+MistralAI-Training is operated by Mistral AI for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## MistralBot (Mistral AI — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/mistralbot/
+MistralBot is operated by Mistral AI for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: MistralBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Meta-ExternalAgent (Meta (Meta AI / Llama) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/meta-externalagent/
+Meta-ExternalAgent is operated by Meta (Meta AI / Llama) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Meta-ExternalFetcher (Meta (Meta AI / Llama) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/meta-externalfetcher/
+Meta-ExternalFetcher is operated by Meta (Meta AI / Llama) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: Meta-ExternalFetcher
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Meta-WebIndexer (Meta (Meta AI / Llama) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/meta-webindexer/
+Meta-WebIndexer is operated by Meta (Meta AI / Llama) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Meta-WebIndexer
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## FacebookBot (Meta (Meta AI / Llama) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/facebookbot/
+FacebookBot is operated by Meta (Meta AI / Llama) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## cohere-ai (Cohere — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/cohere-ai/
+cohere-ai is operated by Cohere for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## cohere-training-data-crawler (Cohere — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/cohere-training-data-crawler/
+cohere-training-data-crawler is operated by Cohere for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Amazonbot (Amazon (Alexa / Nova) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/amazonbot/
+Amazonbot is operated by Amazon (Alexa / Nova) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Amazonbot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## AmazonBuyForMe (Amazon (Alexa / Nova) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/amazonbuyforme/
+AmazonBuyForMe is operated by Amazon (Alexa / Nova) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: AmazonBuyForMe
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## DuckAssistBot (DuckDuckGo (DuckAssist) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/duckassistbot/
+DuckAssistBot is operated by DuckDuckGo (DuckAssist) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: DuckAssistBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## YouBot (You.com — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/youbot/
+YouBot is operated by You.com for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: YouBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Bravebot (Brave (Leo AI) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/bravebot/
+Bravebot is operated by Brave (Leo AI) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Bravebot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## PhindBot (Phind — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/phindbot/
+PhindBot is operated by Phind for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: PhindBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## KagiBot (Kagi (FastGPT) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/kagibot/
+KagiBot is operated by Kagi (FastGPT) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: KagiBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## AndiBot (Andi AI — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/andibot/
+AndiBot is operated by Andi AI for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: AndiBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## iaskspider (iAsk.ai — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/iaskspider/
+iaskspider is operated by iAsk.ai for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: iaskspider
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## TimpiBot (Timpi AI — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/timpibot/
+TimpiBot is operated by Timpi AI for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: TimpiBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## MojeekBot (Mojeek — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/mojeekbot/
+MojeekBot is operated by Mojeek for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: MojeekBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## FirecrawlAgent (Firecrawl — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/firecrawlagent/
+FirecrawlAgent is operated by Firecrawl for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: FirecrawlAgent
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## JinaBot (Jina AI Reader — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/jinabot/
+JinaBot is operated by Jina AI Reader for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: JinaBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## ExaBot (Exa Neural Search — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/exabot/
+ExaBot is operated by Exa Neural Search for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: ExaBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## TavilyBot (Tavily AI — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/tavilybot/
+TavilyBot is operated by Tavily AI for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: TavilyBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Diffbot (Diffbot Knowledge Graph — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/diffbot/
+Diffbot is operated by Diffbot Knowledge Graph for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: Diffbot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## BrowserbaseBot (Browserbase — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/browserbasebot/
+BrowserbaseBot is operated by Browserbase for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: BrowserbaseBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## SpiderBot (Spider.cloud — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/spiderbot/
+SpiderBot is operated by Spider.cloud for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: SpiderBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## Webzio-Extended (Webz.io — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/webzio-extended/
+Webzio-Extended is operated by Webz.io for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Webzio-Extended
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## omgili (Webz.io / Omgili — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/omgili/
+omgili is operated by Webz.io / Omgili for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: omgili
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## omgilibot (Webz.io / Omgili — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/omgilibot/
+omgilibot is operated by Webz.io / Omgili for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: omgilibot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## CCBot (Common Crawl — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/ccbot/
+CCBot is operated by Common Crawl for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: CCBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## AI2Bot (Allen Institute (OLMo) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/ai2bot/
+AI2Bot is operated by Allen Institute (OLMo) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: AI2Bot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Ai2Bot-Dolma (Allen Institute (OLMo) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/ai2bot-dolma/
+Ai2Bot-Dolma is operated by Allen Institute (OLMo) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Ai2Bot-Dolma
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## HuggingFace-Bot (HuggingFace — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/huggingface-bot/
+HuggingFace-Bot is operated by HuggingFace for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: HuggingFace-Bot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## img2dataset (LAION / Multimodal — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/img2dataset/
+img2dataset is operated by LAION / Multimodal for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: img2dataset
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## ICC-Crawler (NICT LLM Corpus — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/icc-crawler/
+ICC-Crawler is operated by NICT LLM Corpus for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Bytespider (ByteDance (Doubao) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/bytespider/
+Bytespider is operated by ByteDance (Doubao) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: Bytespider
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## TikTokSpider (ByteDance (TikTok AI) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/tiktokspider/
+TikTokSpider is operated by ByteDance (TikTok AI) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: TikTokSpider
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## PetalBot (Huawei (Petal / Pangu) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/petalbot/
+PetalBot is operated by Huawei (Petal / Pangu) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: PetalBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## PanguBot (Huawei (Petal / Pangu) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/pangubot/
+PanguBot is operated by Huawei (Petal / Pangu) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: PanguBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Baiduspider (Baidu (ERNIE Bot) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/baiduspider/
+Baiduspider is operated by Baidu (ERNIE Bot) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Baiduspider
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## YisouSpider (Alibaba (Quark / Qwen) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/yisouspider/
+YisouSpider is operated by Alibaba (Quark / Qwen) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: YisouSpider
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## HunyuanBot (Tencent (Hunyuan) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/hunyuanbot/
+HunyuanBot is operated by Tencent (Hunyuan) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: HunyuanBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## ChatGLM-Spider (Zhipu AI (GLM) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/chatglm-spider/
+ChatGLM-Spider is operated by Zhipu AI (GLM) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: ChatGLM-Spider
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## MoonshotBot (Moonshot AI (Kimi) — agent)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/moonshotbot/
+MoonshotBot is operated by Moonshot AI (Kimi) for on-demand autonomous AI agent browsing and RAG context extraction. Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.
+```txt
+User-agent: MoonshotBot
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## MiniMaxBot (MiniMax AI — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/minimaxbot/
+MiniMaxBot is operated by MiniMax AI for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: MiniMaxBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## SenseTimeBot (SenseTime (SenseNova) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/sensetimebot/
+SenseTimeBot is operated by SenseTime (SenseNova) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: SenseTimeBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Yeti (Naver (HyperCLOVA X) — search)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/yeti/
+Yeti is operated by Naver (HyperCLOVA X) for real-time AI answer engine indexing and live citation retrieval. Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.
+```txt
+User-agent: Yeti
+Disallow: /admin/
+Allow: /
+# Recommended: keep live search/agent bots open
+```
+
+## YandexAdditional (Yandex (YaGPT) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/yandexadditional/
+YandexAdditional is operated by Yandex (YaGPT) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: YandexAdditional
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## YandexAdditionalBot (Yandex (YaGPT) — training)
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/yandexadditionalbot/
+YandexAdditionalBot is operated by Yandex (YaGPT) for foundation LLM pre-training and multimodal web corpus collection. Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.
+```txt
+# Allow live search while opting out of training:
+User-agent: YandexAdditionalBot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+```
+
+## Google Workspace SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/google-workspace/
+Google Workspace uses include:_spf.google.com (~3 DNS lookup(s)). Combining Google Workspace (include:_spf.google.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Microsoft 365 SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/microsoft-365/
+Microsoft 365 uses include:spf.protection.outlook.com (~3 DNS lookup(s)). Combining Microsoft 365 (include:spf.protection.outlook.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Amazon SES SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/amazon-ses/
+Amazon SES uses include:amazonses.com (~1 DNS lookup(s)). Combining Amazon SES (include:amazonses.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## SendGrid SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/sendgrid/
+SendGrid uses include:sendgrid.net (~1 DNS lookup(s)). Combining SendGrid (include:sendgrid.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Mailgun SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mailgun/
+Mailgun uses include:mailgun.org (~2 DNS lookup(s)). Combining Mailgun (include:mailgun.org) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Postmark SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/postmark/
+Postmark uses include:spf.mtasv.net (~1 DNS lookup(s)). Combining Postmark (include:spf.mtasv.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Mailchimp SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mailchimp/
+Mailchimp uses include:servers.mcsv.net (~1 DNS lookup(s)). Combining Mailchimp (include:servers.mcsv.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Mailchimp Transactional (Mandrill) SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mailchimp-transactional-mandrill/
+Mailchimp Transactional (Mandrill) uses include:spf.mandrillapp.com (~1 DNS lookup(s)). Combining Mailchimp Transactional (Mandrill) (include:spf.mandrillapp.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Brevo (Sendinblue) SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/brevo-sendinblue/
+Brevo (Sendinblue) uses include:sendinblue.com (~2 DNS lookup(s)). Combining Brevo (Sendinblue) (include:sendinblue.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Resend SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/resend/
+Resend uses include:resend.com (~1 DNS lookup(s)). Combining Resend (include:resend.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## MailerSend SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mailersend/
+MailerSend uses include:mailersend.net (~1 DNS lookup(s)). Combining MailerSend (include:mailersend.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## SparkPost (Bird) SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/sparkpost-bird/
+SparkPost (Bird) uses include:sparkpostmail.com (~1 DNS lookup(s)). Combining SparkPost (Bird) (include:sparkpostmail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Loops SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/loops/
+Loops uses include:loops.so (~1 DNS lookup(s)). Combining Loops (include:loops.so) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Customer.io SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/customer-io/
+Customer.io uses include:customeriomail.com (~1 DNS lookup(s)). Combining Customer.io (include:customeriomail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## HubSpot SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/hubspot/
+HubSpot uses include:hubspotemail.net (~3 DNS lookup(s)). Combining HubSpot (include:hubspotemail.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Salesforce SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/salesforce/
+Salesforce uses include:_spf.salesforce.com (~3 DNS lookup(s)). Combining Salesforce (include:_spf.salesforce.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Salesforce Marketing Cloud SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/salesforce-marketing-cloud/
+Salesforce Marketing Cloud uses include:cust-spf.exacttarget.com (~1 DNS lookup(s)). Combining Salesforce Marketing Cloud (include:cust-spf.exacttarget.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Salesforce Pardot SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/salesforce-pardot/
+Salesforce Pardot uses include:pardot.com (~1 DNS lookup(s)). Combining Salesforce Pardot (include:pardot.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Adobe Marketo SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/adobe-marketo/
+Adobe Marketo uses include:mktomail.com (~2 DNS lookup(s)). Combining Adobe Marketo (include:mktomail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Klaviyo SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/klaviyo/
+Klaviyo uses include:klaviyo.com (~1 DNS lookup(s)). Combining Klaviyo (include:klaviyo.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Braze SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/braze/
+Braze uses include:braze.com (~1 DNS lookup(s)). Combining Braze (include:braze.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## ActiveCampaign SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/activecampaign/
+ActiveCampaign uses include:emsd1.com (~1 DNS lookup(s)). Combining ActiveCampaign (include:emsd1.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Constant Contact SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/constant-contact/
+Constant Contact uses include:ccsend.com (~1 DNS lookup(s)). Combining Constant Contact (include:ccsend.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Campaign Monitor SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/campaign-monitor/
+Campaign Monitor uses include:cmail1.com (~1 DNS lookup(s)). Combining Campaign Monitor (include:cmail1.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Kit (ConvertKit) SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/kit-convertkit/
+Kit (ConvertKit) uses include:convertkit.com (~1 DNS lookup(s)). Combining Kit (ConvertKit) (include:convertkit.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## beehiiv SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/beehiiv/
+beehiiv uses include:beehiiv.com (~1 DNS lookup(s)). Combining beehiiv (include:beehiiv.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Substack SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/substack/
+Substack uses include:substack.com (~1 DNS lookup(s)). Combining Substack (include:substack.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Mailjet SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mailjet/
+Mailjet uses include:mailjet.com (~1 DNS lookup(s)). Combining Mailjet (include:mailjet.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Elastic Email SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/elastic-email/
+Elastic Email uses include:elasticemail.com (~1 DNS lookup(s)). Combining Elastic Email (include:elasticemail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## SocketLabs SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/socketlabs/
+SocketLabs uses include:socketlabs.com (~1 DNS lookup(s)). Combining SocketLabs (include:socketlabs.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## SMTP2GO SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/smtp2go/
+SMTP2GO uses include:smtp2go.com (~1 DNS lookup(s)). Combining SMTP2GO (include:smtp2go.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## MailChannels SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mailchannels/
+MailChannels uses include:mailchannels.net (~1 DNS lookup(s)). Combining MailChannels (include:mailchannels.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Zendesk SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/zendesk/
+Zendesk uses include:mail.zendesk.com (~2 DNS lookup(s)). Combining Zendesk (include:mail.zendesk.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Intercom SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/intercom/
+Intercom uses include:intercom.io (~1 DNS lookup(s)). Combining Intercom (include:intercom.io) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Freshdesk SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/freshdesk/
+Freshdesk uses include:freshdesk.com (~1 DNS lookup(s)). Combining Freshdesk (include:freshdesk.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Freshworks SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/freshworks/
+Freshworks uses include:freshworks.com (~1 DNS lookup(s)). Combining Freshworks (include:freshworks.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Help Scout SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/help-scout/
+Help Scout uses include:helpscoutemail.com (~1 DNS lookup(s)). Combining Help Scout (include:helpscoutemail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Front SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/front/
+Front uses include:frontapp.com (~1 DNS lookup(s)). Combining Front (include:frontapp.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Proton Mail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/proton-mail/
+Proton Mail uses include:_spf.protonmail.ch (~1 DNS lookup(s)). Combining Proton Mail (include:_spf.protonmail.ch) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Zoho Mail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/zoho-mail/
+Zoho Mail uses include:zoho.com (~1 DNS lookup(s)). Combining Zoho Mail (include:zoho.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Zoho Campaigns SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/zoho-campaigns/
+Zoho Campaigns uses include:zcsend.net (~1 DNS lookup(s)). Combining Zoho Campaigns (include:zcsend.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Zoho ZeptoMail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/zoho-zeptomail/
+Zoho ZeptoMail uses include:transmail.net (~1 DNS lookup(s)). Combining Zoho ZeptoMail (include:transmail.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Fastmail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/fastmail/
+Fastmail uses include:messagingengine.com (~1 DNS lookup(s)). Combining Fastmail (include:messagingengine.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Apple iCloud SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/apple-icloud/
+Apple iCloud uses include:icloud.com (~1 DNS lookup(s)). Combining Apple iCloud (include:icloud.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Shopify SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/shopify/
+Shopify uses include:shopify.com (~1 DNS lookup(s)). Combining Shopify (include:shopify.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Stripe SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/stripe/
+Stripe uses include:stripe.com (~1 DNS lookup(s)). Combining Stripe (include:stripe.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Squarespace SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/squarespace/
+Squarespace uses include:squarespace.com (~1 DNS lookup(s)). Combining Squarespace (include:squarespace.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Wix SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/wix/
+Wix uses include:wix.com (~1 DNS lookup(s)). Combining Wix (include:wix.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## ServiceNow SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/servicenow/
+ServiceNow uses include:service-now.com (~1 DNS lookup(s)). Combining ServiceNow (include:service-now.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Atlassian SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/atlassian/
+Atlassian uses include:_spf.atlassian.net (~1 DNS lookup(s)). Combining Atlassian (include:_spf.atlassian.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Oracle NetSuite SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/oracle-netsuite/
+Oracle NetSuite uses include:netsuite.com (~1 DNS lookup(s)). Combining Oracle NetSuite (include:netsuite.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Workday SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/workday/
+Workday uses include:workday.com (~1 DNS lookup(s)). Combining Workday (include:workday.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## DocuSign SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/docusign/
+DocuSign uses include:docusign.net (~1 DNS lookup(s)). Combining DocuSign (include:docusign.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Proofpoint SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/proofpoint/
+Proofpoint uses include:pphosted.com (~1 DNS lookup(s)). Combining Proofpoint (include:pphosted.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Mimecast SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/mimecast/
+Mimecast uses include:mimecast.com (~1 DNS lookup(s)). Combining Mimecast (include:mimecast.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Cisco Secure Email SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/cisco-secure-email/
+Cisco Secure Email uses include:iphmx.com (~1 DNS lookup(s)). Combining Cisco Secure Email (include:iphmx.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Hornetsecurity SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/hornetsecurity/
+Hornetsecurity uses include:hornetsecurity.com (~1 DNS lookup(s)). Combining Hornetsecurity (include:hornetsecurity.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## GoDaddy SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/godaddy/
+GoDaddy uses include:secureserver.net (~1 DNS lookup(s)). Combining GoDaddy (include:secureserver.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Rackspace SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/rackspace/
+Rackspace uses include:emailsrvr.com (~1 DNS lookup(s)). Combining Rackspace (include:emailsrvr.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Namecheap Private Email SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/namecheap-private-email/
+Namecheap Private Email uses include:privateemail.com (~1 DNS lookup(s)). Combining Namecheap Private Email (include:privateemail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Titan Email SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/titan-email/
+Titan Email uses include:titan.email (~1 DNS lookup(s)). Combining Titan Email (include:titan.email) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Hostinger SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/hostinger/
+Hostinger uses include:hostinger.com (~1 DNS lookup(s)). Combining Hostinger (include:hostinger.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## OVHcloud SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/ovhcloud/
+OVHcloud uses include:ovh.com (~1 DNS lookup(s)). Combining OVHcloud (include:ovh.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## IONOS SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/ionos/
+IONOS uses include:ionos.com (~1 DNS lookup(s)). Combining IONOS (include:ionos.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Infomaniak SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/infomaniak/
+Infomaniak uses include:infomaniak.ch (~1 DNS lookup(s)). Combining Infomaniak (include:infomaniak.ch) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Migadu SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/migadu/
+Migadu uses include:migadu.com (~1 DNS lookup(s)). Combining Migadu (include:migadu.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## ImprovMX SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/improvmx/
+ImprovMX uses include:improvmx.com (~1 DNS lookup(s)). Combining ImprovMX (include:improvmx.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## ForwardEmail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/forwardemail/
+ForwardEmail uses include:forwardemail.net (~1 DNS lookup(s)). Combining ForwardEmail (include:forwardemail.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Alibaba Mail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/alibaba-mail/
+Alibaba Mail uses include:mxhichina.com (~1 DNS lookup(s)). Combining Alibaba Mail (include:mxhichina.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Tencent Exmail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/tencent-exmail/
+Tencent Exmail uses include:qq.com (~1 DNS lookup(s)). Combining Tencent Exmail (include:qq.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Feishu / Lark SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/feishu-lark/
+Feishu / Lark uses include:feishu.cn (~1 DNS lookup(s)). Combining Feishu / Lark (include:feishu.cn) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## Yandex 360 SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/yandex-360/
+Yandex 360 uses include:yandex.net (~1 DNS lookup(s)). Combining Yandex 360 (include:yandex.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.
+
+## VK WorkMail SPF
+URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/vk-workmail/
+VK WorkMail uses include:mail.ru (~1 DNS lookup(s)). Combining VK WorkMail (include:mail.ru) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.

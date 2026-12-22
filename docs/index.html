@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineer ABZ — AI Search GEO, Email Deliverability &amp; MCP Security Infrastructure</title>
-  <meta name="description" content="Ultra-lean 128–256 MB Apify Cloud Actors &amp; MCP tools for AI Search Readiness (75+ AI bots, llms.txt), Bulk Email Deliverability (142+ ESPs, SPF 10-lookup, DMARC, 55 DKIM), and MCP/A2A Endpoint Security. Includes 4 free interactive builders." />
+  <title>Engineer ABZ — Live DNS Sandbox, AI Search GEO &amp; MCP Security Infrastructure</title>
+  <meta name="description" content="Test any domain live via browser DNS-over-HTTPS, browse our weekly Top-100 AI &amp; SaaS Readiness Leaderboard, or run 3 ultra-lean (128–256 MB) Apify MCP Actors for 75+ AI bots, 142+ ESPs, 55 DKIM &amp; MCP/A2A security." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#08090a" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/" />
   <meta property="og:site_name" content="Engineer ABZ Cloud Infrastructure" />
   <meta property="og:title" content="AI Search GEO, Email Deliverability &amp; MCP Security Suite — @engineer_abz" />
-  <meta property="og:description" content="Three ultra-lean 128–256 MB Apify MCP Actors (up to 25x cheaper than browser scrapers) + 4 free copy-paste &amp; download builders." />
+  <meta property="og:description" content="Live browser DNS-over-HTTPS auditor, Top-100 AI &amp; SaaS Leaderboard, 200+ bot/SPF/DKIM guides, 4 free builders &amp; 3 ultra-lean 128–256 MB Apify MCP Actors." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/" />
   <meta property="og:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/og-banner.png" />
@@ -19,12 +19,15 @@
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Search GEO, Email Deliverability &amp; MCP Security Suite" />
-  <meta name="twitter:description" content="75+ AI bots, 142+ ESPs, 55 DKIM, BIMI Tiny-PS &amp; MCP/A2A security on 128–256 MB RAM. Starting at $0.0020/check." />
+  <meta name="twitter:description" content="Live DNS sandbox, Top-100 AI Leaderboard, 75+ AI bots, 142+ ESPs, 55 DKIM &amp; MCP security on 128–256 MB RAM." />
   <meta name="twitter:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/og-banner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/design-system.css" />
+  <script type="speculationrules">
+  {"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,6 +97,7 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="./" aria-label="Engineer ABZ Home">
@@ -102,13 +106,12 @@
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
         <a href="#actors">Actors</a>
-        <a href="#calculator">ROI Calculator</a>
-        <a href="#studio">Free Builders</a>
-        <a href="#integrations">Integrations</a>
-        <a href="./llms-txt-checker/">llms.txt</a>
-        <a href="./dmarc-spf-checker/">DMARC &amp; SPF</a>
+        <a href="./leaderboard/">Top-100 Leaderboard</a>
+        <a href="#studio">4 Free Builders</a>
+        <a href="./bots/">75 AI Bots</a>
+        <a href="./spf/">73 SPF ESPs</a>
+        <a href="./dkim/">55 DKIM</a>
         <a href="./mcp-security-checker/">MCP Security</a>
-        <a href="./ai-crawlers-list/">75 AI Bots</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" title="Toggle Light / Dark theme" aria-label="Toggle theme">☀️</button>
@@ -119,37 +122,50 @@
   </header>
 
   <main>
-    <!-- Split Executive Hero -->
+    <!-- Split Executive Hero with LIVE Browser DNS-over-HTTPS Sandbox -->
     <section class="hero">
       <canvas id="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
-          <span class="badge badge-live"><span class="dot"></span> 3 Live Apify Actors · 128–256 MB RAM · MCP-Native</span>
+          <span class="badge badge-live"><span class="dot"></span> 3 Live Apify MCP Actors · 210+ Guides · Live DNS Sandbox</span>
           <h1>Deterministic Audits for <span class="hl">AI Search, Email DNS &amp; MCP Security</span>.</h1>
           <p class="hero-sub">
-            Verify 75+ global AI crawlers, bulk DMARC/SPF/55-DKIM deliverability, and MCP/Google A2A endpoints in milliseconds—complete with copy-paste fix files, Slack/Discord diff alerts, and client-ready PDF reports.
+            Type any domain on the right for an instant live DNS-over-HTTPS audit—or run our 128–256 MB Apify Cloud Actors across 75+ AI bots, 142+ ESPs, 55 DKIM selectors, and MCP/A2A security with copy-paste fixes &amp; print-to-PDF reports.
           </p>
           <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="https://apify.com/engineer_abz" target="_blank" rel="noopener">Try Free on Apify ($5 Credit) ↗</a>
-            <a class="btn btn-ghost btn-lg" href="#studio">Use 4 Free Builders ↓</a>
+            <a class="btn btn-primary btn-lg" href="https://apify.com/engineer_abz" target="_blank" rel="noopener">Start Free on Apify ($5 Credit) ↗</a>
+            <a class="btn btn-ghost btn-lg" href="./leaderboard/">View Top-100 AI Leaderboard →</a>
           </div>
           <div class="trust-line">
-            <span>217/217 automated tests passing</span>
-            <span>$0 proxy &amp; $0 LLM overhead</span>
-            <span>Press <kbd class="keycap">⌘K</kbd> to quick-jump anywhere</span>
+            <span>Live CI: <img src="https://img.shields.io/github/actions/workflow/status/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/ci.yml?style=flat-square&label=build" alt="CI Build Status" style="height:18px;vertical-align:middle;border-radius:4px" /></span>
+            <span><strong id="stat-pages">210+</strong> indexed guides</span>
+            <span>Press <kbd class="keycap">⌘K</kbd> to search all bots &amp; ESPs</span>
           </div>
         </div>
 
-        <!-- Live Interactive Audit Preview -->
-        <div class="preview-window" aria-label="Live Verified Audit Output Preview">
+        <!-- LIVE Interactive DNS-over-HTTPS Sandbox + Scorecard Exporter -->
+        <div class="preview-window" aria-label="Live Browser DNS-over-HTTPS Auditor">
           <div class="preview-bar">
             <div class="win-dots"><i></i><i></i><i></i></div>
             <div class="preview-tabs" role="tablist">
-              <button class="preview-tab active" data-pv="geo">GEO Audit</button>
-              <button class="preview-tab" data-pv="email">Email DNS</button>
+              <button class="preview-tab active" data-pv="live">Live DNS Check</button>
+              <button class="preview-tab" data-pv="geo">GEO Cloud</button>
               <button class="preview-tab" data-pv="mcp">MCP Security</button>
             </div>
           </div>
+
+          <form class="sandbox-form" id="live-sandbox-form">
+            <input id="live-domain-input" type="text" value="apify.com" placeholder="Enter any domain (e.g. stripe.com, openai.com)..." aria-label="Domain to audit live via DNS-over-HTTPS" />
+            <button class="btn btn-accent btn-sm" type="submit">Audit Live</button>
+          </form>
+          <div class="quick-chips">
+            <span>Try live:</span>
+            <button class="chip-btn" type="button" data-try-domain="stripe.com">stripe.com</button>
+            <button class="chip-btn" type="button" data-try-domain="openai.com">openai.com</button>
+            <button class="chip-btn" type="button" data-try-domain="anthropic.com">anthropic.com</button>
+            <button class="chip-btn" type="button" data-try-domain="apify.com">apify.com</button>
+          </div>
+
           <div class="preview-body">
             <div class="score-header">
               <div class="ring-wrap">
@@ -157,15 +173,24 @@
                   <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
                   <circle class="ring-fg" id="pv-ring" cx="40" cy="40" r="34"></circle>
                 </svg>
-                <div class="ring-val" id="pv-val">95</div>
+                <div class="ring-val" id="pv-val">100</div>
               </div>
               <div class="score-meta">
-                <h3 id="pv-title">apify.com — Grade A (GEO Ready)</h3>
-                <p id="pv-sub">256 MB RAM · 75/75 AI Bots Allowed · $0.0002 compute</p>
+                <h3 id="pv-title">apify.com — Live Browser Audit</h3>
+                <p id="pv-sub">Querying live Cloudflare DNS-over-HTTPS...</p>
               </div>
             </div>
             <div class="pillar-list" id="pv-pillars"></div>
             <pre class="preview-json" id="pv-json"></pre>
+
+            <div class="sandbox-actions">
+              <button class="btn btn-ghost btn-sm" id="btn-share-audit" type="button">Copy Share Link</button>
+              <button class="btn btn-ghost btn-sm" id="btn-download-scorecard" type="button">Download Scorecard PNG</button>
+            </div>
+            <div class="pro-lock-bar">
+              <span><strong>Unlock Deep Cloud Audit:</strong> 55 DKIM · 75 AI Bots · BIMI Tiny-PS · PDF Report</span>
+              <a class="btn btn-primary btn-sm" data-prefill-actor="email" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Full Cloud Audit ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -174,87 +199,108 @@
     <!-- Verified Proof Band -->
     <div class="proof-band">
       <div class="container proof-grid">
-        <div class="proof-item"><strong>75+</strong><span>Global AI Bots &amp; Agents</span></div>
-        <div class="proof-item"><strong>142+</strong><span>Inbound MX &amp; SEG Rules</span></div>
+        <div class="proof-item"><strong>75+</strong><span>Global AI Bots Audited</span></div>
+        <div class="proof-item"><strong>142+</strong><span>MX / SEG &amp; 73 SPF ESPs</span></div>
         <div class="proof-item"><strong>55</strong><span>Built-In DKIM Selectors</span></div>
-        <div class="proof-item"><strong>128–256 MB</strong><span>Zero-Browser Footprint</span></div>
+        <div class="proof-item"><strong>128–256 MB</strong><span>Up to 32× Leaner RAM</span></div>
         <div class="proof-item"><strong>$0.0020</strong><span>Starting Price / Audit</span></div>
       </div>
     </div>
 
-    <!-- 3 Flagship Actors -->
+    <!-- Asymmetric Staggered Bento Grid for the 3 Flagship Actors -->
     <section class="section" id="actors">
       <div class="container">
         <div class="sec-head">
-          <span class="badge badge-blue">Production Cloud Suite</span>
-          <h2>Three Focused Actors Built for Agencies, RevOps &amp; AI Engineers</h2>
-          <p>Every Actor ships as a hardened sourceless bytecode container with strict JSON Schema validation, SSRF guards, and native <code>mcp.apify.com</code> integration.</p>
+          <span class="badge badge-blue">Staggered Bento Architecture</span>
+          <h2>Three Precision Actors Engineered for Agencies, RevOps &amp; AI Teams</h2>
+          <p>Sourceless bytecode containers, strict JSON Schema validation, SSRF guards, and native <code>mcp.apify.com</code> integration—with white-label client PDF reports.</p>
+          <div style="margin-top:16px">
+            <button class="btn btn-ghost btn-sm" data-open-report type="button">Preview White-Label Client PDF Report ↗</button>
+          </div>
         </div>
 
-        <div class="cards-3">
-          <article class="card">
+        <div class="bento-grid">
+          <!-- Bento Card 1 (Span 7) -->
+          <article class="card bento-span-7">
             <div class="card-head">
               <img class="card-icon" src="./assets/ai-readiness-geo-auditor-icon.png" alt="AI Readiness GEO &amp; llms.txt Auditor Icon" width="56" height="56" />
               <div>
-                <div class="card-persona">For SEO Agencies &amp; SaaS Teams</div>
-                <h3 class="card-title">AI Readiness, GEO &amp; llms.txt Auditor</h3>
+                <div class="card-persona">For SEO Agencies &amp; SaaS Teams · 256 MB · $0.0025/URL</div>
+                <h3 class="card-title">AI Readiness, GEO &amp; llms.txt Auditor (75+ Global AI Bots)</h3>
               </div>
             </div>
-            <p class="card-desc">Verify how ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok &amp; 75+ AI crawlers access, read, and cite your site.</p>
+            <div class="micro-visual">
+              <div class="bot-marquee" aria-hidden="true">
+                <div class="bot-track">
+                  <span class="bot-chip">OAI-SearchBot ✓</span><span class="bot-chip">Claude-SearchBot ✓</span><span class="bot-chip">PerplexityBot ✓</span><span class="bot-chip">GPTBot ✓</span><span class="bot-chip">Google-Extended ✓</span><span class="bot-chip">DeepSeekBot ✓</span><span class="bot-chip">GrokBot ✓</span><span class="bot-chip">MistralAI-User ✓</span><span class="bot-chip">FirecrawlAgent ✓</span><span class="bot-chip">Content-Signal ✓</span>
+                  <span class="bot-chip">OAI-SearchBot ✓</span><span class="bot-chip">Claude-SearchBot ✓</span><span class="bot-chip">PerplexityBot ✓</span><span class="bot-chip">GPTBot ✓</span><span class="bot-chip">Google-Extended ✓</span><span class="bot-chip">DeepSeekBot ✓</span><span class="bot-chip">GrokBot ✓</span><span class="bot-chip">MistralAI-User ✓</span><span class="bot-chip">FirecrawlAgent ✓</span><span class="bot-chip">Content-Signal ✓</span>
+                </div>
+              </div>
+            </div>
+            <p class="card-desc">Audit how ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok &amp; 75+ AI crawlers access, verify, and cite your website—complete with broken <code>/llms.txt</code> link detection, competitor benchmarks, and auto-generated drop-in fixes.</p>
             <ul class="check-list">
-              <li>75-bot RFC 9309 + Cloudflare <code>Content-Signal</code> matrix</li>
-              <li><code>/llms.txt</code> spec &amp; live broken-link checker</li>
-              <li>Google A2A <code>agent-card.json</code>, <code>mcp.json</code> &amp; 25 AEO schemas</li>
-              <li>Sitemap sampling, competitor gap analysis &amp; <code>REPORT.html</code></li>
-              <li>Auto-generated drop-in fix files · <strong>256 MB · $0.0025/URL</strong></li>
+              <li>75-bot RFC 9309 precedence + Cloudflare/IETF <code>Content-Signal</code> directives</li>
+              <li><code>/llms.txt</code> live broken-link checker + Google A2A <code>agent-card.json</code> &amp; W3C <code>tdmrep.json</code></li>
+              <li>25 AEO JSON-LD schemas, sitemap sampling, Slack/Discord alerts &amp; <code>REPORT.html</code></li>
             </ul>
             <div class="card-foot">
-              <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run Actor ↗</a>
-              <a class="btn btn-ghost btn-sm" href="./llms-txt-checker/">Read Guide</a>
+              <a class="btn btn-primary btn-sm" data-prefill-actor="geo" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Run GEO Actor ↗</a>
+              <a class="btn btn-ghost btn-sm" href="./bots/">Explore 75 Bot Guides</a>
+              <button class="btn btn-ghost btn-sm" data-open-report type="button">Sample PDF</button>
             </div>
           </article>
 
-          <article class="card">
+          <!-- Bento Card 2 (Span 5) -->
+          <article class="card bento-span-5">
             <div class="card-head">
               <img class="card-icon" src="./assets/email-deliverability-dns-auditor-icon.png" alt="Email Deliverability DMARC SPF TLS DNS Auditor Icon" width="56" height="56" />
               <div>
-                <div class="card-persona">For Cold-Email, RevOps &amp; SecOps</div>
+                <div class="card-persona">For RevOps &amp; Cold-Email · 128 MB · $0.0020/dom</div>
                 <h3 class="card-title">Email Deliverability, DMARC, SPF &amp; TLS Audit</h3>
               </div>
             </div>
-            <p class="card-desc">Bulk-verify up to 500 domains per run for inbox placement, spoofing risk, provider fingerprinting, and DNS security.</p>
-            <ul class="check-list">
-              <li>142+ inbound MX/SEG &amp; 73+ outbound SPF SaaS ESPs</li>
-              <li>Recursive SPF 10-lookup counter + 255-char TXT splitter</li>
-              <li>DMARC, 55 DKIM selectors + smart MX-to-DKIM hints</li>
-              <li>BIMI SVG Tiny-PS validator, MTA-STS, dangling CNAMEs &amp; DNSBL</li>
-              <li>TLS :443 expiry, RDAP age &amp; fixes · <strong>128 MB · $0.0020/dom</strong></li>
-            </ul>
+            <div class="micro-visual">
+              <div class="spf-tree">
+                <div class="spf-row"><span>Recursive SPF Tree</span><span class="txt-good">4 / 10 Lookups OK</span></div>
+                <div class="spf-row"><span>RFC 1035 TXT Splitter</span><span style="color:#7dd3fc">&lt;=255 char chunks</span></div>
+                <div class="spf-row"><span>DMARC + BIMI Tiny-PS</span><span class="txt-good">p=reject · Valid SVG</span></div>
+              </div>
+            </div>
+            <p class="card-desc">Bulk-verify up to 500 domains per run across 142+ MX/SEG &amp; 73+ SPF ESPs, 55 DKIM selectors, dangling CNAMEs, optional DNSBL, TLS :443 &amp; RDAP.</p>
             <div class="card-foot">
-              <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Actor ↗</a>
-              <a class="btn btn-ghost btn-sm" href="./dmarc-spf-checker/">Read Guide</a>
+              <a class="btn btn-primary btn-sm" data-prefill-actor="email" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Email Actor ↗</a>
+              <a class="btn btn-ghost btn-sm" href="./spf/">73 SPF Guides</a>
             </div>
           </article>
 
-          <article class="card">
-            <div class="card-head">
-              <img class="card-icon" src="./assets/mcp-agent-endpoint-auditor-icon.png" alt="MCP &amp; AI Agent Endpoint Security Auditor Icon" width="56" height="56" />
+          <!-- Bento Card 3 (Span 12 Horizontal Feature Card) -->
+          <article class="card bento-span-12">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center">
               <div>
-                <div class="card-persona">For AI Infrastructure &amp; MCP Builders</div>
-                <h3 class="card-title">MCP &amp; AI Agent Endpoint Security Auditor</h3>
+                <div class="card-head" style="margin-bottom:12px">
+                  <img class="card-icon" src="./assets/mcp-agent-endpoint-auditor-icon.png" alt="MCP &amp; AI Agent Endpoint Security Auditor Icon" width="56" height="56" />
+                  <div>
+                    <div class="card-persona">For AI Infrastructure &amp; MCP Builders · 128 MB · $0.0020/ep</div>
+                    <h3 class="card-title">MCP &amp; AI Agent Endpoint Security Auditor (Google A2A, OpenAPI, OAuth 2.1)</h3>
+                  </div>
+                </div>
+                <p class="card-desc" style="margin-bottom:14px">Pre-flight hosted MCP servers and agent endpoints before production. Validates <code>/.well-known/mcp.json</code>, Google A2A <code>agent-card.json</code>, OAuth 2.1 RFC 9728/8414, CORS/HSTS headers, and scans tool descriptions for indirect prompt injection.</p>
+                <div class="card-foot" style="max-width:440px">
+                  <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/mcp-agent-endpoint-auditor" target="_blank" rel="noopener">Run MCP Security Actor ↗</a>
+                  <a class="btn btn-ghost btn-sm" href="./mcp-security-checker/">Security Checklist</a>
+                </div>
               </div>
-            </div>
-            <p class="card-desc">Audit MCP servers, Google A2A agent cards, OpenAPI specs, OAuth 2.1 metadata, and prompt-injection exposure.</p>
-            <ul class="check-list">
-              <li><code>/.well-known/mcp.json</code>, A2A <code>agent-card.json</code> &amp; OpenAPI</li>
-              <li>OAuth 2.1 RFC 9728 / RFC 8414 &amp; <code>WWW-Authenticate</code> check</li>
-              <li>Indirect prompt-injection scanner inside tool schemas</li>
-              <li>HTTPS, HSTS, CORS wildcard exposure &amp; HTTP/3 / SSE latency</li>
-              <li>Copy-paste fix manifests &amp; diffs · <strong>128 MB · $0.0020/ep</strong></li>
-            </ul>
-            <div class="card-foot">
-              <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/mcp-agent-endpoint-auditor" target="_blank" rel="noopener">Run Actor ↗</a>
-              <a class="btn btn-ghost btn-sm" href="./mcp-security-checker/">Read Guide</a>
+              <div class="micro-visual" style="margin-bottom:0">
+                <div style="font-size:0.74rem;color:#a1a1aa;margin-bottom:10px;font-family:var(--font-mono)">LIVE ENDPOINT SECURITY INSPECTOR</div>
+                <div class="mcp-shield-row" style="margin-bottom:10px">
+                  <span class="mcp-pill">/.well-known/mcp.json ✓</span>
+                  <span class="mcp-pill">agent-card.json (A2A) ✓</span>
+                  <span class="mcp-pill">OAuth 2.1 RFC 9728 ✓</span>
+                  <span class="mcp-pill">HSTS + Strict CORS ✓</span>
+                  <span class="bot-chip">0 Prompt Injections ✓</span>
+                </div>
+                <div style="font-family:var(--font-mono);font-size:0.74rem;color:#71717a">Generates drop-in mcp.json, agent-card.json &amp; Nginx/Cloudflare headers automatically.</div>
+              </div>
             </div>
           </article>
         </div>
@@ -267,12 +313,12 @@
         <div class="sec-head">
           <span class="badge badge-live">Transparent Pay-Per-Event Economics</span>
           <h2>Calculate How Much You Save vs. 4096 MB Browser Scrapers</h2>
-          <p>Slide to your monthly audit volume. Deterministic 128–256 MB architecture cuts infrastructure cost by up to 95%.</p>
+          <p>Drag the slider (with subtle WebAudio tactile ticks) to compare legacy <code>$0.04/item</code> browser scrapers against our <code>$0.0020/item</code> deterministic Actors.</p>
         </div>
         <div class="roi-box">
           <div>
             <h3 style="font-size:1.15rem;margin-bottom:6px">Monthly URLs, Domains, or Endpoints Audited</h3>
-            <p style="font-size:0.9rem;color:var(--ink-secondary)">Dragging the slider compares typical <code>$0.04/item</code> browser/API tools against our <code>$0.0020/item</code> deterministic Actors.</p>
+            <p style="font-size:0.9rem;color:var(--ink-secondary)">Zero headless Chrome, zero residential proxy fees, zero LLM token bills.</p>
             <div class="slider-wrap">
               <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700">
                 <span>Volume</span>
@@ -310,7 +356,7 @@
         <div class="sec-head">
           <span class="badge badge-blue">100% Free · Runs Locally in Your Browser</span>
           <h2>4 Instant Copy-Paste &amp; Download Builders</h2>
-          <p>Generate compliant files in seconds—no signup required. Ready to verify 500 live domains automatically? Connect Apify Cloud in one click.</p>
+          <p>Generate compliant files in seconds—with pre-filled one-click Apify Cloud JSON handoff.</p>
         </div>
 
         <div class="studio">
@@ -333,7 +379,7 @@
                   <option value="allow-all">Allow All 75 AI Search &amp; Training Crawlers</option>
                 </select>
               </div>
-              <a class="btn btn-primary" style="width:100%" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Audit Live Site Across 75 AI Bots on Apify ↗</a>
+              <a class="btn btn-primary" style="width:100%" data-prefill-actor="geo" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Audit This URL Across 75 AI Bots on Apify ↗</a>
             </div>
             <div class="code-card">
               <div class="code-bar">
@@ -360,7 +406,7 @@
               </div>
               <div class="field"><label for="dmarc-rua">Aggregate Report Email (rua=)</label><input id="dmarc-rua" value="dmarc@acme.example.com" /></div>
               <div class="field"><label for="dmarc-svg">BIMI Tiny-PS SVG Logo URL (Optional)</label><input id="dmarc-svg" value="https://acme.example.com/logo-tiny-ps.svg" /></div>
-              <a class="btn btn-primary" style="width:100%" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Verify Live DNS, 55 DKIM &amp; TLS on Apify ↗</a>
+              <a class="btn btn-primary" style="width:100%" data-prefill-actor="email" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Verify This Domain's 55 DKIM &amp; TLS on Apify ↗</a>
             </div>
             <div class="code-card">
               <div class="code-bar">
@@ -381,7 +427,7 @@
                 <textarea id="spf-input" rows="5">v=spf1 include:_spf.google.com include:sendgrid.net include:servers.mcsv.net include:mailgun.org include:spf.protection.outlook.com include:spf.mtasv.net include:amazonses.com include:_spf.salesforce.com include:spf.hubspot.com include:spf.brevo.com include:spf.zendesk.com ~all</textarea>
               </div>
               <p style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:14px">Detects RFC 7208 <code>&gt;10</code> lookup PermErrors and splits long TXT records into RFC 1035 <code>&lt;=255</code>-character quoted chunks.</p>
-              <a class="btn btn-primary" style="width:100%" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Auto-Flatten Recursive Nested IPs on Apify ↗</a>
+              <a class="btn btn-primary" style="width:100%" data-prefill-actor="email" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Auto-Flatten Recursive Nested IPs on Apify ↗</a>
             </div>
             <div class="code-card">
               <div class="code-bar">
@@ -402,7 +448,7 @@
               <div class="field"><label for="ld-url">Website URL</label><input id="ld-url" value="https://acme.example.com" /></div>
               <div class="field"><label for="ld-q">FAQ Question</label><input id="ld-q" value="How does automated GEO and DNS auditing work?" /></div>
               <div class="field"><label for="ld-a">FAQ Answer</label><textarea id="ld-a" rows="3">It runs deterministic 128–256 MB cloud checks across 75+ AI bots, SPF/DMARC/DKIM DNS records, and MCP endpoints with copy-paste fixes.</textarea></div>
-              <a class="btn btn-primary" style="width:100%" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Validate Live JSON-LD @graph on Apify ↗</a>
+              <a class="btn btn-primary" style="width:100%" data-prefill-actor="geo" href="https://apify.com/engineer_abz/ai-readiness-geo-auditor" target="_blank" rel="noopener">Validate Live JSON-LD @graph on Apify ↗</a>
             </div>
             <div class="code-card">
               <div class="code-bar">
@@ -419,13 +465,12 @@
       </div>
     </section>
 
-    <!-- 6-Tab Integration Dock -->
+    <!-- 5-Tab Developer Integration Dock -->
     <section class="section section-alt" id="integrations">
       <div class="container">
         <div class="sec-head">
-          <span class="badge badge-live">Drop-In Developer Experience</span>
-          <h2>Connect in 60 Seconds to Any AI Agent, IDE, Spreadsheet, or CI Pipeline</h2>
-          <p>Zero proprietary lock-in. Use Apify's hosted MCP Server, Python/Node SDKs, GitHub Actions, Google Sheets, or n8n/Make.</p>
+          <span class="badge badge-live">60-Second Drop-In SDKs</span>
+          <h2>Connect to Claude, Cursor, Python, Node.js, GitHub CI &amp; Google Sheets</h2>
         </div>
         <div class="studio">
           <div class="tab-bar" data-tab-group="int" role="tablist">
@@ -501,24 +546,55 @@ APIFY_TOKEN="your_apify_token" node packages/npm-cli/bin/geo-email-audit.mjs mcp
         <div class="faq-list">
           <div class="faq-item open">
             <button class="faq-q" aria-expanded="true">Why are these Actors up to 25× cheaper than legacy scrapers?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Traditional tools launch 4096 MB headless Chromium browsers or bill residential proxies and LLM API tokens. Our Actors run pure async Python (`httpx`, `dnspython`, native TLS) on 128–256 MB RAM—delivering deterministic millisecond results with `$0` proxy or LLM surcharges.</div>
+            <div class="faq-a">Traditional tools launch 4096 MB headless Chromium browsers or bill residential proxies and LLM API tokens. Our Actors run pure async Python on 128–256 MB RAM—delivering deterministic millisecond results with $0 proxy or LLM surcharges.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">What happens if an input URL or domain is invalid or unreachable?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Every Actor enforces strict fair Pay-Per-Event billing: invalid URLs, `NXDOMAIN` domains, unreachable targets, and SSRF-blocked internal IPs emit clean structured error records and incur `$0` primary event charges.</div>
+            <div class="faq-a">Every Actor enforces strict fair Pay-Per-Event billing: invalid URLs, NXDOMAIN domains, unreachable targets, and SSRF-blocked internal IPs emit clean structured error records and incur $0 primary event charges.</div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">Can agencies hand the generated `REPORT.html` straight to clients?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Yes. Set `generateExecutiveReport: true` on any of the 3 Actors to save a white-label, print-to-PDF-ready `REPORT.html` (complete with circular score gauges, pillar bars, and prioritized fixes) plus `REPORT.md` in Apify Key-Value Store.</div>
+            <button class="faq-q" aria-expanded="false">Can agencies hand the generated REPORT.html straight to clients?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Yes. Set generateExecutiveReport: true on any of the 3 Actors to save a white-label, print-to-PDF-ready REPORT.html (with circular score gauges, severity badges, and prioritized fixes) plus REPORT.md in Apify Key-Value Store.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">How do I start for $0 without a credit card?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Apify gives every free account `$5/month` in free platform credits forever—enough to run ~2,000–2,500 live audits per month across our 3 Actors with zero credit card required.</div>
+            <div class="faq-a">Apify gives every free account $5/month in free platform credits forever—enough to run ~2,000–2,500 live audits per month across our 3 Actors with zero credit card required.</div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Interactive White-Label Client PDF Report Preview Modal -->
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-label="Sample White-Label Client Executive Report">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:18px">
+        <div>
+          <span class="badge badge-live" style="margin-bottom:6px">Actual REPORT.html Output Preview</span>
+          <h3 style="font-size:1.2rem">White-Label Agency Executive Report (Print-to-PDF Ready)</h3>
+        </div>
+        <button class="icon-btn" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="proof-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px;background:var(--bg-subtle);padding:16px;border-radius:14px;border:1px solid var(--border)">
+        <div class="proof-item"><strong style="color:var(--accent)">95 / 100</strong><span>GEO Score (Grade A)</span></div>
+        <div class="proof-item"><strong>75 / 75</strong><span>AI Bots Allowed</span></div>
+        <div class="proof-item"><strong style="color:var(--accent)">p=reject</strong><span>DMARC Enforced</span></div>
+      </div>
+      <div class="table-card" style="margin-bottom:18px">
+        <table style="min-width:100%">
+          <thead><tr><th>Target</th><th>Score</th><th>Status</th><th>Top Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>apify.com</code></td><td class="txt-good">95 / 100 (A)</td><td>Valid <code>/llms.txt</code></td><td>0 Critical Issues</td></tr>
+            <tr><td><code>rival-saas.example</code></td><td class="txt-bad">48 / 100 (D)</td><td>Blocked <code>PerplexityBot</code></td><td>Apply drop-in <code>robots.txt</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <span style="font-size:0.84rem;color:var(--ink-secondary)">Enable <code>"generateExecutiveReport": true</code> on any Actor to export <code>REPORT.html</code> &amp; <code>REPORT.md</code>.</span>
+        <a class="btn btn-accent btn-sm" href="https://apify.com/engineer_abz" target="_blank" rel="noopener">Generate Real Report on Apify ↗</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -528,7 +604,12 @@ APIFY_TOKEN="your_apify_token" node packages/npm-cli/bin/geo-email-audit.mjs mcp
             <span class="brand-mark">AZ</span>
             <span>Engineer ABZ</span>
           </a>
-          <p>Deterministic, ultra-lean Apify Cloud Actors &amp; MCP security infrastructure engineered by Engineer Abdullah Bin Zafar.</p>
+          <p style="margin-bottom:12px">Deterministic, ultra-lean Apify Cloud Actors &amp; MCP security infrastructure engineered by Engineer Abdullah Bin Zafar.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <a class="self-audit-pill" href="./llms.txt" target="_blank">✓ Self-Audit: /llms.txt</a>
+            <a class="self-audit-pill" href="./.well-known/mcp.json" target="_blank">✓ mcp.json</a>
+            <a class="self-audit-pill" href="./.well-known/agent-card.json" target="_blank">✓ A2A Card</a>
+          </div>
         </div>
         <div class="foot-col">
           <h4>Live Apify Actors</h4>
@@ -539,27 +620,27 @@ APIFY_TOKEN="your_apify_token" node packages/npm-cli/bin/geo-email-audit.mjs mcp
           </ul>
         </div>
         <div class="foot-col">
-          <h4>Technical Guides</h4>
+          <h4>Programmatic Directories (210+)</h4>
           <ul>
-            <li><a href="./llms-txt-checker/">/llms.txt &amp; GEO Guide</a></li>
-            <li><a href="./dmarc-spf-checker/">DMARC, SPF &amp; BIMI Guide</a></li>
-            <li><a href="./mcp-security-checker/">MCP &amp; A2A Security Guide</a></li>
-            <li><a href="./ai-crawlers-list/">75+ AI Crawlers Directory</a></li>
+            <li><a href="./leaderboard/">Top-100 AI &amp; SaaS Leaderboard</a></li>
+            <li><a href="./bots/">75 AI Bot Rule Pages</a></li>
+            <li><a href="./spf/">73 Outbound SPF ESP Guides</a></li>
+            <li><a href="./dkim/">55 DKIM Selector Guides</a></li>
           </ul>
         </div>
         <div class="foot-col">
-          <h4>Open Source &amp; Specs</h4>
+          <h4>Open Source &amp; Feeds</h4>
           <ul>
             <li><a href="https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit" target="_blank" rel="noopener">GitHub SDK &amp; CI Action</a></li>
             <li><a href="https://github.com/EngineerAbdullahBinZafar/awesome-ai-crawlers-llms-txt" target="_blank" rel="noopener">Awesome AI Crawlers</a></li>
             <li><a href="https://github.com/EngineerAbdullahBinZafar/awesome-email-deliverability-esp-fingerprints" target="_blank" rel="noopener">Awesome ESP Fingerprints</a></li>
-            <li><a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a></li>
+            <li><a href="./llms-full.txt">llms-full.txt</a> · <a href="./sitemap.xml">sitemap.xml</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
         <span>© 2026 Engineer Abdullah Bin Zafar (@engineer_abz). MIT Open-Source Toolkit.</span>
-        <span>Built for Claude, Cursor, ChatGPT, n8n &amp; Apify Cloud</span>
+        <span>Press <kbd class="keycap">⌘K</kbd> anywhere · Built for Claude, Cursor, ChatGPT &amp; Apify Cloud</span>
       </div>
     </div>
   </footer>

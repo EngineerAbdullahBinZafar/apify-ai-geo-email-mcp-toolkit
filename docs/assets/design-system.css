@@ -555,6 +555,119 @@ kbd.keycap {
 .reveal.visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  #mesh-canvas { display: none; }
+  #mesh-canvas, .bot-track { display: none; animation: none; }
 }
+
+/* ==========================================================================
+   2026 BLEEDING-EDGE WEB PLATFORM SECRETS & CONVERSION COMPONENTS
+   ========================================================================== */
+@view-transition { navigation: auto; }
+
+/* GPU-Locked Reading Progress Bar (compositor thread) */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2.5px; z-index: 150;
+  background: linear-gradient(90deg, var(--indigo), var(--accent), var(--blue));
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: growProgress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes growProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Live Hero DNS-over-HTTPS Sandbox Bar */
+.sandbox-form {
+  display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle); align-items: center;
+}
+.sandbox-form input {
+  flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border-strong);
+  border-radius: 9px; padding: 9px 12px; color: var(--ink);
+  font-family: var(--font-mono); font-size: 0.84rem;
+}
+.sandbox-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.quick-chips {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px 0; font-size: 0.74rem; color: var(--ink-muted); align-items: center;
+}
+.chip-btn {
+  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink-secondary);
+  padding: 2px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer;
+}
+.chip-btn:hover { border-color: var(--accent); color: var(--ink); }
+.sandbox-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+}
+.sandbox-actions .btn { flex: 1; min-width: 130px; }
+.pro-lock-bar {
+  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  font-size: 0.78rem;
+}
+
+/* Staggered Asymmetric Bento Grid for Actors */
+.bento-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px;
+}
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-12 { grid-column: span 12; }
+@media (max-width: 960px) {
+  .bento-span-7, .bento-span-5, .bento-span-12 { grid-column: span 12; }
+}
+
+/* Embedded Live Micro-Visuals inside Bento Cards */
+.micro-visual {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 16px; overflow: hidden;
+}
+.bot-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.bot-track {
+  display: flex; gap: 8px; width: max-content;
+  animation: botScroll 22s linear infinite;
+}
+@keyframes botScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.bot-chip {
+  font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 9px; border-radius: 6px;
+  background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);
+  white-space: nowrap;
+}
+.spf-tree { display: grid; gap: 7px; font-family: var(--font-mono); font-size: 0.75rem; color: #e4e4e7; }
+.spf-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mcp-shield-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mcp-pill {
+  font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 10px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.13); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* Interactive White-Label Report Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 220;
+  background: rgba(4, 5, 8, 0.74); backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 820px; max-height: 88vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 20px; box-shadow: var(--shadow-lg); padding: 26px;
+  transition: opacity 180ms var(--ease-snappy), transform 180ms var(--ease-snappy);
+}
+@starting-style {
+  .modal-backdrop.open .modal-box { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+/* Self-Audit & Live Telemetry Pills */
+.self-audit-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
+  font-size: 0.78rem; font-weight: 700; cursor: pointer;
+}
+.telemetry-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 16px;
+}
+
 

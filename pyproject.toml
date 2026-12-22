@@ -42,3 +42,8 @@ Repository = "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp
 
 [project.scripts]
 geo-email-audit = "apify_audit_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apify_audit_toolkit*"]
+exclude = ["docs*", "examples*", "integrations*", "mcp*", "packages*", "scripts*", "workflows*", "data*"]

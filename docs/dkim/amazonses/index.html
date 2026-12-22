@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DKIM Selector &#x27;amazonses&#x27; (Amazon SES) DNS Guide — Engineer ABZ</title>
+  <meta name="description" content="Query TXT record &#x27;amazonses._domainkey.yourdomain.com&#x27; for selector &#x27;amazonses&#x27; (Amazon SES). RSA-2048 DKIM keys for selector &#x27;amazonses&#x27; exceed 255 charac" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dkim/amazonses/" />
+  <meta property="og:title" content="DKIM Selector &#x27;amazonses&#x27; (Amazon SES) DNS Guide" />
+  <meta property="og:description" content="Query TXT record &#x27;amazonses._domainkey.yourdomain.com&#x27; for selector &#x27;amazonses&#x27; (Amazon SES). RSA-2048 DKIM keys for selector &#x27;amazonses&#x27; exceed 255 charac" />
+  <meta property="og:url" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dkim/amazonses/" />
+  <meta property="og:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/design-system.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"},{"@type":"ListItem","position":2,"name":"55 DKIM Selectors","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dkim/"},{"@type":"ListItem","position":3,"name":"amazonses","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/dkim/amazonses/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I verify the 'amazonses' DKIM selector (Amazon SES)?","acceptedAnswer":{"@type":"Answer","text":"Query TXT record 'amazonses._domainkey.yourdomain.com' for selector 'amazonses' (Amazon SES). RSA-2048 DKIM keys for selector 'amazonses' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys."}}]}]}</script>
+  <script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-mark">AZ</span><span>Engineer ABZ</span></a>
+      <nav class="nav-links" id="nav-links"><a href="../../#actors">Actors</a><a href="../../leaderboard/">Top-100 Leaderboard</a><a href="../../bots/">75 AI Bots</a><a href="../../spf/">73 SPF ESPs</a><a class="active" href="../../dkim/">55 DKIM</a><a href="../../mcp-security-checker/">MCP Security</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Scan 55 DKIM ↗</a>
+        <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container-narrow">
+      <div class="breadcrumb"><a href="../../">Home</a> / <a href="../">55 DKIM Selectors</a> / <span>amazonses</span></div>
+      <span class="badge badge-live" style="margin-bottom:14px">DKIM Selector · Amazon SES</span>
+      <h1>DKIM Selector <code>amazonses</code> Verification Guide</h1>
+      <p>DNS Query: <code>amazonses._domainkey.yourdomain.com</code></p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container-narrow">
+      
+        <div class="prose-card">
+          <h2>How do I verify the &#x27;amazonses&#x27; DKIM selector (Amazon SES)?</h2>
+          <p style="margin-bottom:16px">Query TXT record &#x27;amazonses._domainkey.yourdomain.com&#x27; for selector &#x27;amazonses&#x27; (Amazon SES). RSA-2048 DKIM keys for selector &#x27;amazonses&#x27; exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings—or if rotated to weak &lt;2048-bit keys.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>DKIM DNS Verification (amazonses._domainkey.yourdomain.com)</span>
+              <button class="code-btn" data-copy="dkim-code">Copy Snippet</button>
+            </div>
+            <pre class="code-pre" id="dkim-code">amazonses._domainkey IN TXT &quot;v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...&quot;</pre>
+          </div>
+        </div>
+        <div class="prose-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+          <div>
+            <h2 style="margin-bottom:4px">Probe 'amazonses' + 54 Other DKIM Selectors Live</h2>
+            <p>Check RSA key bit length (&lt;2048-bit weak key alerts), Ed25519 keys, DMARC, BIMI Tiny-PS &amp; TLS on 128 MB RAM ($0.0020/domain).</p>
+          </div>
+          <a class="btn btn-accent" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Scan All 55 DKIM Selectors ↗</a>
+        </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-bottom" style="border-top:none;padding-top:0">
+      <span>Updated 2026-12-22 · Engineer Abdullah Bin Zafar (@engineer_abz)</span>
+      <span><a href="../../">Home</a> · <a href="../../leaderboard/">Top-100 Leaderboard</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../sitemap.xml">sitemap.xml</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

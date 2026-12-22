@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit (ConvertKit) SPF Include &amp; 10-Lookup PermError Fix — Engineer ABZ</title>
+  <meta name="description" content="Kit (ConvertKit) uses include:convertkit.com (~1 DNS lookup(s)). Combining Kit (ConvertKit) (include:convertkit.com) with Workspace, CRM, and marketing inc" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="canonical" href="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/kit-convertkit/" />
+  <meta property="og:title" content="Kit (ConvertKit) SPF Include &amp; 10-Lookup PermError Fix" />
+  <meta property="og:description" content="Kit (ConvertKit) uses include:convertkit.com (~1 DNS lookup(s)). Combining Kit (ConvertKit) (include:convertkit.com) with Workspace, CRM, and marketing inc" />
+  <meta property="og:url" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/kit-convertkit/" />
+  <meta property="og:image" content="https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/design-system.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"},{"@type":"ListItem","position":2,"name":"73 SPF ESPs","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/"},{"@type":"ListItem","position":3,"name":"Kit (ConvertKit)","item":"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/spf/kit-convertkit/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many SPF DNS lookups does Kit (ConvertKit) use and how do I fix PermError?","acceptedAnswer":{"@type":"Answer","text":"Kit (ConvertKit) uses include:convertkit.com (~1 DNS lookup(s)). Combining Kit (ConvertKit) (include:convertkit.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement."}}]}]}</script>
+  <script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-mark">AZ</span><span>Engineer ABZ</span></a>
+      <nav class="nav-links" id="nav-links"><a href="../../#actors">Actors</a><a href="../../leaderboard/">Top-100 Leaderboard</a><a href="../../bots/">75 AI Bots</a><a class="active" href="../../spf/">73 SPF ESPs</a><a href="../../dkim/">55 DKIM</a><a href="../../mcp-security-checker/">MCP Security</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Email Auditor ↗</a>
+        <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container-narrow">
+      <div class="breadcrumb"><a href="../../">Home</a> / <a href="../">73 SPF ESPs</a> / <span>Kit (ConvertKit)</span></div>
+      <span class="badge badge-live" style="margin-bottom:14px">SPF RFC 7208 · Lookup Cost: 1</span>
+      <h1>Kit (ConvertKit) SPF Record &amp; 10-Lookup Fix</h1>
+      <p>Standard mechanism: <code>include:convertkit.com</code></p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container-narrow">
+      
+        <div class="prose-card">
+          <h2>How many SPF DNS lookups does Kit (ConvertKit) use and how do I fix PermError?</h2>
+          <p style="margin-bottom:16px">Kit (ConvertKit) uses include:convertkit.com (~1 DNS lookup(s)). Combining Kit (ConvertKit) (include:convertkit.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>DNS TXT Record (@) — Kit (ConvertKit)</span>
+              <button class="code-btn" data-copy="spf-code">Copy Record</button>
+            </div>
+            <pre class="code-pre" id="spf-code">v=spf1 include:convertkit.com -all</pre>
+          </div>
+        </div>
+        <div class="prose-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+          <div>
+            <h2 style="margin-bottom:4px">Auto-Flatten Nested Kit (ConvertKit) SPF Lookups</h2>
+            <p>Recursively count lookups, auto-split &gt;255-char DNS TXT chunks, and probe 55 DKIM selectors on 128 MB RAM ($0.0020/domain).</p>
+          </div>
+          <a class="btn btn-accent" href="https://apify.com/engineer_abz/email-deliverability-dns-auditor" target="_blank" rel="noopener">Run Bulk SPF &amp; DMARC Audit ↗</a>
+        </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-bottom" style="border-top:none;padding-top:0">
+      <span>Updated 2026-12-22 · Engineer Abdullah Bin Zafar (@engineer_abz)</span>
+      <span><a href="../../">Home</a> · <a href="../../leaderboard/">Top-100 Leaderboard</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../sitemap.xml">sitemap.xml</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1837 @@
+{
+  "bots": [
+    {
+      "slug": "gptbot",
+      "name": "GPTBot",
+      "owner": "OpenAI (ChatGPT)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "GPTBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "oai-searchbot",
+      "name": "OAI-SearchBot",
+      "owner": "OpenAI (ChatGPT)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "OAI-SearchBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: OAI-SearchBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "chatgpt-user",
+      "name": "ChatGPT-User",
+      "owner": "OpenAI (ChatGPT)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "ChatGPT-User",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: ChatGPT-User\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "chatgpt-agent",
+      "name": "ChatGPT-Agent",
+      "owner": "OpenAI (ChatGPT)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "ChatGPT-Agent",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: ChatGPT-Agent\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "claudebot",
+      "name": "ClaudeBot",
+      "owner": "Anthropic (Claude)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "ClaudeBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "claude-searchbot",
+      "name": "Claude-SearchBot",
+      "owner": "Anthropic (Claude)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Claude-SearchBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Claude-SearchBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "claude-user",
+      "name": "Claude-User",
+      "owner": "Anthropic (Claude)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "Claude-User",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: Claude-User\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "claude-web",
+      "name": "Claude-Web",
+      "owner": "Anthropic (Claude)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Claude-Web",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "anthropic-ai",
+      "name": "anthropic-ai",
+      "owner": "Anthropic (Claude)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "anthropic-ai",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "perplexitybot",
+      "name": "PerplexityBot",
+      "owner": "Perplexity AI",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "PerplexityBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: PerplexityBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "perplexity-user",
+      "name": "Perplexity-User",
+      "owner": "Perplexity AI",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "Perplexity-User",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: Perplexity-User\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "google-extended",
+      "name": "Google-Extended",
+      "owner": "Google (Gemini / Vertex AI)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Google-Extended",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "google-cloudvertexbot",
+      "name": "Google-CloudVertexBot",
+      "owner": "Google (Gemini / Vertex AI)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "Google-CloudVertexBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: Google-CloudVertexBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "googlebot",
+      "name": "Googlebot",
+      "owner": "Google (Gemini / Vertex AI)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Googlebot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Googlebot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "googleother",
+      "name": "GoogleOther",
+      "owner": "Google (Gemini / Vertex AI)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "GoogleOther",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "googleother-image",
+      "name": "GoogleOther-Image",
+      "owner": "Google (Gemini / Vertex AI)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "GoogleOther-Image",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: GoogleOther-Image\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "googleother-video",
+      "name": "GoogleOther-Video",
+      "owner": "Google (Gemini / Vertex AI)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "GoogleOther-Video",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: GoogleOther-Video\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "applebot-extended",
+      "name": "Applebot-Extended",
+      "owner": "Apple Intelligence",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Applebot-Extended",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "applebot",
+      "name": "Applebot",
+      "owner": "Apple Intelligence",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Applebot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Applebot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "bingbot",
+      "name": "bingbot",
+      "owner": "Microsoft (Copilot)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "bingbot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: bingbot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "msnbot-media",
+      "name": "MSNBot-Media",
+      "owner": "Microsoft (Copilot)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "MSNBot-Media",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: MSNBot-Media\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "grokbot",
+      "name": "GrokBot",
+      "owner": "xAI (Grok)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "GrokBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: GrokBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "xai-bot",
+      "name": "xAI-Bot",
+      "owner": "xAI (Grok)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "xAI-Bot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: xAI-Bot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "deepseekbot",
+      "name": "DeepSeekBot",
+      "owner": "DeepSeek",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "DeepSeekBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: DeepSeekBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "mistralai-user",
+      "name": "MistralAI-User",
+      "owner": "Mistral AI",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "MistralAI-User",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: MistralAI-User\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "mistralai-index",
+      "name": "MistralAI-Index",
+      "owner": "Mistral AI",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "MistralAI-Index",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: MistralAI-Index\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "mistralai-training",
+      "name": "MistralAI-Training",
+      "owner": "Mistral AI",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "MistralAI-Training",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "mistralbot",
+      "name": "MistralBot",
+      "owner": "Mistral AI",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "MistralBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: MistralBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "meta-externalagent",
+      "name": "Meta-ExternalAgent",
+      "owner": "Meta (Meta AI / Llama)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Meta-ExternalAgent",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Meta-ExternalAgent\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "meta-externalfetcher",
+      "name": "Meta-ExternalFetcher",
+      "owner": "Meta (Meta AI / Llama)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "Meta-ExternalFetcher",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: Meta-ExternalFetcher\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "meta-webindexer",
+      "name": "Meta-WebIndexer",
+      "owner": "Meta (Meta AI / Llama)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Meta-WebIndexer",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Meta-WebIndexer\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "facebookbot",
+      "name": "FacebookBot",
+      "owner": "Meta (Meta AI / Llama)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "FacebookBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: FacebookBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "cohere-ai",
+      "name": "cohere-ai",
+      "owner": "Cohere",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "cohere-ai",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "cohere-training-data-crawler",
+      "name": "cohere-training-data-crawler",
+      "owner": "Cohere",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "cohere-training-data-crawler",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: cohere-training-data-crawler\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "amazonbot",
+      "name": "Amazonbot",
+      "owner": "Amazon (Alexa / Nova)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Amazonbot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Amazonbot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "amazonbuyforme",
+      "name": "AmazonBuyForMe",
+      "owner": "Amazon (Alexa / Nova)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "AmazonBuyForMe",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: AmazonBuyForMe\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "duckassistbot",
+      "name": "DuckAssistBot",
+      "owner": "DuckDuckGo (DuckAssist)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "DuckAssistBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: DuckAssistBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "youbot",
+      "name": "YouBot",
+      "owner": "You.com",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "YouBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: YouBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "bravebot",
+      "name": "Bravebot",
+      "owner": "Brave (Leo AI)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Bravebot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Bravebot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "phindbot",
+      "name": "PhindBot",
+      "owner": "Phind",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "PhindBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: PhindBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "kagibot",
+      "name": "KagiBot",
+      "owner": "Kagi (FastGPT)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "KagiBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: KagiBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "andibot",
+      "name": "AndiBot",
+      "owner": "Andi AI",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "AndiBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: AndiBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "iaskspider",
+      "name": "iaskspider",
+      "owner": "iAsk.ai",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "iaskspider",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: iaskspider\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "timpibot",
+      "name": "TimpiBot",
+      "owner": "Timpi AI",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "TimpiBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: TimpiBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "mojeekbot",
+      "name": "MojeekBot",
+      "owner": "Mojeek",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "MojeekBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: MojeekBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "firecrawlagent",
+      "name": "FirecrawlAgent",
+      "owner": "Firecrawl",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "FirecrawlAgent",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: FirecrawlAgent\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "jinabot",
+      "name": "JinaBot",
+      "owner": "Jina AI Reader",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "JinaBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: JinaBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "exabot",
+      "name": "ExaBot",
+      "owner": "Exa Neural Search",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "ExaBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: ExaBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "tavilybot",
+      "name": "TavilyBot",
+      "owner": "Tavily AI",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "TavilyBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: TavilyBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "diffbot",
+      "name": "Diffbot",
+      "owner": "Diffbot Knowledge Graph",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "Diffbot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: Diffbot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "browserbasebot",
+      "name": "BrowserbaseBot",
+      "owner": "Browserbase",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "BrowserbaseBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: BrowserbaseBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "spiderbot",
+      "name": "SpiderBot",
+      "owner": "Spider.cloud",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "SpiderBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: SpiderBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "webzio-extended",
+      "name": "Webzio-Extended",
+      "owner": "Webz.io",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Webzio-Extended",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Webzio-Extended\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "omgili",
+      "name": "omgili",
+      "owner": "Webz.io / Omgili",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "omgili",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: omgili\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "omgilibot",
+      "name": "omgilibot",
+      "owner": "Webz.io / Omgili",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "omgilibot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: omgilibot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "ccbot",
+      "name": "CCBot",
+      "owner": "Common Crawl",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "CCBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "ai2bot",
+      "name": "AI2Bot",
+      "owner": "Allen Institute (OLMo)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "AI2Bot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: AI2Bot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "ai2bot-dolma",
+      "name": "Ai2Bot-Dolma",
+      "owner": "Allen Institute (OLMo)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Ai2Bot-Dolma",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Ai2Bot-Dolma\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "huggingface-bot",
+      "name": "HuggingFace-Bot",
+      "owner": "HuggingFace",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "HuggingFace-Bot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: HuggingFace-Bot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "img2dataset",
+      "name": "img2dataset",
+      "owner": "LAION / Multimodal",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "img2dataset",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: img2dataset\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "icc-crawler",
+      "name": "ICC-Crawler",
+      "owner": "NICT LLM Corpus",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "ICC-Crawler",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "bytespider",
+      "name": "Bytespider",
+      "owner": "ByteDance (Doubao)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "Bytespider",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "tiktokspider",
+      "name": "TikTokSpider",
+      "owner": "ByteDance (TikTok AI)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "TikTokSpider",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: TikTokSpider\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "petalbot",
+      "name": "PetalBot",
+      "owner": "Huawei (Petal / Pangu)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "PetalBot",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: PetalBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "pangubot",
+      "name": "PanguBot",
+      "owner": "Huawei (Petal / Pangu)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "PanguBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: PanguBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "baiduspider",
+      "name": "Baiduspider",
+      "owner": "Baidu (ERNIE Bot)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Baiduspider",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Baiduspider\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "yisouspider",
+      "name": "YisouSpider",
+      "owner": "Alibaba (Quark / Qwen)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "YisouSpider",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: YisouSpider\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "hunyuanbot",
+      "name": "HunyuanBot",
+      "owner": "Tencent (Hunyuan)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "HunyuanBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: HunyuanBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "chatglm-spider",
+      "name": "ChatGLM-Spider",
+      "owner": "Zhipu AI (GLM)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "ChatGLM-Spider",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: ChatGLM-Spider\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "moonshotbot",
+      "name": "MoonshotBot",
+      "owner": "Moonshot AI (Kimi)",
+      "category": "agent",
+      "purpose": "on-demand autonomous AI agent browsing and RAG context extraction",
+      "user_agent": "MoonshotBot",
+      "rfc_note": "Allowing this user-agent lets autonomous AI agents fetch live docs and pricing when users explicitly ask about your product.",
+      "recommended_rule": "User-agent: MoonshotBot\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "minimaxbot",
+      "name": "MiniMaxBot",
+      "owner": "MiniMax AI",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "MiniMaxBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: MiniMaxBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "sensetimebot",
+      "name": "SenseTimeBot",
+      "owner": "SenseTime (SenseNova)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "SenseTimeBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: SenseTimeBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "yeti",
+      "name": "Yeti",
+      "owner": "Naver (HyperCLOVA X)",
+      "category": "search",
+      "purpose": "real-time AI answer engine indexing and live citation retrieval",
+      "user_agent": "Yeti",
+      "rfc_note": "Blocking this crawler removes your documentation and product pages from live AI search citations. Pair Allow rules with Cloudflare Content-Signal: search=yes.",
+      "recommended_rule": "User-agent: Yeti\nDisallow: /admin/\nAllow: /\n# Recommended: keep live search/agent bots open"
+    },
+    {
+      "slug": "yandexadditional",
+      "name": "YandexAdditional",
+      "owner": "Yandex (YaGPT)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "YandexAdditional",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: YandexAdditional\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    },
+    {
+      "slug": "yandexadditionalbot",
+      "name": "YandexAdditionalBot",
+      "owner": "Yandex (YaGPT)",
+      "category": "training",
+      "purpose": "foundation LLM pre-training and multimodal web corpus collection",
+      "user_agent": "YandexAdditionalBot",
+      "rfc_note": "Allows selective opt-out of background model training while keeping your site visible to live AI search citation bots.",
+      "recommended_rule": "# Allow live search while opting out of training:\nUser-agent: YandexAdditionalBot\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-train=no"
+    }
+  ],
+  "spf_esps": [
+    {
+      "slug": "google-workspace",
+      "name": "Google Workspace",
+      "include_mechanism": "include:_spf.google.com",
+      "lookup_cost": 3,
+      "common_error": "Combining Google Workspace (include:_spf.google.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:_spf.google.com -all"
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "include_mechanism": "include:spf.protection.outlook.com",
+      "lookup_cost": 3,
+      "common_error": "Combining Microsoft 365 (include:spf.protection.outlook.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:spf.protection.outlook.com -all"
+    },
+    {
+      "slug": "amazon-ses",
+      "name": "Amazon SES",
+      "include_mechanism": "include:amazonses.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Amazon SES (include:amazonses.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:amazonses.com -all"
+    },
+    {
+      "slug": "sendgrid",
+      "name": "SendGrid",
+      "include_mechanism": "include:sendgrid.net",
+      "lookup_cost": 1,
+      "common_error": "Combining SendGrid (include:sendgrid.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:sendgrid.net -all"
+    },
+    {
+      "slug": "mailgun",
+      "name": "Mailgun",
+      "include_mechanism": "include:mailgun.org",
+      "lookup_cost": 2,
+      "common_error": "Combining Mailgun (include:mailgun.org) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mailgun.org -all"
+    },
+    {
+      "slug": "postmark",
+      "name": "Postmark",
+      "include_mechanism": "include:spf.mtasv.net",
+      "lookup_cost": 1,
+      "common_error": "Combining Postmark (include:spf.mtasv.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:spf.mtasv.net -all"
+    },
+    {
+      "slug": "mailchimp",
+      "name": "Mailchimp",
+      "include_mechanism": "include:servers.mcsv.net",
+      "lookup_cost": 1,
+      "common_error": "Combining Mailchimp (include:servers.mcsv.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:servers.mcsv.net -all"
+    },
+    {
+      "slug": "mailchimp-transactional-mandrill",
+      "name": "Mailchimp Transactional (Mandrill)",
+      "include_mechanism": "include:spf.mandrillapp.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Mailchimp Transactional (Mandrill) (include:spf.mandrillapp.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:spf.mandrillapp.com -all"
+    },
+    {
+      "slug": "brevo-sendinblue",
+      "name": "Brevo (Sendinblue)",
+      "include_mechanism": "include:sendinblue.com",
+      "lookup_cost": 2,
+      "common_error": "Combining Brevo (Sendinblue) (include:sendinblue.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:sendinblue.com -all"
+    },
+    {
+      "slug": "resend",
+      "name": "Resend",
+      "include_mechanism": "include:resend.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Resend (include:resend.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:resend.com -all"
+    },
+    {
+      "slug": "mailersend",
+      "name": "MailerSend",
+      "include_mechanism": "include:mailersend.net",
+      "lookup_cost": 1,
+      "common_error": "Combining MailerSend (include:mailersend.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mailersend.net -all"
+    },
+    {
+      "slug": "sparkpost-bird",
+      "name": "SparkPost (Bird)",
+      "include_mechanism": "include:sparkpostmail.com",
+      "lookup_cost": 1,
+      "common_error": "Combining SparkPost (Bird) (include:sparkpostmail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:sparkpostmail.com -all"
+    },
+    {
+      "slug": "loops",
+      "name": "Loops",
+      "include_mechanism": "include:loops.so",
+      "lookup_cost": 1,
+      "common_error": "Combining Loops (include:loops.so) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:loops.so -all"
+    },
+    {
+      "slug": "customer-io",
+      "name": "Customer.io",
+      "include_mechanism": "include:customeriomail.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Customer.io (include:customeriomail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:customeriomail.com -all"
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "include_mechanism": "include:hubspotemail.net",
+      "lookup_cost": 3,
+      "common_error": "Combining HubSpot (include:hubspotemail.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:hubspotemail.net -all"
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "include_mechanism": "include:_spf.salesforce.com",
+      "lookup_cost": 3,
+      "common_error": "Combining Salesforce (include:_spf.salesforce.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:_spf.salesforce.com -all"
+    },
+    {
+      "slug": "salesforce-marketing-cloud",
+      "name": "Salesforce Marketing Cloud",
+      "include_mechanism": "include:cust-spf.exacttarget.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Salesforce Marketing Cloud (include:cust-spf.exacttarget.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:cust-spf.exacttarget.com -all"
+    },
+    {
+      "slug": "salesforce-pardot",
+      "name": "Salesforce Pardot",
+      "include_mechanism": "include:pardot.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Salesforce Pardot (include:pardot.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:pardot.com -all"
+    },
+    {
+      "slug": "adobe-marketo",
+      "name": "Adobe Marketo",
+      "include_mechanism": "include:mktomail.com",
+      "lookup_cost": 2,
+      "common_error": "Combining Adobe Marketo (include:mktomail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mktomail.com -all"
+    },
+    {
+      "slug": "klaviyo",
+      "name": "Klaviyo",
+      "include_mechanism": "include:klaviyo.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Klaviyo (include:klaviyo.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:klaviyo.com -all"
+    },
+    {
+      "slug": "braze",
+      "name": "Braze",
+      "include_mechanism": "include:braze.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Braze (include:braze.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:braze.com -all"
+    },
+    {
+      "slug": "activecampaign",
+      "name": "ActiveCampaign",
+      "include_mechanism": "include:emsd1.com",
+      "lookup_cost": 1,
+      "common_error": "Combining ActiveCampaign (include:emsd1.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:emsd1.com -all"
+    },
+    {
+      "slug": "constant-contact",
+      "name": "Constant Contact",
+      "include_mechanism": "include:ccsend.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Constant Contact (include:ccsend.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:ccsend.com -all"
+    },
+    {
+      "slug": "campaign-monitor",
+      "name": "Campaign Monitor",
+      "include_mechanism": "include:cmail1.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Campaign Monitor (include:cmail1.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:cmail1.com -all"
+    },
+    {
+      "slug": "kit-convertkit",
+      "name": "Kit (ConvertKit)",
+      "include_mechanism": "include:convertkit.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Kit (ConvertKit) (include:convertkit.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:convertkit.com -all"
+    },
+    {
+      "slug": "beehiiv",
+      "name": "beehiiv",
+      "include_mechanism": "include:beehiiv.com",
+      "lookup_cost": 1,
+      "common_error": "Combining beehiiv (include:beehiiv.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:beehiiv.com -all"
+    },
+    {
+      "slug": "substack",
+      "name": "Substack",
+      "include_mechanism": "include:substack.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Substack (include:substack.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:substack.com -all"
+    },
+    {
+      "slug": "mailjet",
+      "name": "Mailjet",
+      "include_mechanism": "include:mailjet.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Mailjet (include:mailjet.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mailjet.com -all"
+    },
+    {
+      "slug": "elastic-email",
+      "name": "Elastic Email",
+      "include_mechanism": "include:elasticemail.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Elastic Email (include:elasticemail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:elasticemail.com -all"
+    },
+    {
+      "slug": "socketlabs",
+      "name": "SocketLabs",
+      "include_mechanism": "include:socketlabs.com",
+      "lookup_cost": 1,
+      "common_error": "Combining SocketLabs (include:socketlabs.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:socketlabs.com -all"
+    },
+    {
+      "slug": "smtp2go",
+      "name": "SMTP2GO",
+      "include_mechanism": "include:smtp2go.com",
+      "lookup_cost": 1,
+      "common_error": "Combining SMTP2GO (include:smtp2go.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:smtp2go.com -all"
+    },
+    {
+      "slug": "mailchannels",
+      "name": "MailChannels",
+      "include_mechanism": "include:mailchannels.net",
+      "lookup_cost": 1,
+      "common_error": "Combining MailChannels (include:mailchannels.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mailchannels.net -all"
+    },
+    {
+      "slug": "zendesk",
+      "name": "Zendesk",
+      "include_mechanism": "include:mail.zendesk.com",
+      "lookup_cost": 2,
+      "common_error": "Combining Zendesk (include:mail.zendesk.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mail.zendesk.com -all"
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "include_mechanism": "include:intercom.io",
+      "lookup_cost": 1,
+      "common_error": "Combining Intercom (include:intercom.io) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:intercom.io -all"
+    },
+    {
+      "slug": "freshdesk",
+      "name": "Freshdesk",
+      "include_mechanism": "include:freshdesk.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Freshdesk (include:freshdesk.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:freshdesk.com -all"
+    },
+    {
+      "slug": "freshworks",
+      "name": "Freshworks",
+      "include_mechanism": "include:freshworks.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Freshworks (include:freshworks.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:freshworks.com -all"
+    },
+    {
+      "slug": "help-scout",
+      "name": "Help Scout",
+      "include_mechanism": "include:helpscoutemail.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Help Scout (include:helpscoutemail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:helpscoutemail.com -all"
+    },
+    {
+      "slug": "front",
+      "name": "Front",
+      "include_mechanism": "include:frontapp.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Front (include:frontapp.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:frontapp.com -all"
+    },
+    {
+      "slug": "proton-mail",
+      "name": "Proton Mail",
+      "include_mechanism": "include:_spf.protonmail.ch",
+      "lookup_cost": 1,
+      "common_error": "Combining Proton Mail (include:_spf.protonmail.ch) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:_spf.protonmail.ch -all"
+    },
+    {
+      "slug": "zoho-mail",
+      "name": "Zoho Mail",
+      "include_mechanism": "include:zoho.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Zoho Mail (include:zoho.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:zoho.com -all"
+    },
+    {
+      "slug": "zoho-campaigns",
+      "name": "Zoho Campaigns",
+      "include_mechanism": "include:zcsend.net",
+      "lookup_cost": 1,
+      "common_error": "Combining Zoho Campaigns (include:zcsend.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:zcsend.net -all"
+    },
+    {
+      "slug": "zoho-zeptomail",
+      "name": "Zoho ZeptoMail",
+      "include_mechanism": "include:transmail.net",
+      "lookup_cost": 1,
+      "common_error": "Combining Zoho ZeptoMail (include:transmail.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:transmail.net -all"
+    },
+    {
+      "slug": "fastmail",
+      "name": "Fastmail",
+      "include_mechanism": "include:messagingengine.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Fastmail (include:messagingengine.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:messagingengine.com -all"
+    },
+    {
+      "slug": "apple-icloud",
+      "name": "Apple iCloud",
+      "include_mechanism": "include:icloud.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Apple iCloud (include:icloud.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:icloud.com -all"
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "include_mechanism": "include:shopify.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Shopify (include:shopify.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:shopify.com -all"
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "include_mechanism": "include:stripe.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Stripe (include:stripe.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:stripe.com -all"
+    },
+    {
+      "slug": "squarespace",
+      "name": "Squarespace",
+      "include_mechanism": "include:squarespace.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Squarespace (include:squarespace.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:squarespace.com -all"
+    },
+    {
+      "slug": "wix",
+      "name": "Wix",
+      "include_mechanism": "include:wix.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Wix (include:wix.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:wix.com -all"
+    },
+    {
+      "slug": "servicenow",
+      "name": "ServiceNow",
+      "include_mechanism": "include:service-now.com",
+      "lookup_cost": 1,
+      "common_error": "Combining ServiceNow (include:service-now.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:service-now.com -all"
+    },
+    {
+      "slug": "atlassian",
+      "name": "Atlassian",
+      "include_mechanism": "include:_spf.atlassian.net",
+      "lookup_cost": 1,
+      "common_error": "Combining Atlassian (include:_spf.atlassian.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:_spf.atlassian.net -all"
+    },
+    {
+      "slug": "oracle-netsuite",
+      "name": "Oracle NetSuite",
+      "include_mechanism": "include:netsuite.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Oracle NetSuite (include:netsuite.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:netsuite.com -all"
+    },
+    {
+      "slug": "workday",
+      "name": "Workday",
+      "include_mechanism": "include:workday.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Workday (include:workday.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:workday.com -all"
+    },
+    {
+      "slug": "docusign",
+      "name": "DocuSign",
+      "include_mechanism": "include:docusign.net",
+      "lookup_cost": 1,
+      "common_error": "Combining DocuSign (include:docusign.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:docusign.net -all"
+    },
+    {
+      "slug": "proofpoint",
+      "name": "Proofpoint",
+      "include_mechanism": "include:pphosted.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Proofpoint (include:pphosted.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:pphosted.com -all"
+    },
+    {
+      "slug": "mimecast",
+      "name": "Mimecast",
+      "include_mechanism": "include:mimecast.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Mimecast (include:mimecast.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mimecast.com -all"
+    },
+    {
+      "slug": "cisco-secure-email",
+      "name": "Cisco Secure Email",
+      "include_mechanism": "include:iphmx.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Cisco Secure Email (include:iphmx.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:iphmx.com -all"
+    },
+    {
+      "slug": "hornetsecurity",
+      "name": "Hornetsecurity",
+      "include_mechanism": "include:hornetsecurity.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Hornetsecurity (include:hornetsecurity.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:hornetsecurity.com -all"
+    },
+    {
+      "slug": "godaddy",
+      "name": "GoDaddy",
+      "include_mechanism": "include:secureserver.net",
+      "lookup_cost": 1,
+      "common_error": "Combining GoDaddy (include:secureserver.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:secureserver.net -all"
+    },
+    {
+      "slug": "rackspace",
+      "name": "Rackspace",
+      "include_mechanism": "include:emailsrvr.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Rackspace (include:emailsrvr.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:emailsrvr.com -all"
+    },
+    {
+      "slug": "namecheap-private-email",
+      "name": "Namecheap Private Email",
+      "include_mechanism": "include:privateemail.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Namecheap Private Email (include:privateemail.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:privateemail.com -all"
+    },
+    {
+      "slug": "titan-email",
+      "name": "Titan Email",
+      "include_mechanism": "include:titan.email",
+      "lookup_cost": 1,
+      "common_error": "Combining Titan Email (include:titan.email) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:titan.email -all"
+    },
+    {
+      "slug": "hostinger",
+      "name": "Hostinger",
+      "include_mechanism": "include:hostinger.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Hostinger (include:hostinger.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:hostinger.com -all"
+    },
+    {
+      "slug": "ovhcloud",
+      "name": "OVHcloud",
+      "include_mechanism": "include:ovh.com",
+      "lookup_cost": 1,
+      "common_error": "Combining OVHcloud (include:ovh.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:ovh.com -all"
+    },
+    {
+      "slug": "ionos",
+      "name": "IONOS",
+      "include_mechanism": "include:ionos.com",
+      "lookup_cost": 1,
+      "common_error": "Combining IONOS (include:ionos.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:ionos.com -all"
+    },
+    {
+      "slug": "infomaniak",
+      "name": "Infomaniak",
+      "include_mechanism": "include:infomaniak.ch",
+      "lookup_cost": 1,
+      "common_error": "Combining Infomaniak (include:infomaniak.ch) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:infomaniak.ch -all"
+    },
+    {
+      "slug": "migadu",
+      "name": "Migadu",
+      "include_mechanism": "include:migadu.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Migadu (include:migadu.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:migadu.com -all"
+    },
+    {
+      "slug": "improvmx",
+      "name": "ImprovMX",
+      "include_mechanism": "include:improvmx.com",
+      "lookup_cost": 1,
+      "common_error": "Combining ImprovMX (include:improvmx.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:improvmx.com -all"
+    },
+    {
+      "slug": "forwardemail",
+      "name": "ForwardEmail",
+      "include_mechanism": "include:forwardemail.net",
+      "lookup_cost": 1,
+      "common_error": "Combining ForwardEmail (include:forwardemail.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:forwardemail.net -all"
+    },
+    {
+      "slug": "alibaba-mail",
+      "name": "Alibaba Mail",
+      "include_mechanism": "include:mxhichina.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Alibaba Mail (include:mxhichina.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mxhichina.com -all"
+    },
+    {
+      "slug": "tencent-exmail",
+      "name": "Tencent Exmail",
+      "include_mechanism": "include:qq.com",
+      "lookup_cost": 1,
+      "common_error": "Combining Tencent Exmail (include:qq.com) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:qq.com -all"
+    },
+    {
+      "slug": "feishu-lark",
+      "name": "Feishu / Lark",
+      "include_mechanism": "include:feishu.cn",
+      "lookup_cost": 1,
+      "common_error": "Combining Feishu / Lark (include:feishu.cn) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:feishu.cn -all"
+    },
+    {
+      "slug": "yandex-360",
+      "name": "Yandex 360",
+      "include_mechanism": "include:yandex.net",
+      "lookup_cost": 1,
+      "common_error": "Combining Yandex 360 (include:yandex.net) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:yandex.net -all"
+    },
+    {
+      "slug": "vk-workmail",
+      "name": "VK WorkMail",
+      "include_mechanism": "include:mail.ru",
+      "lookup_cost": 1,
+      "common_error": "Combining VK WorkMail (include:mail.ru) with Workspace, CRM, and marketing includes frequently pushes recursive DNS lookups past the RFC 7208 limit of 10, causing silent SPF PermError spam placement.",
+      "fix_snippet": "v=spf1 include:mail.ru -all"
+    }
+  ],
+  "dkim_selectors": [
+    {
+      "slug": "google",
+      "selector": "google",
+      "name": "google (Google Workspace)",
+      "provider": "Google Workspace",
+      "dns_query": "google._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'google' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "google._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "google2048",
+      "selector": "google2048",
+      "name": "google2048 (Google Workspace)",
+      "provider": "Google Workspace",
+      "dns_query": "google2048._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'google2048' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "google2048._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "ga1",
+      "selector": "ga1",
+      "name": "ga1 (Google Workspace)",
+      "provider": "Google Workspace",
+      "dns_query": "ga1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'ga1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "ga1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "selector1",
+      "selector": "selector1",
+      "name": "selector1 (Microsoft 365)",
+      "provider": "Microsoft 365",
+      "dns_query": "selector1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'selector1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "selector1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "selector2",
+      "selector": "selector2",
+      "name": "selector2 (Microsoft 365)",
+      "provider": "Microsoft 365",
+      "dns_query": "selector2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'selector2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "selector2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "k1",
+      "selector": "k1",
+      "name": "k1 (Mailchimp)",
+      "provider": "Mailchimp",
+      "dns_query": "k1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'k1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "k1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "k2",
+      "selector": "k2",
+      "name": "k2 (Mailchimp)",
+      "provider": "Mailchimp",
+      "dns_query": "k2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'k2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "k2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "k3",
+      "selector": "k3",
+      "name": "k3 (Mailchimp)",
+      "provider": "Mailchimp",
+      "dns_query": "k3._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'k3' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "k3._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "s1",
+      "selector": "s1",
+      "name": "s1 (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "s1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 's1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "s1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "s2",
+      "selector": "s2",
+      "name": "s2 (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "s2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 's2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "s2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "dkim",
+      "selector": "dkim",
+      "name": "dkim (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "dkim._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'dkim' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "dkim._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "dkim1",
+      "selector": "dkim1",
+      "name": "dkim1 (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "dkim1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'dkim1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "dkim1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "dkim2",
+      "selector": "dkim2",
+      "name": "dkim2 (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "dkim2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'dkim2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "dkim2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "default",
+      "selector": "default",
+      "name": "default (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "default._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'default' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "default._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mail",
+      "selector": "mail",
+      "name": "mail (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "mail._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mail' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mail._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "smtp",
+      "selector": "smtp",
+      "name": "smtp (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "smtp._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'smtp' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "smtp._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "smtpapi",
+      "selector": "smtpapi",
+      "name": "smtpapi (SendGrid)",
+      "provider": "SendGrid",
+      "dns_query": "smtpapi._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'smtpapi' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "smtpapi._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mandrill",
+      "selector": "mandrill",
+      "name": "mandrill (Mailchimp Transactional (Mandrill))",
+      "provider": "Mailchimp Transactional (Mandrill)",
+      "dns_query": "mandrill._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mandrill' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mandrill._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mte1",
+      "selector": "mte1",
+      "name": "mte1 (Mailchimp Transactional (Mandrill))",
+      "provider": "Mailchimp Transactional (Mandrill)",
+      "dns_query": "mte1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mte1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mte1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mte2",
+      "selector": "mte2",
+      "name": "mte2 (Mailchimp Transactional (Mandrill))",
+      "provider": "Mailchimp Transactional (Mandrill)",
+      "dns_query": "mte2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mte2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mte2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mailgun",
+      "selector": "mailgun",
+      "name": "mailgun (Mailgun)",
+      "provider": "Mailgun",
+      "dns_query": "mailgun._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mailgun' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mailgun._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mg",
+      "selector": "mg",
+      "name": "mg (Mailgun)",
+      "provider": "Mailgun",
+      "dns_query": "mg._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mg' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mg._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mx",
+      "selector": "mx",
+      "name": "mx (Enterprise / Multi-ESP Standard)",
+      "provider": "Enterprise / Multi-ESP Standard",
+      "dns_query": "mx._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mx' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mx._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "pic",
+      "selector": "pic",
+      "name": "pic (Mailgun)",
+      "provider": "Mailgun",
+      "dns_query": "pic._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'pic' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "pic._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "krs",
+      "selector": "krs",
+      "name": "krs (Mailgun)",
+      "provider": "Mailgun",
+      "dns_query": "krs._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'krs' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "krs._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "protonmail",
+      "selector": "protonmail",
+      "name": "protonmail (Proton Mail)",
+      "provider": "Proton Mail",
+      "dns_query": "protonmail._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'protonmail' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "protonmail._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "protonmail2",
+      "selector": "protonmail2",
+      "name": "protonmail2 (Proton Mail)",
+      "provider": "Proton Mail",
+      "dns_query": "protonmail2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'protonmail2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "protonmail2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "protonmail3",
+      "selector": "protonmail3",
+      "name": "protonmail3 (Proton Mail)",
+      "provider": "Proton Mail",
+      "dns_query": "protonmail3._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'protonmail3' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "protonmail3._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "zendesk1",
+      "selector": "zendesk1",
+      "name": "zendesk1 (Zendesk)",
+      "provider": "Zendesk",
+      "dns_query": "zendesk1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'zendesk1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "zendesk1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "zendesk2",
+      "selector": "zendesk2",
+      "name": "zendesk2 (Zendesk)",
+      "provider": "Zendesk",
+      "dns_query": "zendesk2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'zendesk2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "zendesk2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "cm",
+      "selector": "cm",
+      "name": "cm (Campaign Monitor)",
+      "provider": "Campaign Monitor",
+      "dns_query": "cm._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'cm' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "cm._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "sig1",
+      "selector": "sig1",
+      "name": "sig1 (Apple iCloud)",
+      "provider": "Apple iCloud",
+      "dns_query": "sig1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'sig1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "sig1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "fm1",
+      "selector": "fm1",
+      "name": "fm1 (Fastmail)",
+      "provider": "Fastmail",
+      "dns_query": "fm1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'fm1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "fm1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "fm2",
+      "selector": "fm2",
+      "name": "fm2 (Fastmail)",
+      "provider": "Fastmail",
+      "dns_query": "fm2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'fm2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "fm2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "fm3",
+      "selector": "fm3",
+      "name": "fm3 (Fastmail)",
+      "provider": "Fastmail",
+      "dns_query": "fm3._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'fm3' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "fm3._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "zoho",
+      "selector": "zoho",
+      "name": "zoho (Zoho Mail)",
+      "provider": "Zoho Mail",
+      "dns_query": "zoho._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'zoho' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "zoho._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "zmail",
+      "selector": "zmail",
+      "name": "zmail (Zoho Mail)",
+      "provider": "Zoho Mail",
+      "dns_query": "zmail._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'zmail' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "zmail._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "brevo",
+      "selector": "brevo",
+      "name": "brevo (Brevo (Sendinblue))",
+      "provider": "Brevo (Sendinblue)",
+      "dns_query": "brevo._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'brevo' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "brevo._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "brevo1",
+      "selector": "brevo1",
+      "name": "brevo1 (Brevo (Sendinblue))",
+      "provider": "Brevo (Sendinblue)",
+      "dns_query": "brevo1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'brevo1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "brevo1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "brevo2",
+      "selector": "brevo2",
+      "name": "brevo2 (Brevo (Sendinblue))",
+      "provider": "Brevo (Sendinblue)",
+      "dns_query": "brevo2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'brevo2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "brevo2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mailin",
+      "selector": "mailin",
+      "name": "mailin (Brevo (Sendinblue))",
+      "provider": "Brevo (Sendinblue)",
+      "dns_query": "mailin._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mailin' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mailin._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "resend",
+      "selector": "resend",
+      "name": "resend (Resend)",
+      "provider": "Resend",
+      "dns_query": "resend._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'resend' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "resend._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "pm",
+      "selector": "pm",
+      "name": "pm (Postmark)",
+      "provider": "Postmark",
+      "dns_query": "pm._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'pm' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "pm._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "postmark",
+      "selector": "postmark",
+      "name": "postmark (Postmark)",
+      "provider": "Postmark",
+      "dns_query": "postmark._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'postmark' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "postmark._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "20230601",
+      "selector": "20230601",
+      "name": "20230601 (Postmark)",
+      "provider": "Postmark",
+      "dns_query": "20230601._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector '20230601' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "20230601._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "hs1",
+      "selector": "hs1",
+      "name": "hs1 (HubSpot)",
+      "provider": "HubSpot",
+      "dns_query": "hs1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'hs1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "hs1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "hs2",
+      "selector": "hs2",
+      "name": "hs2 (HubSpot)",
+      "provider": "HubSpot",
+      "dns_query": "hs2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'hs2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "hs2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "hubspot",
+      "selector": "hubspot",
+      "name": "hubspot (HubSpot)",
+      "provider": "HubSpot",
+      "dns_query": "hubspot._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'hubspot' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "hubspot._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "klaviyo",
+      "selector": "klaviyo",
+      "name": "klaviyo (Klaviyo)",
+      "provider": "Klaviyo",
+      "dns_query": "klaviyo._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'klaviyo' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "klaviyo._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "kl",
+      "selector": "kl",
+      "name": "kl (Klaviyo)",
+      "provider": "Klaviyo",
+      "dns_query": "kl._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'kl' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "kl._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "kl2",
+      "selector": "kl2",
+      "name": "kl2 (Klaviyo)",
+      "provider": "Klaviyo",
+      "dns_query": "kl2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'kl2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "kl2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "ctct1",
+      "selector": "ctct1",
+      "name": "ctct1 (Constant Contact)",
+      "provider": "Constant Contact",
+      "dns_query": "ctct1._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'ctct1' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "ctct1._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "ctct2",
+      "selector": "ctct2",
+      "name": "ctct2 (Constant Contact)",
+      "provider": "Constant Contact",
+      "dns_query": "ctct2._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'ctct2' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "ctct2._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "mlsend",
+      "selector": "mlsend",
+      "name": "mlsend (MailerSend)",
+      "provider": "MailerSend",
+      "dns_query": "mlsend._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'mlsend' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "mlsend._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    },
+    {
+      "slug": "amazonses",
+      "selector": "amazonses",
+      "name": "amazonses (Amazon SES)",
+      "provider": "Amazon SES",
+      "dns_query": "amazonses._domainkey.yourdomain.com",
+      "common_error": "RSA-2048 DKIM keys for selector 'amazonses' exceed 255 characters and fail DNS verification unless split into RFC 1035 quoted strings\u2014or if rotated to weak <2048-bit keys.",
+      "fix_snippet": "amazonses._domainkey IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\""
+    }
+  ]
+}

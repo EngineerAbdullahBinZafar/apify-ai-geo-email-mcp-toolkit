@@ -1,0 +1,59 @@
+name: Build 200+ pSEO Pages & Ping IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/entities.json"
+      - "data/leaderboard.json"
+      - "scripts/build_pseo.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate 200+ pSEO Pages, Sitemap, cmd-index & llms-full.txt
+        run: |
+          python scripts/build_pseo.py
+          python scripts/update_stats.py
+      - name: Commit Generated Static Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/ data/indexnow_urls.json
+          git diff --staged --quiet || git commit -m "chore(pseo): rebuild 210+ static pages, sitemap & stats [skip ci]"
+          git push
+      - name: Wait 25s for GitHub Pages Edge Propagation
+        run: sleep 25
+      - name: Ping Bing & ChatGPT Search via IndexNow API
+        run: |
+          python - << 'EOF'
+          import json, pathlib, urllib.request
+          key = pathlib.Path("data/indexnow_key.txt").read_text(encoding="utf-8").strip()
+          urls = json.loads(pathlib.Path("data/indexnow_urls.json").read_text(encoding="utf-8"))
+          payload = {
+              "host": "engineerabdullahbinzafar.github.io",
+              "key": key,
+              "keyLocation": f"https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/{key}.txt",
+              "urlList": urls[:10000]
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print("IndexNow HTTP Status:", resp.status)
+          except Exception as exc:
+              print("IndexNow ping note:", exc)
+          EOF
