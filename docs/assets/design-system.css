@@ -4,13 +4,16 @@
    ========================================================================== */
 
 :root {
-  --bg: #09090b;
-  --bg-subtle: #111114;
-  --surface: #141418;
-  --surface-hover: #1a1a20;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --ink: #fafafa;
+  --bg: #08090a;
+  --bg-subtle: #101114;
+  --surface: #141518;
+  --surface-hover: #1b1c22;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --inset-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  --spotlight: rgba(94, 106, 210, 0.28);
+  --spotlight-emerald: rgba(16, 185, 129, 0.24);
+  --ink: #f7f8f8;
   --ink-secondary: #a1a1aa;
   --ink-muted: #71717a;
   --accent: #10b981;
@@ -18,56 +21,61 @@
   --accent-border: rgba(16, 185, 129, 0.34);
   --blue: #38bdf8;
   --blue-soft: rgba(56, 189, 248, 0.12);
-  --indigo: #818cf8;
+  --indigo: #5e6ad2;
   --warn: #f59e0b;
   --danger: #ef4444;
   --danger-soft: rgba(239, 68, 68, 0.12);
-  --btn-bg: #fafafa;
-  --btn-ink: #09090b;
-  --code-bg: #050507;
+  --btn-bg: #f7f8f8;
+  --btn-ink: #08090a;
+  --code-bg: #050608;
   --code-ink: #e4e4e7;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.58);
-  --nav-bg: rgba(9, 9, 11, 0.82);
-  --hero-glow-1: rgba(16, 185, 129, 0.11);
-  --hero-glow-2: rgba(56, 189, 248, 0.10);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), var(--inset-edge);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5), var(--inset-edge);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.65), var(--inset-edge);
+  --nav-bg: rgba(8, 9, 10, 0.78);
+  --hero-glow-1: rgba(94, 106, 210, 0.16);
+  --hero-glow-2: rgba(16, 185, 129, 0.12);
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-theme="light"] {
   --bg: #ffffff;
-  --bg-subtle: #f8fafc;
+  --bg-subtle: #f7f8fa;
   --surface: #ffffff;
   --surface-hover: #f8fafc;
-  --border: #e2e8f0;
+  --border: #e5e7eb;
   --border-strong: #cbd5e1;
-  --ink: #0f172a;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
+  --inset-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --spotlight: rgba(83, 58, 253, 0.13);
+  --spotlight-emerald: rgba(5, 150, 105, 0.12);
+  --ink: #0d253d;
+  --ink-secondary: #425466;
+  --ink-muted: #697386;
   --accent: #059669;
   --accent-soft: #ecfdf5;
   --accent-border: #a7f3d0;
   --blue: #0284c7;
   --blue-soft: #f0f9ff;
-  --indigo: #4f46e5;
+  --indigo: #533afd;
   --warn: #d97706;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --btn-bg: #0f172a;
+  --btn-bg: #0d253d;
   --btn-ink: #ffffff;
-  --code-bg: #0f172a;
+  --code-bg: #0d1626;
   --code-ink: #f1f5f9;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
-  --nav-bg: rgba(255, 255, 255, 0.86);
-  --hero-glow-1: rgba(16, 185, 129, 0.09);
-  --hero-glow-2: rgba(2, 132, 199, 0.08);
+  --shadow-sm: 0 1px 3px rgba(13, 37, 61, 0.06);
+  --shadow-md: 0 12px 32px rgba(13, 37, 61, 0.09);
+  --shadow-lg: 0 28px 64px rgba(13, 37, 61, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --hero-glow-1: rgba(83, 58, 253, 0.09);
+  --hero-glow-2: rgba(16, 185, 129, 0.09);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -431,4 +439,122 @@ tr:last-child td { border-bottom: none; }
   }
   .nav-links.open { display: flex; }
   .mobile-toggle { display: inline-grid; }
+  .cmd-trigger-text { display: none; }
 }
+
+/* ==========================================================================
+   LINEAR + STRIPE + RAYCAST SIGNATURE UPGRADES
+   1. Stripe Tabular Figures (tnum) & OpenType Geometric Polish
+   2. Stripe Fluid Canvas Mesh Backdrop behind Hero
+   3. Linear Mouse-Tracking Spotlight Border & Milled Inset Highlight
+   4. Raycast Cmd+K Command Palette & Tactile Keycap Badges
+   5. Snappy 150ms Active Press & Scroll-Reveal Choreography
+   ========================================================================== */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-feature-settings: "cv01" on, "ss03" on;
+}
+.tnum, .proof-item strong, .roi-stat strong, .ring-val, #roi-vol, table td {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" on;
+}
+.btn {
+  transition: transform 150ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy), background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy);
+}
+.btn:active { transform: scale(0.97); }
+.btn-accent:hover { box-shadow: 0 0 24px rgba(16, 185, 129, 0.38); }
+
+/* Stripe-inspired Fluid Mesh Canvas inside Hero */
+.hero { overflow: hidden; }
+#mesh-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; opacity: 0.72;
+}
+.hero > .container { position: relative; z-index: 1; }
+
+/* Linear-inspired Mouse-Tracking Spotlight Cards */
+.card, .roi-box, .studio, .prose-card, .preview-window {
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+.card::before, .roi-box::before, .prose-card::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 46%);
+  opacity: 0; pointer-events: none; transition: opacity 260ms var(--ease-snappy);
+  z-index: 0;
+}
+.card:hover::before, .roi-box:hover::before, .prose-card:hover::before { opacity: 1; }
+.card > *, .roi-box > *, .prose-card > * { position: relative; z-index: 1; }
+
+/* Raycast-inspired Tactile Keycap & Command Palette Trigger */
+.cmd-trigger {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 11px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink-secondary); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; transition: border-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy), background-color 150ms var(--ease-snappy);
+  box-shadow: var(--inset-edge);
+}
+.cmd-trigger:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-hover); }
+kbd.keycap {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 20px; padding: 0 5px; border-radius: 5px;
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+  background: var(--bg-subtle); color: var(--ink-secondary);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+/* Raycast Global Command Palette Modal */
+.cmd-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(4, 5, 8, 0.68); backdrop-filter: blur(8px);
+  display: none; align-items: flex-start; justify-content: center; padding: 12vh 16px 24px;
+}
+.cmd-backdrop.open { display: flex; }
+.cmd-dialog {
+  width: 100%; max-width: 600px; background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 16px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+  animation: cmdPop 160ms var(--ease-snappy);
+}
+@keyframes cmdPop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cmd-input-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+}
+.cmd-input-row input {
+  flex: 1; background: transparent; border: none; color: var(--ink);
+  font-family: var(--font-sans); font-size: 0.96rem; outline: none;
+}
+.cmd-list { max-height: 360px; overflow-y: auto; padding: 8px; display: grid; gap: 3px; }
+.cmd-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+  color: var(--ink); font-family: var(--font-sans); font-size: 0.88rem; text-align: left;
+  cursor: pointer; transition: background-color 120ms ease;
+}
+.cmd-item:hover, .cmd-item.selected { background: var(--surface-hover); }
+.cmd-item.selected { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.cmd-item-sub { font-size: 0.76rem; color: var(--ink-muted); display: block; }
+.cmd-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 14px; border-top: 1px solid var(--border); background: var(--bg-subtle);
+  font-size: 0.74rem; color: var(--ink-muted);
+}
+
+/* Scroll-Reveal Choreography */
+.reveal {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 520ms var(--ease-snappy), transform 520ms var(--ease-snappy);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  #mesh-canvas { display: none; }
+}
+

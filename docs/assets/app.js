@@ -332,4 +332,184 @@ Value: v=STSv1; id=2026122101`;
       });
     });
   }
+
+  // =========================================================================
+  // 1. LINEAR MOUSE-TRACKING SPOTLIGHT BORDER & GLOW
+  // =========================================================================
+  const spotlightEls = document.querySelectorAll('.card, .roi-box, .prose-card');
+  if (spotlightEls.length && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      for (const el of spotlightEls) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }
+    }, { passive: true });
+  }
+
+  // =========================================================================
+  // 2. STRIPE-INSPIRED FLUID CANVAS MESH BACKDROP (60fps, ultra-lightweight)
+  // =========================================================================
+  const meshCanvas = document.getElementById('mesh-canvas');
+  if (meshCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = meshCanvas.getContext('2d');
+    let w = 0, h = 0, raf = 0;
+    const orbs = [
+      { x: 0.18, y: 0.25, vx: 0.00018, vy: 0.00014, r: 0.42, cDark: 'rgba(94,106,210,0.22)', cLight: 'rgba(83,58,253,0.12)' },
+      { x: 0.82, y: 0.20, vx: -0.00015, vy: 0.00019, r: 0.38, cDark: 'rgba(16,185,129,0.18)', cLight: 'rgba(5,150,105,0.11)' },
+      { x: 0.55, y: 0.72, vx: 0.00013, vy: -0.00016, r: 0.36, cDark: 'rgba(56,189,248,0.15)', cLight: 'rgba(2,132,199,0.10)' }
+    ];
+    function resize() {
+      const rect = meshCanvas.parentElement.getBoundingClientRect();
+      w = meshCanvas.width = Math.max(1, Math.floor(rect.width * 0.5));
+      h = meshCanvas.height = Math.max(1, Math.floor(rect.height * 0.5));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      const isLight = root.getAttribute('data-theme') === 'light';
+      for (const o of orbs) {
+        o.x += o.vx; o.y += o.vy;
+        if (o.x < 0.05 || o.x > 0.95) o.vx *= -1;
+        if (o.y < 0.05 || o.y > 0.95) o.vy *= -1;
+        const gx = o.x * w, gy = o.y * h, gr = o.r * Math.max(w, h);
+        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        grad.addColorStop(0, isLight ? o.cLight : o.cDark);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(tick);
+    });
+  }
+
+  // =========================================================================
+  // 3. SCROLL-TRIGGERED STAGGERED REVEAL CHOREOGRAPHY
+  // =========================================================================
+  const revealTargets = document.querySelectorAll('.card, .roi-box, .studio, .prose-card, .faq-item, .proof-item');
+  if ('IntersectionObserver' in window && revealTargets.length) {
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealTargets.forEach((el) => io.observe(el));
+  }
+
+  // =========================================================================
+  // 4. RAYCAST GLOBAL COMMAND PALETTE (Cmd+K / Ctrl+K)
+  // =========================================================================
+  const isSubpage = /\/(llms-txt-checker|dmarc-spf-checker|mcp-security-checker|ai-crawlers-list)\//.test(window.location.pathname);
+  const basePrefix = isSubpage ? '../' : './';
+  const commands = [
+    { title: 'Run AI Readiness & GEO Auditor (75+ AI Bots)', sub: 'Apify Store · 256 MB · $0.0025/URL', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/ai-readiness-geo-auditor', '_blank') },
+    { title: 'Run Email Deliverability & DNS Auditor (142+ ESPs)', sub: 'Apify Store · 128 MB · $0.0020/domain', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/email-deliverability-dns-auditor', '_blank') },
+    { title: 'Run MCP & A2A Endpoint Security Auditor', sub: 'Apify Store · 128 MB · $0.0020/endpoint', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/mcp-agent-endpoint-auditor', '_blank') },
+    { title: 'Open 4 Free Interactive Builders', sub: '/llms.txt, DMARC/BIMI, SPF 255-Char Splitter, AEO JSON-LD', badge: 'Tool', action: () => { window.location.href = basePrefix + '#studio'; } },
+    { title: 'Open ROI Cost-Savings Calculator', sub: 'Compare 128-256 MB vs 4096 MB legacy tools', badge: 'ROI', action: () => { window.location.href = basePrefix + '#calculator'; } },
+    { title: 'Copy Hosted Apify MCP Config (Claude / Cursor)', sub: 'Copies mcp.apify.com JSON for all 3 Actors', badge: 'Copy', action: async () => {
+      await navigator.clipboard.writeText(JSON.stringify({ mcpServers: { 'apify-engineer-abz-auditors': { url: 'https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor', headers: { Authorization: 'Bearer YOUR_APIFY_API_TOKEN' } } } }, null, 2));
+      showToast('Copied MCP config JSON!');
+    }},
+    { title: 'Guide: /llms.txt & AI Search GEO Checker', sub: 'RFC 9309, Content-Signal & A2A specs', badge: 'Guide', action: () => { window.location.href = basePrefix + 'llms-txt-checker/'; } },
+    { title: 'Guide: Bulk DMARC, SPF 10-Lookup & BIMI Tiny-PS', sub: 'Fix SPF PermErrors & dangling CNAMEs', badge: 'Guide', action: () => { window.location.href = basePrefix + 'dmarc-spf-checker/'; } },
+    { title: 'Guide: MCP Server & Google A2A Security', sub: 'OAuth 2.1 RFC 9728, CORS & prompt-injection defense', badge: 'Guide', action: () => { window.location.href = basePrefix + 'mcp-security-checker/'; } },
+    { title: 'Directory: Search All 75+ Global AI Crawlers', sub: 'OpenAI, Claude, Perplexity, Gemini, DeepSeek, Grok', badge: '75 Bots', action: () => { window.location.href = basePrefix + 'ai-crawlers-list/'; } },
+    { title: 'Toggle Light / Dark Theme', sub: 'Switch between Linear Midnight & Pearl Daylight', badge: 'Theme', action: () => { themeBtn?.click(); showToast('Theme switched'); } }
+  ];
+
+  // Inject Command Palette trigger into nav-actions automatically on every page
+  const navActions = document.querySelector('.nav-actions');
+  if (navActions && !document.getElementById('cmd-open-btn')) {
+    const trigger = document.createElement('button');
+    trigger.id = 'cmd-open-btn';
+    trigger.className = 'cmd-trigger';
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', 'Open Command Palette');
+    trigger.innerHTML = `<span class="cmd-trigger-text">Quick Jump</span><kbd class="keycap">⌘K</kbd>`;
+    navActions.insertBefore(trigger, navActions.firstChild);
+    trigger.addEventListener('click', openCmd);
+  }
+
+  // Inject Command Palette modal DOM
+  const backdrop = document.createElement('div');
+  backdrop.className = 'cmd-backdrop';
+  backdrop.innerHTML = `
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-row">
+        <span style="color:var(--ink-muted)">⌘</span>
+        <input id="cmd-search" type="text" placeholder="Type a command, actor, guide, or action..." autocomplete="off" />
+        <kbd class="keycap">Esc</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-foot">
+        <span><kbd class="keycap">↑</kbd> <kbd class="keycap">↓</kbd> Navigate · <kbd class="keycap">↵</kbd> Run</span>
+        <span>Engineer ABZ · 3 Live MCP Actors</span>
+      </div>
+    </div>`;
+  document.body.appendChild(backdrop);
+
+  const cmdInput = backdrop.querySelector('#cmd-search');
+  const cmdList = backdrop.querySelector('#cmd-list');
+  let filtered = commands.slice();
+  let selIdx = 0;
+
+  function renderCmdList() {
+    cmdList.innerHTML = filtered.map((c, idx) => `
+      <button class="cmd-item ${idx === selIdx ? 'selected' : ''}" data-idx="${idx}" type="button">
+        <span><strong>${c.title}</strong><span class="cmd-item-sub">${c.sub}</span></span>
+        <kbd class="keycap">${c.badge}</kbd>
+      </button>`).join('') || `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:0.86rem">No matching commands.</div>`;
+  }
+
+  function openCmd() {
+    backdrop.classList.add('open');
+    cmdInput.value = '';
+    filtered = commands.slice();
+    selIdx = 0;
+    renderCmdList();
+    setTimeout(() => cmdInput.focus(), 10);
+  }
+  function closeCmd() { backdrop.classList.remove('open'); }
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeCmd();
+    const item = e.target.closest('.cmd-item');
+    if (item) {
+      const cmd = filtered[Number(item.dataset.idx)];
+      closeCmd();
+      if (cmd) cmd.action();
+    }
+  });
+
+  cmdInput.addEventListener('input', () => {
+    const q = cmdInput.value.trim().toLowerCase();
+    filtered = commands.filter((c) => (c.title + ' ' + c.sub + ' ' + c.badge).toLowerCase().includes(q));
+    selIdx = 0;
+    renderCmdList();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (backdrop.classList.contains('open')) closeCmd();
+      else openCmd();
+      return;
+    }
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeCmd(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(filtered.length - 1, selIdx + 1); renderCmdList(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); renderCmdList(); }
+    else if (e.key === 'Enter' && filtered[selIdx]) { e.preventDefault(); const c = filtered[selIdx]; closeCmd(); c.action(); }
+  });
 })();
