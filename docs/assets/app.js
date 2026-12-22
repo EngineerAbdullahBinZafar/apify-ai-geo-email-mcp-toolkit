@@ -796,9 +796,9 @@
   // 7. RAYCAST GLOBAL COMMAND PALETTE (Cmd+K / Ctrl+K + 203+ Dynamic pSEO Entities!)
   // =========================================================================
   const commands = [
-    { title: 'Run AI Readiness & GEO Auditor (75+ AI Bots)', sub: 'Apify Store · 256 MB · $0.0025/URL', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/ai-readiness-geo-auditor', '_blank') },
-    { title: 'Run Email Deliverability & DNS Auditor (142+ ESPs)', sub: 'Apify Store · 128 MB · $0.0020/domain', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/email-deliverability-dns-auditor', '_blank') },
-    { title: 'Run MCP & A2A Endpoint Security Auditor', sub: 'Apify Store · 128 MB · $0.0020/endpoint', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/mcp-agent-endpoint-auditor', '_blank') },
+    { title: 'Run AI Readiness & GEO Auditor (75+ AI Bots)', sub: 'Apify Store · 256 MB · v1.4.1', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/ai-readiness-geo-auditor?fpr=abz', '_blank') },
+    { title: 'Run Email Verifier & Deliverability DNS Audit (142+ ESPs)', sub: 'Apify Store · 128 MB · v1.4.1', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/email-deliverability-dns-auditor?fpr=abz', '_blank') },
+    { title: 'Run MCP OWASP & A2A Security Auditor', sub: 'Apify Store · 128 MB · v1.1.1', badge: 'Apify ↗', action: () => window.open('https://apify.com/engineer_abz/mcp-agent-endpoint-auditor?fpr=abz', '_blank') },
     { title: 'Live Top-100 AI & SaaS Readiness Leaderboard', sub: 'Weekly automated /llms.txt & DMARC benchmark', badge: 'Top 100', action: () => { window.location.href = basePrefix + 'leaderboard/'; } },
     { title: 'Browse All 75 AI Bot Rule Pages', sub: 'GPTBot, ClaudeBot, PerplexityBot, DeepSeekBot, GrokBot...', badge: '75 Bots', action: () => { window.location.href = basePrefix + 'bots/'; } },
     { title: 'Browse All 73 Outbound SPF ESP Guides', sub: 'SendGrid, Google Workspace, HubSpot, Klaviyo, Postmark...', badge: '73 SPF', action: () => { window.location.href = basePrefix + 'spf/'; } },

@@ -24,9 +24,9 @@ OUT_DIR = ROOT / "docs"
 TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 BASE_URL = "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit"
-APIFY_GEO_URL = "https://apify.com/engineer_abz/ai-readiness-geo-auditor"
-APIFY_EMAIL_URL = "https://apify.com/engineer_abz/email-deliverability-dns-auditor"
-APIFY_MCP_URL = "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor"
+APIFY_GEO_URL = "https://apify.com/engineer_abz/ai-readiness-geo-auditor?fpr=abz"
+APIFY_EMAIL_URL = "https://apify.com/engineer_abz/email-deliverability-dns-auditor?fpr=abz"
+APIFY_MCP_URL = "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor?fpr=abz"
 
 SPECULATION_RULES = """<script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
@@ -272,7 +272,7 @@ def render_shell(
 
   <footer class="site-footer">
     <div class="container foot-bottom" style="border-top:none;padding-top:0">
-      <span>Updated {TODAY} · Engineer Abdullah Bin Zafar (@engineer_abz)</span>
+      <span>Updated {TODAY} · Engineer Abdullah Bin Zafar (@engineer_abz) · Affiliate notice: Apify <code>?fpr=abz</code> links may earn a commission at zero extra cost.</span>
       <span><a href="{prefix}">Home</a> · <a href="{prefix}leaderboard/">Top-100 Leaderboard</a> · <a href="{prefix}llms-full.txt">llms-full.txt</a> · <a href="{prefix}sitemap.xml">sitemap.xml</a></span>
     </div>
   </footer>

@@ -1,6 +1,6 @@
 # Engineer ABZ — Complete 200+ Entity Technical Reference (Updated 2026-12-22)
 
-> Live Apify MCP Actors: GEO (https://apify.com/engineer_abz/ai-readiness-geo-auditor), Email DNS (https://apify.com/engineer_abz/email-deliverability-dns-auditor), MCP Security (https://apify.com/engineer_abz/mcp-agent-endpoint-auditor).
+> Live Apify MCP Actors: GEO (https://apify.com/engineer_abz/ai-readiness-geo-auditor?fpr=abz), Email DNS (https://apify.com/engineer_abz/email-deliverability-dns-auditor?fpr=abz), MCP Security (https://apify.com/engineer_abz/mcp-agent-endpoint-auditor?fpr=abz).
 
 ## GPTBot (OpenAI (ChatGPT) — training)
 URL: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/bots/gptbot/

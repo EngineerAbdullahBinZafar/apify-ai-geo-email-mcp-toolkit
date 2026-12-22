@@ -1,0 +1,14 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "com.apify.engineer-abz/mcp-agent-endpoint-auditor",
+    "title": "MCP & AI Agent Endpoint Security Auditor",
+    "description": "OWASP MCP01-09 security auditor for MCP, A2A & OpenAPI endpoints with SARIF & trust badges.",
+    "version": "1.1.0",
+    "websiteUrl": "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor",
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://mcp.apify.com"
+        }
+    ]
+}

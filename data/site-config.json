@@ -1,7 +1,8 @@
 {
   "apifyProfileUrl": "https://apify.com/engineer_abz",
-  "apifyReferralUrl": "https://apify.com/engineer_abz",
-  "apifyReferralNote": "Replace apifyReferralUrl with your personal https://apify.com?fpr=YOUR_CODE from https://console.apify.com/settings/referrals or Apify Affiliate Program (20%->30% recurring commission), then re-run scripts/build_pseo.py.",
+  "apifyReferralUrl": "https://apify.com?fpr=abz",
+  "apifyReferralToken": "abz",
+  "apifyReferralCommission": "20% first 3 months -> 30% recurring",
   "githubProfileUrl": "https://github.com/EngineerAbdullahBinZafar",
   "githubRepoUrl": "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit"
 }
