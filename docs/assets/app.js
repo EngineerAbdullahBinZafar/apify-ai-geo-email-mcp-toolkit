@@ -489,11 +489,11 @@
     g.fillText('LIVE DNS & DELIVERABILITY SCORECARD · ENGINEER ABDULLAH BIN ZAFAR', 72, 96);
 
     // Domain title
-    g.fillStyle = '#1c1917'; g.font = '700 58px Georgia, serif';
+    g.fillStyle = '#1c1917'; g.font = '800 58px "Plus Jakarta Sans", sans-serif';
     g.fillText(lastLiveAudit.domain, 72, 185);
 
     // Metrics
-    g.fillStyle = '#57534e'; g.font = '600 26px "Plus Jakarta Sans", sans-serif';
+    g.fillStyle = '#44403c'; g.font = '600 26px "Lexend", "Plus Jakarta Sans", sans-serif';
     g.fillText(`Spoofing Risk: ${lastLiveAudit.risk}   ·   DMARC: p=${lastLiveAudit.dmarc}`, 72, 250);
     g.fillText(`SPF Lookups: ${lastLiveAudit.spfLookups}/10   ·   MX Records: ${lastLiveAudit.mxCount}`, 72, 296);
 
@@ -506,7 +506,7 @@
     g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (lastLiveAudit.score / 100)));
     g.strokeStyle = col; g.lineWidth = 18; g.lineCap = 'round'; g.stroke();
 
-    g.fillStyle = '#1c1917'; g.font = '700 72px Georgia, serif'; g.textAlign = 'center';
+    g.fillStyle = '#1c1917'; g.font = '800 72px "Plus Jakarta Sans", sans-serif'; g.textAlign = 'center';
     g.fillText(`${lastLiveAudit.score}`, cx, cy + 16);
     g.fillStyle = col; g.font = '700 24px "Plus Jakarta Sans", sans-serif';
     g.fillText(`GRADE ${lastLiveAudit.grade}`, cx, cy + 56);
