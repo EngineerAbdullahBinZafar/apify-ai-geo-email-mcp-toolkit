@@ -52,11 +52,9 @@ def render_shell(
     prefix = "../" * depth if depth > 0 else "./"
     nav_items = [
         ("home", f"{prefix}#actors", "Actors"),
-        ("leaderboard", f"{prefix}leaderboard/", "Top-100 Leaderboard"),
-        ("bots", f"{prefix}bots/", "75 AI Bots"),
-        ("spf", f"{prefix}spf/", "73 SPF ESPs"),
-        ("dkim", f"{prefix}dkim/", "55 DKIM"),
-        ("mcp", f"{prefix}mcp-security-checker/", "MCP Security"),
+        ("leaderboard", f"{prefix}leaderboard/", "Leaderboard"),
+        ("bots", f"{prefix}bots/", "75 Bots"),
+        ("spf", f"{prefix}spf/", "SPF & DKIM"),
     ]
     nav_parts = []
     for k, href, label in nav_items:
@@ -64,13 +62,14 @@ def render_shell(
         nav_parts.append(f'<a{cls} href="{href}">{label}</a>')
     nav_html = "".join(nav_parts)
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(title)} — Engineer ABZ</title>
+  <title>{html.escape(title)} — Engineer Abdullah Bin Zafar</title>
   <meta name="description" content="{html.escape(description)}" />
   <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FAF8F5" />
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg" />
   <link rel="canonical" href="{canonical}" />
   <meta property="og:title" content="{html.escape(title)}" />
@@ -80,7 +79,7 @@ def render_shell(
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{prefix}assets/design-system.css" />
   <script type="application/ld+json">{json.dumps(json_ld, separators=(",", ":"))}</script>
   {SPECULATION_RULES}
@@ -89,10 +88,10 @@ def render_shell(
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{prefix}"><span class="brand-mark">AZ</span><span>Engineer ABZ</span></a>
+      <a class="brand" href="{prefix}"><img class="brand-logo" src="{prefix}assets/favicon.svg" alt="" width="34" height="34" /><span class="brand-name">Engineer Abdullah Bin Zafar</span></a>
       <nav class="nav-links" id="nav-links">{nav_html}</nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
         <a class="btn btn-primary btn-sm" href="{cta_url}" target="_blank" rel="noopener">{html.escape(cta_label)} ↗</a>
         <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Menu">☰</button>
       </div>

@@ -8,9 +8,141 @@
 */
 (function () {
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem('abz-theme');
+  const savedTheme = localStorage.getItem('abz-theme-v2');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     root.setAttribute('data-theme', savedTheme);
+  } else {
+    root.setAttribute('data-theme', 'light');
+  }
+
+  // =========================================================================
+  // MULTILINGUAL GLOBAL UX (8 Languages: EN, ES, FR, DE, AR, UR, ZH, JA)
+  // =========================================================================
+  const I18N = {
+    en: {
+      badge: '3 Live Apify MCP Actors · 214+ Guides · Live DNS Sandbox',
+      h1: 'Deterministic Audits for <span class="hl">AI Search, Email DNS &amp; MCP Security</span>.',
+      sub: 'Type any domain on the right for an instant live DNS-over-HTTPS audit—or run our 128–256 MB Apify Cloud Actors across 75+ AI bots, 142+ ESPs, 55 DKIM selectors, and MCP/A2A security with copy-paste fixes &amp; print-to-PDF reports.',
+      cta1: 'Start Free on Apify ($5 Credit) ↗',
+      cta2: 'View Top-100 AI Leaderboard →',
+      actorsH2: 'Three Precision Actors Engineered for Agencies, RevOps &amp; AI Teams',
+      calcH2: 'Calculate How Much You Save vs. 4096 MB Browser Scrapers',
+      studioH2: '4 Instant Copy-Paste &amp; Download Builders',
+      intH2: 'Connect to Claude, Cursor, Python, Node.js, GitHub CI &amp; Google Sheets',
+      faqH2: 'Built for Clarity, Zero Surprise Bills'
+    },
+    es: {
+      badge: '3 Actores MCP en Apify · 214+ Guías · Sandbox DNS en Vivo',
+      h1: 'Auditorías Deterministas para <span class="hl">Búsqueda IA, DNS de Correo y Seguridad MCP</span>.',
+      sub: 'Escribe cualquier dominio a la derecha para auditar DNS-over-HTTPS en vivo, o ejecuta nuestros Actores de 128–256 MB en Apify para 75+ bots IA, 142+ ESPs, 55 selectores DKIM y seguridad MCP/A2A.',
+      cta1: 'Empezar Gratis en Apify ($5 Crédito) ↗',
+      cta2: 'Ver Ranking Top-100 IA →',
+      actorsH2: 'Tres Actores de Precisión para Agencias, RevOps y Equipos de IA',
+      calcH2: 'Calcula Cuánto Ahorras frente a Scrapers de 4096 MB',
+      studioH2: '4 Generadores Instantáneos Gratis en tu Navegador',
+      intH2: 'Conecta con Claude, Cursor, Python, Node.js, GitHub CI y Google Sheets',
+      faqH2: 'Claridad Total, Cero Costos Sorpresa'
+    },
+    fr: {
+      badge: '3 Acteurs MCP Apify · 214+ Guides · Sandbox DNS en Direct',
+      h1: 'Audits Déterministes pour <span class="hl">Recherche IA, DNS Email &amp; Sécurité MCP</span>.',
+      sub: 'Saisissez un domaine à droite pour un audit DNS-over-HTTPS instantané, ou lancez nos Acteurs Apify ultra-légers (128–256 Mo) sur 75+ bots IA, 142+ ESPs, 55 sélecteurs DKIM et la sécurité MCP/A2A.',
+      cta1: 'Démarrer Gratuitement sur Apify (5$) ↗',
+      cta2: 'Voir le Classement Top-100 IA →',
+      actorsH2: 'Trois Acteurs de Précision pour Agences, RevOps et Équipes IA',
+      calcH2: 'Calculez vos Économies face aux Scrapers 4096 Mo',
+      studioH2: '4 Générateurs Instantanés 100% Gratuits',
+      intH2: 'Intégrez Claude, Cursor, Python, Node.js, GitHub CI et Google Sheets',
+      faqH2: 'Conçu pour la Clarté, Sans Frais Cachés'
+    },
+    de: {
+      badge: '3 Live Apify MCP-Akteure · 214+ Guides · Live DNS-Sandbox',
+      h1: 'Deterministische Audits für <span class="hl">KI-Suche, E-Mail-DNS &amp; MCP-Sicherheit</span>.',
+      sub: 'Geben Sie rechts eine Domain für einen sofortigen Live-DNS-over-HTTPS-Check ein – oder nutzen Sie unsere 128–256 MB Apify Cloud-Akteure für 75+ KI-Bots, 142+ ESPs, 55 DKIM-Selektoren und MCP/A2A.',
+      cta1: 'Kostenlos auf Apify starten ($5 Guthaben) ↗',
+      cta2: 'Top-100 KI-Leaderboard ansehen →',
+      actorsH2: 'Drei Präzisions-Akteure für Agenturen, RevOps &amp; KI-Teams',
+      calcH2: 'Berechnen Sie Ihre Ersparnis gegenüber 4096-MB-Scrapern',
+      studioH2: '4 Kostenlose Sofort-Generatoren im Browser',
+      intH2: 'Verbinden mit Claude, Cursor, Python, Node.js, GitHub CI &amp; Sheets',
+      faqH2: 'Maximale Klarheit, Keine Versteckten Kosten'
+    },
+    ar: {
+      badge: '3 أدوات Apify MCP مباشرة · أكثر من 214 دليلاً · فحص DNS فوري',
+      h1: 'تدقيق دقيق لمحركات <span class="hl">البحث بالذكاء الاصطناعي وDNS البريد وأمان MCP</span>.',
+      sub: 'أدخل أي نطاق لإجراء فحص DNS-over-HTTPS مباشر فوراً، أو شغّل أدواتنا السحابية الخفيفة (128–256 ميجابايت) لفحص أكثر من 75 روبوت ذكاء اصطناعي و142 مزود بريد و55 مفتاح DKIM وأمان MCP/A2A.',
+      cta1: 'ابدأ مجاناً على Apify (رصيد 5$) ↗',
+      cta2: 'عرض تصنيف أفضل 100 شركة ذكاء اصطناعي ←',
+      actorsH2: 'ثلاث أدوات احترافية للوكالات وفرق التسويق والذكاء الاصطناعي',
+      calcH2: 'احسب مقدار التوفير مقارنة بأدوات 4096 ميجابايت التقليدية',
+      studioH2: '4 أدوات توليد فورية مجانية داخل المتصفح',
+      intH2: 'اتصل مع Claude وCursor وPython وNode.js وGitHub CI وGoogle Sheets',
+      faqH2: 'شفافية كاملة بدون أي تكاليف مفاجئة'
+    },
+    ur: {
+      badge: '3 لائیو Apify MCP ایکٹرز · 214+ گائیڈز · لائیو DNS سینڈ باکس',
+      h1: '<span class="hl">AI سرچ، ای میل DNS اور MCP سیکیورٹی</span> کے لیے درست اور تیز آڈٹ۔',
+      sub: 'فوری لائیو DNS-over-HTTPS آڈٹ کے لیے کوئی بھی ڈومین درج کریں، یا ہمارے الٹرا-لین 128–256 MB Apify کلاؤڈ ایکٹرز کے ساتھ 75+ AI بوٹس، 142+ ESPs، 55 DKIM اور MCP/A2A سیکیورٹی چیک کریں۔',
+      cta1: 'Apify پر مفت شروع کریں ($5 کریڈٹ) ↗',
+      cta2: 'ٹاپ-100 AI لیڈربورڈ دیکھیں ←',
+      actorsH2: 'ایجنسیز، RevOps اور AI ٹیموں کے لیے تین پروفیشنل ایکٹرز',
+      calcH2: '4096 MB بھاری اسکریپرز کے مقابلے میں اپنی بچت کا حساب لگائیں',
+      studioH2: '4 مفت فوری کاپی-پیسٹ اور ڈاؤن لوڈ بلڈرز',
+      intH2: 'Claude، Cursor، Python، Node.js، GitHub CI اور Google Sheets سے جوڑیں',
+      faqH2: 'شفاف قیمتیں، کوئی پوشیدہ چارجز نہیں'
+    },
+    zh: {
+      badge: '3 个在线 Apify MCP Actor · 214+ 指南 · 实时 DNS 沙盒',
+      h1: '面向 <span class="hl">AI 搜索、邮件 DNS 与 MCP 安全</span> 的确定性审计。',
+      sub: '在右侧输入任意域名即可进行实时 DNS-over-HTTPS 检测，或运行我们 128–256 MB 的超轻量 Apify 云端 Actor，覆盖 75+ AI 爬虫、142+ ESP、55 个 DKIM 选择器与 MCP/A2A 安全检测。',
+      cta1: '在 Apify 免费开始 ($5 额度) ↗',
+      cta2: '查看 Top-100 AI 排行榜 →',
+      actorsH2: '为代理商、RevOps 与 AI 团队打造的三款高精度 Actor',
+      calcH2: '计算相比 4096 MB 传统爬虫为您节省的费用',
+      studioH2: '4 款纯浏览器免费即时生成器',
+      intH2: '一键接入 Claude、Cursor、Python、Node.js、GitHub CI 与 Google Sheets',
+      faqH2: '透明计费，零意外账单'
+    },
+    ja: {
+      badge: '3つのライブ Apify MCP Actor · 214+ ガイド · ライブ DNS サンドボックス',
+      h1: '<span class="hl">AI検索・メールDNS・MCPセキュリティ</span>のための高精度監査。',
+      sub: '右側にドメインを入力して即座にDNS-over-HTTPSを監査、または128〜256 MBの超軽量Apify Actorで75+ AIボット、142+ ESP、55 DKIMセレクタ、MCP/A2Aセキュリティを一括検証します。',
+      cta1: 'Apifyで無料開始 ($5クレジット) ↗',
+      cta2: 'Top-100 AIリーダーボードを見る →',
+      actorsH2: 'エージェンシー・RevOps・AIチーム向け3つの高精度Actor',
+      calcH2: '4096 MB ブラウザスクレイパーとのコスト削減額を計算',
+      studioH2: 'ブラウザ完結の無料ジェネレーター4選',
+      intH2: 'Claude・Cursor・Python・Node.js・GitHub CI・Sheetsと連携',
+      faqH2: '明快な従量課金、想定外の請求ゼロ'
+    }
+  };
+
+  function applyLanguage(lang) {
+    const dict = I18N[lang] || I18N.en;
+    root.lang = lang;
+    root.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+    localStorage.setItem('abz-lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        if (key === 'h1') el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      }
+    });
+  }
+
+  const langSelect = document.getElementById('lang-select');
+  const savedLang = localStorage.getItem('abz-lang');
+  if (savedLang && I18N[savedLang]) {
+    if (langSelect) langSelect.value = savedLang;
+    applyLanguage(savedLang);
+  }
+  if (langSelect) {
+    langSelect.addEventListener('change', () => {
+      playTick(660);
+      applyLanguage(langSelect.value);
+      showToast('Language updated: ' + langSelect.options[langSelect.selectedIndex].text);
+    });
   }
 
   function showToast(msg) {
@@ -66,7 +198,7 @@
       playTick(520);
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('abz-theme', next);
+      localStorage.setItem('abz-theme-v2', next);
       syncThemeIcon();
     });
   }
@@ -332,47 +464,47 @@
     c.width = 1200; c.height = 630;
     const g = c.getContext('2d');
     const bgGrad = g.createLinearGradient(0, 0, 1200, 630);
-    bgGrad.addColorStop(0, '#08090a'); bgGrad.addColorStop(1, '#111622');
+    bgGrad.addColorStop(0, '#faf8f5'); bgGrad.addColorStop(1, '#f3efe9');
     g.fillStyle = bgGrad; g.fillRect(0, 0, 1200, 630);
 
-    // Subtle radial emerald accent
-    const rad = g.createRadialGradient(920, 290, 20, 920, 290, 320);
-    rad.addColorStop(0, 'rgba(16,185,129,0.22)'); rad.addColorStop(1, 'rgba(0,0,0,0)');
+    // Subtle warm golden-amber editorial glow
+    const rad = g.createRadialGradient(920, 290, 20, 920, 290, 340);
+    rad.addColorStop(0, 'rgba(217,119,6,0.18)'); rad.addColorStop(1, 'rgba(250,248,245,0)');
     g.fillStyle = rad; g.fillRect(0, 0, 1200, 630);
 
-    // Border frame
-    g.strokeStyle = 'rgba(255,255,255,0.14)'; g.lineWidth = 2;
+    // Editorial border frame
+    g.strokeStyle = 'rgba(28,25,23,0.14)'; g.lineWidth = 2;
     g.strokeRect(28, 28, 1144, 574);
 
     // Brand label
-    g.fillStyle = '#10b981'; g.font = 'bold 22px Inter, sans-serif';
-    g.fillText('LIVE DNS & DELIVERABILITY SCORECARD · ENGINEER ABZ', 72, 96);
+    g.fillStyle = '#b45309'; g.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+    g.fillText('LIVE DNS & DELIVERABILITY SCORECARD · ENGINEER ABDULLAH BIN ZAFAR', 72, 96);
 
     // Domain title
-    g.fillStyle = '#f7f8f8'; g.font = '800 58px Inter, sans-serif';
+    g.fillStyle = '#1c1917'; g.font = '700 58px Georgia, serif';
     g.fillText(lastLiveAudit.domain, 72, 185);
 
     // Metrics
-    g.fillStyle = '#a1a1aa'; g.font = '600 26px Inter, sans-serif';
+    g.fillStyle = '#57534e'; g.font = '600 26px "Plus Jakarta Sans", sans-serif';
     g.fillText(`Spoofing Risk: ${lastLiveAudit.risk}   ·   DMARC: p=${lastLiveAudit.dmarc}`, 72, 250);
     g.fillText(`SPF Lookups: ${lastLiveAudit.spfLookups}/10   ·   MX Records: ${lastLiveAudit.mxCount}`, 72, 296);
 
     // Circular score gauge
     const cx = 940, cy = 295, r = 125;
     g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
-    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 18; g.stroke();
-    const col = lastLiveAudit.score >= 85 ? '#10b981' : (lastLiveAudit.score >= 60 ? '#f59e0b' : '#ef4444');
+    g.strokeStyle = 'rgba(28,25,23,0.10)'; g.lineWidth = 18; g.stroke();
+    const col = lastLiveAudit.score >= 85 ? '#047857' : (lastLiveAudit.score >= 60 ? '#b45309' : '#dc2626');
     g.beginPath();
     g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (lastLiveAudit.score / 100)));
     g.strokeStyle = col; g.lineWidth = 18; g.lineCap = 'round'; g.stroke();
 
-    g.fillStyle = '#ffffff'; g.font = '800 72px Inter, sans-serif'; g.textAlign = 'center';
+    g.fillStyle = '#1c1917'; g.font = '700 72px Georgia, serif'; g.textAlign = 'center';
     g.fillText(`${lastLiveAudit.score}`, cx, cy + 16);
-    g.fillStyle = col; g.font = '700 24px Inter, sans-serif';
+    g.fillStyle = col; g.font = '700 24px "Plus Jakarta Sans", sans-serif';
     g.fillText(`GRADE ${lastLiveAudit.grade}`, cx, cy + 56);
 
     // Footer watermark
-    g.textAlign = 'left'; g.fillStyle = '#71717a'; g.font = '500 20px monospace';
+    g.textAlign = 'left'; g.fillStyle = '#78716c'; g.font = '500 19px monospace';
     g.fillText('Verify your domain free -> engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/', 72, 556);
 
     const a = document.createElement('a');
@@ -562,9 +694,9 @@
     const ctx = meshCanvas.getContext('2d');
     let w = 0, h = 0, raf = 0;
     const orbs = [
-      { x: 0.18, y: 0.25, vx: 0.00018, vy: 0.00014, r: 0.42, cDark: 'rgba(94,106,210,0.22)', cLight: 'rgba(83,58,253,0.12)' },
-      { x: 0.82, y: 0.20, vx: -0.00015, vy: 0.00019, r: 0.38, cDark: 'rgba(16,185,129,0.18)', cLight: 'rgba(5,150,105,0.11)' },
-      { x: 0.55, y: 0.72, vx: 0.00013, vy: -0.00016, r: 0.36, cDark: 'rgba(56,189,248,0.15)', cLight: 'rgba(2,132,199,0.10)' }
+      { x: 0.18, y: 0.25, vx: 0.00018, vy: 0.00014, r: 0.42, cDark: 'rgba(245,158,11,0.14)', cLight: 'rgba(217,119,6,0.11)' },
+      { x: 0.82, y: 0.20, vx: -0.00015, vy: 0.00019, r: 0.38, cDark: 'rgba(16,185,129,0.14)', cLight: 'rgba(4,120,87,0.08)' },
+      { x: 0.55, y: 0.72, vx: 0.00013, vy: -0.00016, r: 0.36, cDark: 'rgba(234,88,12,0.11)', cLight: 'rgba(251,146,60,0.09)' }
     ];
     function resize() {
       const rect = meshCanvas.parentElement.getBoundingClientRect();
@@ -662,7 +794,7 @@
     trigger.className = 'cmd-trigger';
     trigger.type = 'button';
     trigger.setAttribute('aria-label', 'Open Command Palette');
-    trigger.innerHTML = `<span class="cmd-trigger-text">Search 200+ Guides</span><kbd class="keycap">⌘K</kbd>`;
+    trigger.innerHTML = `<span class="cmd-trigger-text">Search</span><kbd class="keycap">⌘K</kbd>`;
     navActions.insertBefore(trigger, navActions.firstChild);
     trigger.addEventListener('click', openCmd);
   }
@@ -679,7 +811,7 @@
       <div class="cmd-list" id="cmd-list"></div>
       <div class="cmd-foot">
         <span><kbd class="keycap">↑</kbd> <kbd class="keycap">↓</kbd> Navigate · <kbd class="keycap">↵</kbd> Open</span>
-        <span>Engineer ABZ · 200+ Indexed Pages</span>
+        <span>Engineer Abdullah Bin Zafar · 214+ Indexed Pages</span>
       </div>
     </div>`;
   document.body.appendChild(backdrop);
@@ -745,9 +877,9 @@
   // =========================================================================
   try {
     console.log(
-      '%c ENGINEER ABZ %c 128–256 MB Deterministic AI Search, DNS & MCP Security Suite ',
-      'background:#10b981;color:#050608;font-weight:800;padding:4px 8px;border-radius:6px 0 0 6px;',
-      'background:#141518;color:#f7f8f8;font-weight:600;padding:4px 10px;border-radius:0 6px 6px 0;border:1px solid #27272a;'
+      '%c ENGINEER ABDULLAH BIN ZAFAR %c 128–256 MB Deterministic AI Search, DNS & MCP Security Suite ',
+      'background:#b45309;color:#ffffff;font-weight:800;padding:4px 8px;border-radius:6px 0 0 6px;',
+      'background:#faf8f5;color:#1c1917;font-weight:600;padding:4px 10px;border-radius:0 6px 6px 0;border:1px solid #d6d3d1;'
     );
     console.log(
       '%cInspecting the DOM? Nice. Now audit your own MCP endpoint or DNS zone:\n' +
