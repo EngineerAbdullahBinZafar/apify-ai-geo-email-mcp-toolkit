@@ -4,6 +4,11 @@
 
 # AI Search GEO, Email Deliverability, MCP Security & UK Gov Tenders — MCP Server & Toolkit
 
+<a href="https://glama.ai/mcp/servers/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/badge" alt="AI GEO, Email Deliverability & MCP Security Toolkit MCP server" />
+</a>
+
+
 [![GitHub Pages](https://img.shields.io/badge/Live_Web_Hub-214+_Guides_%26_4_Builders-d4af37?style=for-the-badge&logo=githubpages)](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
 [![Apify Store](https://img.shields.io/badge/Apify_Store-4_Live_Actors_(128--256MB)-00a67e?style=for-the-badge&logo=apify)](https://apify.com?fpr=abz)
 [![Stdio MCP Server](https://img.shields.io/badge/MCP_Server-stdio_%2B_Docker-38bdf8?style=for-the-badge)](./mcp/server.py)
