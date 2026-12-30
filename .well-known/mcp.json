@@ -1,0 +1,30 @@
+{
+  "name": "apify-ai-geo-email-mcp-toolkit",
+  "version": "1.5.0",
+  "protocolVersion": "2024-11-05",
+  "description": "8-tool zero-dependency MCP Server for AI Search GEO (75+ bots, llms.txt), Email Deliverability & 12,728+ Disposable Verification, OWASP MCP01-09 Security, UK Gov Tenders, Run Lifecycle, and Offline Baseline Generation.",
+  "author": {
+    "name": "Engineer Abdullah Bin Zafar",
+    "orcid": "https://orcid.org/0009-0005-5634-9126",
+    "github": "https://github.com/EngineerAbdullahBinZafar"
+  },
+  "listings": {
+    "glama": "https://glama.ai/mcp/servers/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit",
+    "apify": "https://apify.com/engineer_abz",
+    "docs": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/"
+  },
+  "transport": {
+    "stdio": "python3 mcp/server.py",
+    "streamableHttp": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor,engineer_abz/uk-government-tenders-contracts-finder"
+  },
+  "tools": [
+    "audit_ai_readiness_geo",
+    "audit_email_deliverability",
+    "verify_email_addresses",
+    "audit_mcp_security",
+    "scrape_uk_gov_tenders",
+    "list_audit_runs",
+    "get_audit_run_results",
+    "generate_security_baseline"
+  ]
+}
