@@ -1,14 +1,18 @@
 {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-    "name": "com.apify.engineer-abz/mcp-agent-endpoint-auditor",
-    "title": "MCP & AI Agent Endpoint Security Auditor",
-    "description": "OWASP MCP01-09 security auditor for MCP, A2A & OpenAPI endpoints with SARIF & trust badges.",
-    "version": "1.1.0",
-    "websiteUrl": "https://apify.com/engineer_abz/mcp-agent-endpoint-auditor",
-    "remotes": [
-        {
-            "type": "streamable-http",
-            "url": "https://mcp.apify.com"
-        }
-    ]
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.engineerabdullahbinzafar/apify-geo-email-mcp-auditors",
+  "title": "AI Search GEO, Email Deliverability, MCP Security & UK Tenders Suite",
+  "description": "8-tool zero-dependency MCP Server covering AI crawler/llms.txt GEO audits, domain DNS & 12,728+ disposable email verification, OWASP MCP01-09 security scans, UK OCDS tenders, run history lifecycle, and offline baseline generation.",
+  "version": "1.5.0",
+  "websiteUrl": "https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/",
+  "repository": {
+    "url": "https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor,engineer_abz/uk-government-tenders-contracts-finder"
+    }
+  ]
 }
