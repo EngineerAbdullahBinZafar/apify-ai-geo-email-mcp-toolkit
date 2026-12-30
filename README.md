@@ -1,65 +1,103 @@
 <div align="center">
 
-<img src="./docs/assets/og-banner.png" alt="Engineer ABZ — AI Search GEO, Email Deliverability & MCP Security Infrastructure" width="100%" style="border-radius: 16px;" />
+<img src="./docs/assets/og-banner.png" alt="Engineer Abdullah Bin Zafar — AI Search GEO, Email Deliverability, MCP Security & UK Gov Tenders MCP Server" width="100%" style="border-radius: 16px;" />
 
-# AI Search GEO, Email Deliverability & MCP Security Toolkit
+# AI Search GEO, Email Deliverability, MCP Security & UK Gov Tenders — MCP Server & Toolkit
 
-[![GitHub Pages](https://img.shields.io/badge/Royal_Web_Hub-4_Free_Interactive_Builders-d4af37?style=for-the-badge&logo=githubpages)](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
-[![Apify Store](https://img.shields.io/badge/Apify_Store-3_Live_Actors_(128--256MB)-00a67e?style=for-the-badge&logo=apify)](https://apify.com/engineer_abz)
-[![MCP Ready](https://img.shields.io/badge/MCP_Server-mcp.apify.com-38bdf8?style=for-the-badge)](./mcp/server.json)
+[![GitHub Pages](https://img.shields.io/badge/Live_Web_Hub-214+_Guides_%26_4_Builders-d4af37?style=for-the-badge&logo=githubpages)](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
+[![Apify Store](https://img.shields.io/badge/Apify_Store-4_Live_Actors_(128--256MB)-00a67e?style=for-the-badge&logo=apify)](https://apify.com?fpr=abz)
+[![Stdio MCP Server](https://img.shields.io/badge/MCP_Server-stdio_%2B_Docker-38bdf8?style=for-the-badge)](./mcp/server.py)
 [![Release](https://img.shields.io/github/v/release/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit?style=for-the-badge&color=6366f1)](https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/ci.yml?style=for-the-badge&label=CI)](./.github/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
 
-**Official Python SDK, CLI, Node.js `npx` CLI, GitHub Action CI Gate, Google Sheets Formulas, LangChain/OpenAI Agent Tools, n8n/Make Blueprints, and 4 Free Client-Side Builders for `@engineer_abz`'s 3 Ultra-Lean Apify Cloud Actors.**
+**Zero-dependency Python `stdio` Model Context Protocol (MCP) Server ([`mcp/server.py`](./mcp/server.py) + [`Dockerfile`](./Dockerfile)) exposing 4 deterministic Apify-powered cloud tools for Claude Desktop, Cursor, Windsurf, and AI agents—plus Python/Node CLIs, GitHub Action CI Gate, and 214+ live technical guides.**
 
-[Launch Royal Web Hub & 4 Free Builders](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/) · [Apify Store Profile](https://apify.com/engineer_abz) · [MCP Registry Manifest](./mcp/server.json) · [Distribution Playbook](./SUBMISSION_PLAYBOOK.md)
+> **Need a Custom Ultra-Lean Apify Actor or MCP Server Built in 48 Hours?**
+> We engineer deterministic `128–256 MB` scrapers, B2B lead pipelines, and MCP servers with zero browser bloat and zero wasted proxy bills. Contact: [abz.king.1.9.2003@gmail.com](mailto:abz.king.1.9.2003@gmail.com?subject=Custom%2048h%20Apify%20Actor%20or%20MCP%20Build) · [Live Hub](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
 
 </div>
 
 ---
 
-## 3 Live Flagship Apify Cloud Actors (`$0` Proxy · `$0` LLM · `128–256 MB` RAM)
+## Self-Hosted Stdio MCP Server (Runs From Source & Docker)
 
-| Flagship Actor | RAM | PPE Price | Core Capabilities | Live Apify Store |
-| :--- | :---: | :---: | :--- | :--- |
-| **AI Readiness, GEO & `llms.txt` Auditor** (`v1.3`) | `256 MB` | `$0.0025` / URL | 75+ AI bots RFC 9309 + `Content-Signal`, `/llms.txt` link health, Google A2A `agent-card.json`, 25 AEO JSON-LD schemas, sitemap sampling, competitor benchmark, `REPORT.md/html`, drop-in fixes & Slack/Discord diffs | [Open Actor →](https://apify.com/engineer_abz/ai-readiness-geo-auditor) |
-| **Email Deliverability, DMARC, SPF & TLS Audit** (`v1.3`) | `128 MB` | `$0.0020` / dom | 142+ inbound MX/SEG & 73+ outbound SPF ESPs, recursive SPF 10-lookup & 255-char splitter, DMARC, 55 DKIM + smart hints, BIMI Tiny-PS SVG, MTA-STS, dangling CNAMEs, optional DNSBL, TLS :443, RDAP & `REPORT.md/html` | [Open Actor →](https://apify.com/engineer_abz/email-deliverability-dns-auditor) |
-| **MCP & AI Agent Endpoint Security Auditor** (`v1.0`) | `128 MB` | `$0.0020` / ep | `/.well-known/mcp.json`, Google A2A `agent-card.json`, OpenAPI, OAuth 2.1 RFC 9728/8414, HSTS/CORS wildcard checks, prompt-injection scanner inside tool schemas, copy-paste fix manifests & diff alerts | [Open Actor →](https://apify.com/engineer_abz/mcp-agent-endpoint-auditor) |
+This repository includes a **complete, zero-dependency Python 3.12 JSON-RPC 2.0 `stdio` MCP server** at [`mcp/server.py`](./mcp/server.py) and a production [`Dockerfile`](./Dockerfile) ready for local execution, Docker containers, and automated MCP directory inspection (Glama, Smithery, MCP Inspector).
 
----
+### Exposed MCP Tools (`tools/list`)
 
-## Architecture & Ecosystem Funnel
+| MCP Tool Name | Description | Required / Key Inputs |
+| :--- | :--- | :--- |
+| `audit_ai_readiness_geo` | Audits websites across **75+ AI crawlers** (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `OAI-SearchBot`), `/llms.txt` link health, `markdownXray`, WAF/CMS detection, RAG tokens, Google A2A `agent-card.json` & 25 AEO JSON-LD schemas | `urls` (required), `generateFixArtifacts` |
+| `audit_email_deliverability` | Verifies individual emails (**12,728+ disposable domains**, typo auto-fix, role-based check) and audits DMARC, recursive SPF 10-lookup, 55 DKIM selectors, PTR/FCrDNS, BIMI Tiny-PS, TLS & RDAP | `domains`, `emails`, `generateFixRecords` |
+| `audit_mcp_security` | Scans hosted MCP servers & Google A2A endpoints for **OWASP `MCP01–MCP09`**, rug-pull SHA-256 tool pinning, secret leaks, Unicode injection, CORS/HSTS, OAuth 2.1 PKCE, SARIF & badge SVG | `endpoints` (required), `generateFixManifests` |
+| `scrape_uk_gov_tenders` | Extracts live UK public-sector tenders, buyer emails/phones, GBP contract values, deadlines, CPV codes & awarded suppliers from **Contracts Finder** and **Find a Tender Service (FTS)** | `keywords`, `publishedWithinDays`, `maxResults` |
 
-```mermaid
-flowchart LR
-  U[Developers / Agencies / AI Agents] --> MCP[Claude / Cursor via mcp.apify.com]
-  U --> SDK[Python SDK / CLI / Node npx / GitHub Action]
-  U --> AUTO[n8n / Make.com / Zapier / Google Sheets]
-  MCP & SDK & AUTO --> A1[AI Readiness GEO Auditor - 256MB]
-  MCP & SDK & AUTO --> A2[Email Deliverability DNS Auditor - 128MB]
-  MCP & SDK & AUTO --> A3[MCP & A2A Security Auditor - 128MB]
-  A1 & A2 & A3 --> OUT[0-100 Score + Drop-In Fixes + Slack/Discord + REPORT.md/html]
+### Run Locally From Source (`stdio`)
+
+Requires Python 3.10+ (zero external `pip` dependencies — pure Python standard library) and an Apify API token (free `$5/mo` credits at [apify.com](https://apify.com?fpr=abz)):
+
+```bash
+git clone https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit.git
+cd apify-ai-geo-email-mcp-toolkit
+export APIFY_TOKEN="your_apify_api_token"
+python3 mcp/server.py
 ```
 
----
+### Run via Docker (`Dockerfile`)
 
-## Quickstart (60 Seconds)
+```bash
+docker build -t apify-ai-geo-email-mcp-toolkit .
+docker run -i --rm -e APIFY_TOKEN="your_apify_api_token" apify-ai-geo-email-mcp-toolkit
+```
 
-### 1. Claude Desktop / Cursor / Windsurf (`mcp.apify.com`)
-Copy [`mcp/mcp_config.json`](./mcp/mcp_config.json):
+### Claude Desktop / Cursor / Windsurf (`stdio` Configuration)
+
+```json
+{
+  "mcpServers": {
+    "apify-ai-geo-email-mcp-toolkit": {
+      "command": "python3",
+      "args": ["/absolute/path/to/apify-ai-geo-email-mcp-toolkit/mcp/server.py"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### Alternative: Hosted Streamable HTTP Endpoint (`mcp.apify.com`)
+
+Prefer zero local setup? Connect directly to Apify's hosted MCP gateway using [`mcp/mcp_config.json`](./mcp/mcp_config.json):
+
 ```json
 {
   "mcpServers": {
     "apify-engineer-abz-auditors": {
-      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor",
+      "url": "https://mcp.apify.com?tools=engineer_abz/ai-readiness-geo-auditor,engineer_abz/email-deliverability-dns-auditor,engineer_abz/mcp-agent-endpoint-auditor,engineer_abz/uk-government-tenders-contracts-finder",
       "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
     }
   }
 }
 ```
 
-### 2. Python SDK & CLI
+---
+
+## 4 Live Flagship Apify Cloud Actors (`$0` Proxy · `$0` LLM · `128–256 MB` RAM)
+
+| Flagship Actor | RAM | PPE Price | Core Capabilities | Live Apify Store |
+| :--- | :---: | :---: | :--- | :--- |
+| **llms.txt & AI Search Visibility Checker** (`v1.4.1`) | `256 MB` | `$0.0025` / URL | 75+ AI bots RFC 9309 + `Content-Signal`, `/llms.txt` link health, `markdownXray`, WAF/CMS detection, 50-page sitemap crawl, RAG tokens, competitor SVG charts, `REPORT.html/csv/md` & drop-in fixes | [Open Actor →](https://apify.com/engineer_abz/ai-readiness-geo-auditor?fpr=abz) |
+| **Bulk Email Verifier & DMARC/SPF/DKIM Checker** (`v1.4.2`) | `128 MB` | `$0.0020` / item | Individual Email Verifier (**12,728+ disposable domains**, typo fix, role check, `LEADS_CLEANED.csv`), 142+ MX/SEG, 73+ SPF ESPs, 55 DKIM, PTR/FCrDNS, DMARC XML parser, BIND/CSV export & flat CRM mode | [Open Actor →](https://apify.com/engineer_abz/email-deliverability-dns-auditor?fpr=abz) |
+| **MCP Server & A2A Security Scanner** (`v1.1.1`) | `128 MB` | `$0.0020` / ep | **OWASP `MCP01–MCP09`**, rug-pull SHA-256 tool pinning, masked secret scanner, Unicode injection, Google A2A `agent-card.json`, OAuth 2.1 PKCE, `SECURITY_BADGE.svg` & SARIF 2.1.0 export | [Open Actor →](https://apify.com/engineer_abz/mcp-agent-endpoint-auditor?fpr=abz) |
+| **UK Government Tenders & Contracts Finder Scraper** (`v1.0.3`) | `128 MB` | `$0.01` / lead | Official UK **Contracts Finder** + **Find a Tender Service (FTS)** OCDS leads: buyer emails/phones, GBP values, deadlines, CPV codes, SME flags, awarded suppliers, daily diff monitor & `OPPORTUNITIES.csv` | [Open Actor →](https://apify.com/engineer_abz/uk-government-tenders-contracts-finder?fpr=abz) |
+
+---
+
+## Python CLI, GitHub Action CI & Included Integrations
+
+### Python SDK & CLI
 ```bash
 pip install git+https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit.git
 export APIFY_TOKEN="your_apify_token"
@@ -69,9 +107,9 @@ geo-email-audit email apify.com --fix --dnsbl --min-score 85
 geo-email-audit mcp https://mcp.apify.com --fix --min-score 70
 ```
 
-### 3. GitHub Action CI Quality Gate
+### GitHub Action CI Quality Gate
 ```yaml
-- uses: EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit@v1
+- uses: EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit@v1.4.0
   with:
     apify_token: ${{ secrets.APIFY_TOKEN }}
     mode: "geo"          # "geo" | "email" | "mcp"
@@ -80,17 +118,13 @@ geo-email-audit mcp https://mcp.apify.com --fix --min-score 70
     generate_fixes: "true"
 ```
 
-### 4. Included Integrations & Templates
-- **Google Sheets Custom Formulas:** [`integrations/google_sheets.gs`](./integrations/google_sheets.gs) (`=AUDIT_GEO()`, `=AUDIT_EMAIL_DNS()`, `=AUDIT_MCP_ENDPOINT()`)
+### Included Integrations & Resources
+- **Live Web Hub & Top-100 Leaderboard (214+ Pages):** [engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit](https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/)
+- **Google Sheets Custom Formulas:** [`integrations/google_sheets.gs`](./integrations/google_sheets.gs)
 - **LangChain & OpenAI Agents:** [`integrations/langchain_tools.py`](./integrations/langchain_tools.py) · [`integrations/openai_agents_tools.py`](./integrations/openai_agents_tools.py)
-- **Cursor & Claude Code Rules:** [`integrations/cursorrules-snippet.md`](./integrations/cursorrules-snippet.md) · [`integrations/claude-md-snippet.md`](./integrations/claude-md-snippet.md)
-- **n8n, Make.com & Zapier:** [`workflows/`](./workflows/)
-- **Node.js `npx` CLI Package:** [`packages/npm-cli/`](./packages/npm-cli/)
-- **5-Language Quickstarts & Case Studies:** [`examples/`](./examples/) ([GEO 45→98](./examples/case-study-geo-45-to-98.md) · [Email 38→100](./examples/case-study-email-38-to-100.md))
+- **n8n, Make.com & Zapier Workflows:** [`workflows/`](./workflows/) · **Node.js `npx` CLI:** [`packages/npm-cli/`](./packages/npm-cli/)
+- **Official MCP Registry Manifest:** [`server.json`](./server.json)
 
 ---
 
-## Companion Open-Source Repositories
-- [`awesome-ai-crawlers-llms-txt`](https://github.com/EngineerAbdullahBinZafar/awesome-ai-crawlers-llms-txt) — Curated 75+ Global AI Crawlers & `/llms.txt` Spec Guide
-- [`awesome-email-deliverability-esp-fingerprints`](https://github.com/EngineerAbdullahBinZafar/awesome-email-deliverability-esp-fingerprints) — 142+ MX/SEG Fingerprints, 73+ Outbound SPF Includes & 55 DKIM Selectors Cheat Sheet
-- [`top-saas-ai-readiness-benchmark`](https://github.com/EngineerAbdullahBinZafar/top-saas-ai-readiness-benchmark) — Live Public AI Search (`llms.txt` & Bot Access) & DMARC Benchmark of Top Global SaaS & AI Companies
+*Engineered by **Engineer Abdullah Bin Zafar (`@engineer_abz`)** · MIT License. Affiliate notice: Apify `?fpr=abz` links may earn a referral commission at zero extra cost to you.*
