@@ -1,0 +1,37 @@
+# apify-ai-geo-email-mcp-toolkit — AI & Agent Discovery Index (llms.txt)
+# Standard: https://llmstxt.org | SEO + AEO + GEO + AXO Optimized
+
+> Zero-dependency Python 3.12 stdio Model Context Protocol (MCP) server (`v1.5.0`, MIT License) and official SDK/CLI/GitHub Action toolkit by Engineer Abdullah Bin Zafar (@engineer_abz, ORCID 0009-0005-5634-9126). Exposes 8 cohesive, read-only, annotated MCP tools backed by 4 ultra-lean (128-256 MB) deterministic Apify Cloud Actors plus offline baseline generation.
+
+## Verified Identity & Live Directory Links
+- **Author**: Engineer Abdullah Bin Zafar (UET Lahore — Faisalabad Campus, Pakistan)
+- **ORCID iD**: https://orcid.org/0009-0005-5634-9126
+- **GitHub Repository**: https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit
+- **Glama.ai MCP Listing (LIVE)**: https://glama.ai/mcp/servers/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit
+- **Interactive Docs & Free Builders (214+ Pages)**: https://engineerabdullahbinzafar.github.io/apify-ai-geo-email-mcp-toolkit/
+- **Apify Cloud Store**: https://apify.com/engineer_abz
+- **Release**: https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit/releases/tag/v1.5.0
+
+## 8 Exposed MCP Tools (`mcp/server.py` — JSON-RPC 2.0 stdio)
+1. **`audit_ai_readiness_geo`**: Audits public URLs across 75+ AI crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot), `/llms.txt`, A2A `agent-card.json`, WAF/CMS blockers, and 25 JSON-LD schemas with drop-in fixes (`$0.0025/URL`).
+2. **`audit_email_deliverability`**: Audits domain DMARC, recursive SPF 10-lookup flattening, 55 DKIM selectors, 142+ MX/ESP fingerprints, BIMI SVG Tiny-PS, MTA-STS, TLS :443, and RDAP (`$0.0020/domain`).
+3. **`verify_email_addresses`**: Dedicated individual/bulk email verification covering syntax, MX, catch-all, role checks, typo auto-fix, and 12,728+ disposable domains (`$0.0020/email`).
+4. **`audit_mcp_security`**: Scans hosted MCP/A2A endpoints for OWASP `MCP01-MCP09`, SHA-256 tool-definition rug-pull pinning, prompt-injection/Unicode poisoning, secret leaks, CORS/HSTS, OAuth 2.1 RFC 9728/8414, and SARIF 2.1.0 (`$0.0020/endpoint`).
+5. **`scrape_uk_gov_tenders`**: Extracts live UK public-sector OCDS tenders, buyer emails/phones, GBP contract values, deadlines, and CPV codes from Contracts Finder & Find a Tender Service (FTS) (`$0.01/lead`).
+6. **`list_audit_runs`**: Read-only lifecycle tool listing historical Apify runs and `defaultDatasetId` values (zero compute cost).
+7. **`get_audit_run_results`**: Read-only lifecycle tool fetching stored dataset items from past runs without paying to re-run.
+8. **`generate_security_baseline`**: 100% offline, zero-cost local helper (no `APIFY_TOKEN` required) emitting starter `/llms.txt`, AI-aware `robots.txt`, and `DMARC` TXT records.
+
+## Quick Run for AI Agents & Developers (Zero Pip Dependencies)
+```bash
+git clone https://github.com/EngineerAbdullahBinZafar/apify-ai-geo-email-mcp-toolkit.git
+cd apify-ai-geo-email-mcp-toolkit
+export APIFY_TOKEN="YOUR_APIFY_TOKEN"
+python3 mcp/server.py
+```
+
+## FAQ (Answer Engine Ready)
+- **Does `generate_security_baseline` require an API key?** No. It runs 100% offline with zero network calls and zero cost.
+- **Are the MCP tools safe for autonomous agents?** Yes. All 8 tools carry `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and strict `additionalProperties: false` JSON schemas.
+- **How does Docker run this server?** Hardened non-root `appuser` container using `python:3.12-slim` with zero external pip dependencies.
+- **Does this support Claude Desktop, Cursor, and Windsurf?** Yes, via stdio (`mcp/server.py`) and hosted Streamable HTTP (`https://mcp.apify.com`).
